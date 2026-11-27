@@ -4,6 +4,7 @@ import type { Locale } from '../i18n/config';
 import { DEFAULT_LOCALE } from '../i18n/config';
 import { getCallFabStrings } from '../i18n/ui';
 import { WHATSAPP_PREFILL } from '../i18n/ui';
+import Icon from './Icon.astro';
 
 interface Props {
   /** Si Layout lo pasa, incluye ya "Escribo desde: [url]". */
@@ -23,19 +24,21 @@ const whatsappHref =
 <div class="sticky-cta" data-sticky-cta data-visible="true">
   <a
     href={siteConfig.telefonoHref}
-    class="btn-call"
+    class="btn-call sticky-cta-btn"
     aria-label={`${fab.callSiteAria} ${siteConfig.nombreComercial}`}
   >
-    {fab.callLabel}
+    <Icon name="phone" size={32} class="sticky-cta-icon" />
+    <span>{fab.callLabel}</span>
   </a>
   <a
     href={whatsappHref}
     target="_blank"
     rel="noopener noreferrer"
-    class="btn-quiet"
+    class="btn-quiet sticky-cta-btn"
     aria-label={fab.whatsappAria}
   >
-    {fab.whatsappLabel}
+    <Icon name="whatsapp-logo" size={32} class="sticky-cta-icon" />
+    <span>{fab.whatsappLabel}</span>
   </a>
 </div>
 

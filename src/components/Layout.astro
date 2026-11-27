@@ -24,6 +24,8 @@ type Props = {
   locale?: Locale;
   /** Etiquetas hreflang (URLs absolutas con dominio). Misma lista en todas las versiones enlazadas. */
   hreflangAlternates?: Array<{ hreflang: string; href: string }>;
+  /** Sin caja ni padding en main (landing full-bleed Getafe). */
+  mainFlush?: boolean;
 };
 
 const {
@@ -35,6 +37,7 @@ const {
   dateModified,
   locale = DEFAULT_LOCALE,
   hreflangAlternates,
+  mainFlush = false,
 } = Astro.props as Props;
 
 const chrome = getLayoutChrome(locale);
@@ -205,7 +208,11 @@ const gaId = !siteConfig.googleTagManagerId ? siteConfig.googleAnalyticsId || ''
   <body class="min-h-screen">
     <a href="#main-content" class="skip-link">{chrome.skipLink}</a>
     <Header whatsappHref={whatsappHref} locale={locale} />
-    <main id="main-content" class="mx-auto max-w-5xl px-4 py-10 sm:py-14" tabindex="-1">
+    <main
+      id="main-content"
+      class={mainFlush ? 'w-full' : 'content-width px-4 py-10 sm:py-14'}
+      tabindex="-1"
+    >
       <slot />
     </main>
     <Footer locale={locale} />
@@ -229,24 +236,34 @@ const gaId = !siteConfig.googleTagManagerId ? siteConfig.googleAnalyticsId || ''
     </div>
     <script is:inline>
       (function () {
-        function syncBottomDockHeight() {
+        function syncChromeHeights() {
+          var root = document.documentElement;
           var dock = document.querySelector('[data-bottom-dock]');
-          if (!dock) return;
-          document.documentElement.style.setProperty('--bottom-dock-h', dock.offsetHeight + 'px');
-        }
-        window.__syncBottomDockHeight = syncBottomDockHeight;
-        if (typeof ResizeObserver !== 'undefined') {
-          var dock = document.querySelector('[data-bottom-dock]');
+          var header = document.querySelector('.site-header');
           if (dock) {
-            new ResizeObserver(syncBottomDockHeight).observe(dock);
+            root.style.setProperty('--bottom-dock-h', dock.offsetHeight + 'px');
+          }
+          if (header) {
+            root.style.setProperty('--site-header-h', header.offsetHeight + 'px');
           }
         }
-        window.addEventListener('resize', syncBottomDockHeight);
-        window.addEventListener('cookie-consent-change', syncBottomDockHeight);
+        window.__syncBottomDockHeight = syncChromeHeights;
+        if (typeof ResizeObserver !== 'undefined') {
+          var dock = document.querySelector('[data-bottom-dock]');
+          var header = document.querySelector('.site-header');
+          if (dock) {
+            new ResizeObserver(syncChromeHeights).observe(dock);
+          }
+          if (header) {
+            new ResizeObserver(syncChromeHeights).observe(header);
+          }
+        }
+        window.addEventListener('resize', syncChromeHeights);
+        window.addEventListener('cookie-consent-change', syncChromeHeights);
         if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', syncBottomDockHeight);
+          document.addEventListener('DOMContentLoaded', syncChromeHeights);
         } else {
-          syncBottomDockHeight();
+          syncChromeHeights();
         }
       })();
     </script>

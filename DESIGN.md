@@ -12,7 +12,7 @@ Los nombres de token (`ink`, `cream`, `brass`) se mantienen por compatibilidad c
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--ink` | `#E8EBEE` | Fondo de página (acero frío; no blanco puro) |
+| `--ink` | `#DCE2E8` | Fondo de página (acero frío; no blanco puro; contraste con bandas blancas) |
 | `--ink-soft` | `#FFFFFF` | Bandas / superficie elevada; texto sobre botón rojo |
 | `--brass` | `#C23328` | `.btn-call`, sticky primario, skip-link (rojo señal) |
 | `--brass-bright` | `#D63A2F` | Hover y foco de CTA / urgencia |
@@ -30,8 +30,20 @@ Ritmo de fondos: página en acero frío; bandas elevadas en blanco (`.section-cr
 
 ## Tipografía
 
-- Display: Cormorant Garamond (600/700), solo desde 24 px. Sin cursiva.
-- Cuerpo: Manrope (400 a 800). Autoalojadas con Fontsource (licencia OFL). No cargar Google Fonts.
+Una sola escala en `src/styles/global.css` (`--fs-*`). Sin overrides Tailwind `text-sm` / `text-xl` en títulos ni cuerpo de contenido. Sin tipografía duplicada en `.getafe-page`.
+
+| Rol | Móvil | Desktop (≥981px) |
+|---|---|---|
+| Cuerpo (`body` / `p` / listas) | Manrope 14 px / lh 1.7 (listas lh 26 px) | igual |
+| `h1` | Cormorant 42 px / 1.1 | 75 px / 1.1 |
+| `h2` | Cormorant 35 px / 1.2 | 48 px / 1.1 |
+| `h3` | Manrope 20 px / 1.35, weight 700 | igual (lh 1.5) |
+| Título de formulario (`.contact-form-title`) | Manrope 26 px / 600 | igual |
+| Créditos / figcaption / breadcrumb | 12–14 px | igual |
+
+- Display: Cormorant Garamond (600/700) en `h1`/`h2`. Sin cursiva. Sin Montserrat.
+- Cuerpo y `h3`: Manrope (400 a 800). Autoalojadas con Fontsource (licencia OFL). No cargar Google Fonts.
+- Ancho de contenido: `--content-max: 1080px` (`.content-width`, Layout/Header/Footer, `.getafe-fullbleed-inner`).
 
 ## Composición
 
@@ -48,7 +60,7 @@ Ritmo de fondos: página en acero frío; bandas elevadas en blanco (`.section-cr
 Patrón compartido entre webs (copiar-pegar esta sección). Aquí el primario es **Llamar** y el secundario **WhatsApp**.
 
 1. Cabecera móvil: CTA primario (`.btn-call`) + botón texto «Menú» (borde, 44 px; no icono ☰). El drawer solo lista enlaces; no duplica los CTAs.
-2. Barra inferior 50/50 (`.sticky-cta`): primario + secundario. Siempre visible en móvil desde el primer pintado. Oculta en escritorio.
+2. Barra inferior 50/50 (`.sticky-cta`): primario + secundario. Siempre visible en móvil desde el primer pintado. Oculta en escritorio. Tamaño inspirado en reparacionentejadosmadrid.es (solo medidas, no su teal ni FABs): altura de barra ~**104 px**, botones en columna con icono Phosphor **32 px** (`phone` / `whatsapp-logo`) + label **16 px** / weight 700, `min-height` del botón ~**5.5 rem**, gap fino entre mitades. Colores propios: `.btn-call` / `.btn-quiet` y fondo `--ink-soft`.
 3. Si hay banner de cookies: ambos viven en un `.bottom-dock` en columna. La barra CTA queda **por encima del banner en el eje vertical** (no solapada por z-index). Al aceptar o rechazar cookies, el banner sale del flujo (`display: none`) y el CTA baja al borde inferior. Altura del dock → `--bottom-dock-h` para el `padding-bottom` del body.
 4. Sin FABs circulares. El `tel:` (o la reserva) funciona sin JavaScript.
 
@@ -79,7 +91,7 @@ Iconos: si hace falta, Phosphor en línea en el build (`Icon.astro` + `@iconify-
 
 El **proceso** (SVG 64×64 → `public/favicon.svg` → layout/cabecera) es el mismo entre webs. Los **colores, la letra y la forma** salen solo de **este** `DESIGN.md`; no copiar la paleta ni el monograma de Ikaro u otro proyecto.
 
-1. Tomar 2 colores de **esta** paleta (fondo de marca + acento). Aquí: acero `#E8EBEE` (`--ink`) + oro oscuro `#6E5518` (`--gold-ink`, contraste sobre el fondo claro).
+1. Tomar 2 colores de **esta** paleta (fondo de marca + acento). Aquí: acero `#DCE2E8` (`--ink`) + oro oscuro `#6E5518` (`--gold-ink`, contraste sobre el fondo claro).
 2. Dibujar monograma o marca geométrica en SVG 64×64 (una letra o símbolo; sin foto, sin IA como logo). Aquí: «C» en `public/favicon.svg`.
 3. Enlazar el SVG en el layout (`rel="icon" type="image/svg+xml"`).
 4. Cabecera: tipografía de marca ± el mismo SVG (`MEDIA.brandMarkPath`). No raster verde/de terceros salvo marca oficial del cliente.
@@ -91,4 +103,64 @@ Viven en `public/images/`. Revisar alternativas en código. Prioridad: trabajos 
 
 ## Copy
 
-Español de España, frases cortas, tuteo. Nombrar Madrid / Getafe y el servicio real. Sin superlativos sin respaldo. Precio y teléfono siempre desde data.
+Español de España, tuteo. Nombrar Madrid / Getafe y el servicio real. Sin superlativos sin respaldo. Precio y teléfono siempre desde data. Detalle SEO/IA: regla `seo-ia-contenido` y fuentes oficiales enlazadas allí.
+
+Prosa (capricho del repo):
+
+- Párrafos continuos de varias frases bien formadas.
+- Cada párrafo empieza en mayúscula y termina en punto.
+- Evitar estilo telegráfico de IA (`Nota:`, `Tip;`, listas cortadas encadenadas con `:` / `;` como muletilla).
+- Listas solo para hechos escaneables (precios, FAQs, barrios); el cuerpo narrativo va en prosa.
+- Valor único por página; no reseñas inventadas ni páginas casi duplicadas.
+
+## Landing urgente barrio (patrón Getafe)
+
+Dos plantillas distintas. No mezclarlas.
+
+| Plantilla | Dónde | Hero y layout |
+|---|---|---|
+| Home / genérica | `/`, y la rama `else` de `/cerrajero-urgente-24h/[barrio]` | Marca + un `h1` + frase + llamar/WhatsApp + `MEDIA.heroPath` (bloque «Composición»). Main con `content-width`. |
+| Premium (base / réplica) | Hoy: `esBaseOperativa` → `/cerrajero-urgente-24h/getafe`. Al replicar: mismo patrón en otros slugs prioritarios | Full-bleed, bandas, hero de foto + llamar. Referencia canónica: esa URL y los componentes `Getafe*`. |
+
+### Layout premium
+
+- `Layout` con `mainFlush` (main a ancho completo, sin padding de contenido).
+- Contenedor de página (hoy `.getafe-page`) + bandas `.section-light` / `.section-dark` a full-bleed.
+- Contenido dentro de `.getafe-fullbleed-inner` (= `--content-max`, 1080px).
+- Tipografía solo con `--fs-*` global. Sin overrides de tamaño en la página premium.
+
+### Hero premium
+
+- Foto dominante a borde de pantalla + scrim de legibilidad (única excepción de degradado).
+- Primer viewport: `h1` + CTA `.btn-call` (llamar). Sin badge, sin stats, sin tarjetas.
+- **Móvil:** la foto (`.getafe-hero-media`) llena hasta el borde superior de la sticky Llamar/WhatsApp (`100svh` menos cabecera, breadcrumb y `--bottom-dock-h`). El crédito Commons queda debajo, al hacer scroll.
+- **Sin formulario en móvil.** El formulario del hero solo en escritorio; en móvil el form va al pie.
+- Breadcrumb y crédito de foto (Commons u otra licencia) dentro del hero.
+- Keywords y precio orientativo fuera del primer viewport en móvil (van en secciones posteriores).
+
+### Orden de secciones (móvil = escritorio)
+
+1. Cómo trabajamos: bio + foto profesional (recorte controlado) + **una** lista con iconos Phosphor (credenciales unificadas; no dos bloques redundantes).
+2. Precio: lista de hechos (`ul`/`li`), no `dl`/`dt`/`dd`. CTA llamar.
+3. Servicios destacados + foto local con `srcset`.
+4. Casos reales (solo si hay entradas reales).
+5. Barrios / zonas del municipio: foto + texto; anclas internas; **sin enlace a la propia página**.
+6. Comparativa: lista con iconos Phosphor sobre banda oscura.
+7. FAQ: frontmatter del `.md` + extras del módulo local; **sin pregunta de precio duplicada** si el precio ya está en la sección anterior.
+8. Enlaces a servicios / blog / otras landings del mismo slug.
+9. Formulario de pie con `ContactForm` y `idPrefix` distinto al del hero (p. ej. `…-hero` / `…-footer`).
+
+Cada bloque de contenido lleva CTA llamar (`.getafe-section-cta` o equivalente) cuando aporta conversión; no saturar con WhatsApp en cada banda.
+
+### Medios y datos
+
+- Fotos en `public/images/` con atribución visible. Prioridad: trabajos reales; Commons u otras licencias libres con crédito. Sin fotos de IA presentadas como el negocio.
+- Variantes WebP 640w / 1080w y `srcset`/`sizes` (script `npm run optimize:getafe` como modelo; generalizar el script al ampliar slugs).
+- Un módulo de datos locales por zona (modelo: `src/data/getafe-local.ts`: barrios internos, fotos, credenciales, precio, comparativa, FAQs extra).
+- Precios, teléfono y plazos solo desde `src/lib/data.ts` / frontmatter / `RETENTION`. No inventar.
+
+### Qué no hacer en esta plantilla
+
+- No usar `SurBarrioExtras` ni los bloques genéricos de la rama `else` de `[barrio].astro` dentro de la landing premium.
+- No tres cajas con icono, glass, badges ni tipografía distinta a la escala global.
+- No reseñas, cifras ni superlativos sin respaldo en `data` / contenido real.

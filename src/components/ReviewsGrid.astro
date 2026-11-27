@@ -19,14 +19,14 @@ const lista =
 
 {reseñas && reseñas.totalResenas > 0 && (
   <section class="reveal space-y-4">
-    <h2 class="text-xl font-bold tracking-tight sm:text-2xl">{title}</h2>
-    <p class="text-sm text-cream">
+    <h2 class="font-bold tracking-tight">{title}</h2>
+    <p class="text-cream">
       <strong>{reseñas.valoracionMedia} de 5</strong> · {reseñas.totalResenas} reseñas en Google
     </p>
     {lista.length > 0 && (
       <ul class="grid gap-3 sm:grid-cols-2">
         {lista.map((r) => (
-          <li class="quote-rule flex flex-col text-sm">
+          <li class="quote-rule flex flex-col">
             {esTextoGenerico(r.texto) ? (
               <p class="text-cream-muted italic">
                 Valoración de {r.valoracion} estrellas en Google
@@ -35,7 +35,7 @@ const lista =
             ) : (
               <p class="text-cream">"{r.texto}"</p>
             )}
-            <p class="mt-auto pt-3 text-sm text-cream">
+            <p class="mt-auto pt-3 text-cream">
               {r.autor} · {r.valoracion} de 5
               <time datetime={r.fecha} class="ml-1">
                 {new Date(r.fecha).toLocaleDateString('es-ES', { month: 'short', year: 'numeric' })}
@@ -45,7 +45,7 @@ const lista =
         ))}
       </ul>
     )}
-    <div class="flex flex-wrap gap-4 text-sm">
+    <div class="flex flex-wrap gap-4">
       {siteConfig.googleMapsUrl && (
         <a
           href={siteConfig.googleMapsUrl}

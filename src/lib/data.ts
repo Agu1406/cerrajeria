@@ -42,7 +42,8 @@ export const MEDIA = {
 export const siteData = {
   nombreComercial: 'Los Cerrajeros Madrid',
   logoPath: MEDIA.brandMarkPath,
-  sameAs: ['https://share.google/kmn3PFdaazgVkGVQ8'] as string[],
+  /** Vacío mientras GBP esté suspendido; al reactivar, URL pública estable de la ficha. */
+  sameAs: [] as string[],
   telefono: '659 81 05 70',
   telefonoHref: 'tel:+34659810570',
   whatsappUrl: 'https://wa.me/34659810570',
@@ -59,10 +60,10 @@ export const siteData = {
   baseBarrioSlug: 'getafe',
   profesional: {
     nombre: 'Erickson',
-    titulo: 'Tu cerrajero de confianza en Getafe y el sur de Madrid',
-    bio: 'Cerrajero con base en Getafe. Cuando llamas, te atiendo yo: sin centralitas ni intermediarios. Te explico el precio antes de empezar y solo actúo si estás de acuerdo.',
+    titulo: 'Tu cerrajero de confianza en Getafe y el sur de Madrid.',
+    bio: 'Soy cerrajero con base en Getafe. Cuando llamas te atiendo yo, sin centralitas ni intermediarios. Te explico el precio antes de empezar y solo actúo si estás de acuerdo.',
     bioCorta: 'Cuando llamas, te atiende Erickson.',
-    fotoPath: null as string | null,
+    fotoPath: '/images/foto-erickson.webp' as string | null,
   },
   confianzaPills: [
     'Precio cerrado antes de actuar',
@@ -80,7 +81,8 @@ export const siteData = {
     localidad: 'Getafe',
     codigoPostal: '28906',
   } as { calle: string; localidad: string; codigoPostal: string } | null,
-  googleMapsUrl: 'https://share.google/kmn3PFdaazgVkGVQ8',
+  /** Vacío mientras GBP esté suspendido; al reactivar, URL pública estable de la ficha. */
+  googleMapsUrl: '' as string,
   reseñas: {
     valoracionMedia: 4.8,
     totalResenas: 8,

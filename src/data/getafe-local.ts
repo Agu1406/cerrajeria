@@ -2,17 +2,69 @@
 import { siteConfig } from '../config/site';
 
 const precio = siteConfig.precioAperturaDesde;
+
+/** Intro de servicios en prosa (no línea de keywords). */
+export const getafeHeroKeywords =
+  'En Getafe abrimos sin daños cuando es posible, cambiamos cerraduras y atendemos urgencias las 24 horas.';
+
+/** Barrios de Getafe con nota propia (anclas en la landing; sin pages doorway). */
 export const getafeBarrios = [
-  'El Bercial',
-  'Las Margaritas',
-  'Sector III',
-  'Juan de la Cierva',
-  'Centro / La Alhóndiga',
-  'Perales del Río',
-  'Getafe Norte',
-  'Los Molinos',
-  'Buenavista',
-  'San Isidro',
+  {
+    id: 'el-bercial',
+    nombre: 'El Bercial',
+    nota: 'En El Bercial hay muchos bloques y portales junto a la M-406. Los avisos más habituales son llave dentro y bombín gastado.',
+    fotoKey: 'bercial' as const,
+  },
+  {
+    id: 'las-margaritas',
+    nombre: 'Las Margaritas',
+    nota: 'Las Margaritas mezcla comercios y viviendas cerca de la estación. Ahí resolvemos aperturas por la mañana para que no se pierda la jornada.',
+    fotoKey: 'margaritas' as const,
+  },
+  {
+    id: 'sector-iii',
+    nombre: 'Sector III',
+    nota: 'El Sector III es residencial denso. Atendemos cambios de cilindro tras intentos de forzado y trabajos en comunidades.',
+    fotoKey: 'sectorIii' as const,
+  },
+  {
+    id: 'juan-de-la-cierva',
+    nombre: 'Juan de la Cierva',
+    nota: 'En Juan de la Cierva hay portales y locales. Los fines de semana suelen pedir ajustes de marco y cerraduras de comunidad.',
+    fotoKey: 'juanCierva' as const,
+  },
+  {
+    id: 'centro-alhondiga',
+    nombre: 'Centro / La Alhóndiga',
+    nota: 'En el casco y en La Alhóndiga la llegada es rápida desde la base en Calle Progreso. Cubro portales y locales del centro.',
+    fotoKey: 'cerro' as const,
+  },
+  {
+    id: 'perales-del-rio',
+    nombre: 'Perales del Río',
+    nota: 'Perales del Río queda más lejos del casco. Coordinamos la salida por teléfono con un tiempo realista antes de moverme.',
+  },
+  {
+    id: 'getafe-norte',
+    nombre: 'Getafe Norte',
+    nota: 'Getafe Norte tiene urbanizaciones y unifamiliares. Trabajo con puertas blindadas, acorazadas y llaves de seguridad.',
+    fotoKey: 'getafeNorte' as const,
+  },
+  {
+    id: 'los-molinos',
+    nombre: 'Los Molinos',
+    nota: 'En Los Molinos atiendo vivienda y comunidades con el mismo protocolo. El precio queda cerrado antes de actuar.',
+  },
+  {
+    id: 'buenavista',
+    nombre: 'Buenavista',
+    nota: 'En Buenavista cubro urgencias y cambios de bombín. Entrego factura con IVA en el momento.',
+  },
+  {
+    id: 'san-isidro',
+    nombre: 'San Isidro',
+    nota: 'San Isidro tiene cobertura las 24 horas en todo el barrio. Puedes pagar con Bizum, tarjeta o efectivo.',
+  },
 ] as const;
 
 export const getafeCodigosPostales = [
@@ -26,7 +78,102 @@ export const getafeCodigosPostales = [
   '28909',
 ] as const;
 
-export const getafeTrustPills = siteConfig.confianzaPills;
+/** Credenciales bajo la bio (icono Phosphor + texto, sin duplicados). */
+export const getafeCredenciales = [
+  { icon: 'currency-eur', text: 'Precio cerrado antes de actuar' },
+  { icon: 'door-open', text: 'Apertura sin romper' },
+  { icon: 'identification-badge', text: 'Autónomo registrado' },
+  { icon: 'receipt', text: 'Factura con IVA' },
+  { icon: 'device-mobile', text: 'Bizum y tarjeta' },
+  { icon: 'seal-check', text: 'Garantía por escrito' },
+  { icon: 'map-pin', text: 'Base en Getafe' },
+  { icon: 'user', text: 'Trato directo con Erickson' },
+] as const;
+
+type GetafeFotoBase = {
+  path: string;
+  alt: string;
+  autor: string;
+  licencia: string;
+  commonsUrl: string;
+};
+
+/** Añade WebP 640/1080 generados por `npm run optimize:getafe`. */
+function withVariants(meta: GetafeFotoBase) {
+  const base = meta.path.replace(/\.(jpe?g|png)$/i, '');
+  return {
+    ...meta,
+    src: `${base}-1080w.webp`,
+    srcSet: `${base}-640w.webp 640w, ${base}-1080w.webp 1080w`,
+    sizes: '(max-width: 768px) 100vw, 1080px',
+  };
+}
+
+/** Fotos de Getafe (Wikimedia Commons). Crédito visible obligatorio salvo CC0. */
+export const getafeFotos = {
+  ayuntamiento: withVariants({
+    path: '/images/Getafe-ayuntamiento.jpg',
+    alt: 'Ayuntamiento de Getafe',
+    autor: 'Miguel303xm',
+    licencia: 'CC BY-SA 2.5',
+    commonsUrl: 'https://commons.wikimedia.org/wiki/Special:Redirect/page/719535',
+  }),
+  catedral: withVariants({
+    path: '/images/Getafe-catedral.jpg',
+    alt: 'Catedral de Nuestra Señora de la Magdalena, Getafe',
+    autor: 'Zarateman',
+    licencia: 'CC0',
+    commonsUrl:
+      'https://commons.wikimedia.org/wiki/File:Getafe_-_Catedral_de_Nuestra_Se%C3%B1ora_de_la_Magdalena_01.jpg',
+  }),
+  cerro: withVariants({
+    path: '/images/Getafe-cerro-angeles.jpg',
+    alt: 'Ermita de Nuestra Señora de los Ángeles en el Cerro de los Ángeles, Getafe',
+    autor: 'AgusMartin2',
+    licencia: 'CC BY 2.5 es',
+    commonsUrl:
+      'https://commons.wikimedia.org/wiki/File:Nuestra_Se%C3%B1ora_de_los_%C3%81ngeles_(Getafe).jpg',
+  }),
+  sectorIii: withVariants({
+    path: '/images/Getafe-sector-iii.jpg',
+    alt: 'Viviendas en el Sector III de Getafe',
+    autor: 'Miguel303xm',
+    licencia: 'CC BY-SA 2.5',
+    commonsUrl: 'https://commons.wikimedia.org/wiki/File:Viviendas_en_el_Sector_3_de_Getafe.jpg',
+  }),
+  bercial: withVariants({
+    path: '/images/Getafe-el-bercial.jpg',
+    alt: 'Vista de El Bercial en Getafe',
+    autor: 'LBM1948',
+    licencia: 'CC BY-SA 4.0',
+    commonsUrl: 'https://commons.wikimedia.org/wiki/File:Getafe,_El_Bercial_1975_01.jpg',
+  }),
+  margaritas: withVariants({
+    path: '/images/Getafe-las-margaritas.jpg',
+    alt: 'Estación de Las Margaritas Universidad, Getafe',
+    autor: 'Malopez 21',
+    licencia: 'CC BY-SA 4.0',
+    commonsUrl:
+      'https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_de_Las_Margaritas_Universidad.JPG',
+  }),
+  juanCierva: withVariants({
+    path: '/images/Getafe-juan-de-la-cierva.jpg',
+    alt: 'Estación de Juan de la Cierva, Getafe',
+    autor: 'Dario Alvarez',
+    licencia: 'CC BY 2.0',
+    commonsUrl:
+      'https://commons.wikimedia.org/wiki/File:Getafe_-_Estaci%C3%B3n_de_Juan_de_la_Cierva.jpg',
+  }),
+  getafeNorte: withVariants({
+    path: '/images/Getafe-norte.jpg',
+    alt: 'Getafe Norte',
+    autor: 'Miguel303xm',
+    licencia: 'CC BY-SA 2.5',
+    commonsUrl: 'https://commons.wikimedia.org/wiki/File:Getafe-norte.jpg',
+  }),
+} as const;
+
+export type GetafeFotoKey = keyof typeof getafeFotos;
 
 export type CasoReal = {
   etiqueta: string;
@@ -34,6 +181,10 @@ export type CasoReal = {
   resumen: string;
   detalle: string;
   precio?: string;
+  href: string;
+  enlaceLabel: string;
+  blogHref?: string;
+  blogLabel?: string;
 };
 
 /** Casos reales atendidos en Getafe. */
@@ -42,49 +193,59 @@ export const getafeCasosReales: CasoReal[] = [
     etiqueta: 'Apertura urgente',
     titulo: 'Llave dentro de comercio en Las Margaritas',
     resumen:
-      'Llamada a las 9 AM: el local necesitaba abrirse para ventas y atender clientes, y el personal no tenía acceso.',
+      'Llamaron a las nueve de la mañana. El local necesitaba abrirse para ventas y clientes, y el personal no tenía acceso.',
     detalle:
-      'Apertura sin romper en unos 25 min. El cliente entró sin cambiar cerradura; se reconfiguró la cerradura para un juego de llaves nuevo y se entregaron 3 duplicados más el juego original en el momento.',
+      'Abrimos sin romper en unos 25 minutos. El cliente entró sin cambiar la cerradura entera. Reconfiguramos el mecanismo para un juego de llaves nuevo y entregamos tres duplicados más el juego original en el momento.',
     precio: `${precio} IVA incl.`,
+    href: '/servicios/apertura-puertas',
+    enlaceLabel: 'Apertura de puertas',
+    blogHref: '/blog/caso-real-apertura-comercio-las-margaritas-getafe',
+    blogLabel: 'Leer el caso en el blog',
   },
   {
     etiqueta: 'Cambio bombín',
     titulo: 'Cilindro reventado tras intento de robo en Sector III',
     resumen:
-      'Bombín dañado, no giraba la llave; había sustancias en el cilindro y restos del intento de apertura.',
+      'El bombín estaba dañado y la llave no giraba. Había sustancias en el cilindro y restos del intento de apertura.',
     detalle:
-      'Sustitución por cilindro antibumping el mismo día. Factura y garantía por escrito. El propietario estaba de vacaciones y una alarma le advirtió del intento de acceso a su vivienda.',
+      'Sustituimos el cilindro por uno antibumping el mismo día, con factura y garantía por escrito. El propietario estaba de vacaciones y una alarma le avisó del intento de acceso a la vivienda.',
     precio: '120 € IVA incl. (bombín + mano de obra)',
+    href: '/servicios/bombines-seguridad',
+    enlaceLabel: 'Bombines de seguridad',
+    blogHref: '/blog/caso-real-cambio-bombin-sector-iii-getafe',
+    blogLabel: 'Leer el caso en el blog',
   },
   {
     etiqueta: 'Comunidad',
     titulo: 'Portal con cerradura atascada en Juan de la Cierva',
     resumen:
-      'Vecinos no podían entrar al edificio un domingo; tenían que dejar la puerta abierta, exponiendo la comunidad al acceso de no propietarios.',
+      'Los vecinos no podían entrar al edificio un domingo. Tenían que dejar la puerta abierta y eso exponía a la comunidad.',
     detalle:
-      'El bombín estaba en buen estado, pero hacía falta mantenimiento: ajuste del marco de la puerta y lubricación. Trabajo resuelto el mismo día.',
+      'El bombín estaba en buen estado, pero hacía falta mantenimiento. Ajustamos el marco y lubricamos la cerradura. El trabajo quedó resuelto el mismo día.',
     precio: '65 € IVA incl.',
+    href: '/servicios/cambio-cerradura',
+    enlaceLabel: 'Cambio de cerradura',
+    blogHref: '/blog/caso-real-portal-juan-de-la-cierva-getafe',
+    blogLabel: 'Leer el caso en el blog',
   },
 ];
 
-export const getafePrecioTiers = [
+/** Hechos de precio (sin patrón de tres tarifas). */
+export const getafePrecioHechos = [
   {
-    nombre: 'Urgencia apertura',
-    precio: `desde ${precio}`,
-    destacado: true,
-    bullets: ['IVA incluido', 'Material del servicio incluido', 'Precio cerrado antes de actuar'],
+    label: 'Apertura sin romper',
+    valor: `desde ${precio} IVA incl.`,
+    detalle: 'El material habitual del servicio va incluido. El precio queda cerrado antes de actuar.',
   },
   {
-    nombre: 'Apertura + bombín',
-    precio: 'presupuesto en sitio',
-    destacado: false,
-    bullets: ['Cerradura o cilindro nuevo', 'Garantía por escrito', 'Factura con IVA'],
+    label: 'Cambio de cerradura o bombín',
+    valor: 'presupuesto en el sitio',
+    detalle: 'El importe depende de la puerta y del material acordado. Entrego factura con IVA y garantía por escrito.',
   },
   {
-    nombre: 'Comunidades',
-    precio: 'a medida',
-    destacado: false,
-    bullets: ['Portales y zonas comunes', 'Bizum, tarjeta o efectivo', 'Presupuesto sin compromiso'],
+    label: 'Comunidades y portales',
+    valor: 'presupuesto sin compromiso',
+    detalle: 'Puede ser ajuste, mantenimiento o sustitución. Se puede pagar con Bizum, tarjeta o efectivo.',
   },
 ] as const;
 
@@ -92,59 +253,76 @@ export const getafeServiciosDestacados = [
   {
     titulo: 'Apertura de puertas',
     precio: `desde ${precio}`,
-    bullets: ['Técnica no destructiva cuando es posible', 'Puertas blindadas y acorazadas', 'Precio confirmado antes de actuar'],
+    icon: 'door-open',
+    bullets: [
+      'Técnica no destructiva cuando es posible',
+      'Puertas blindadas y acorazadas',
+      'Precio confirmado antes de actuar',
+    ],
     href: '/servicios/apertura-puertas',
   },
   {
     titulo: 'Cambio de cerradura',
     precio: 'presupuesto en sitio',
-    bullets: ['Cerradura completa o solo bombín', 'Presupuesto claro en el lugar', 'Material acordado contigo'],
+    icon: 'lock-key',
+    bullets: [
+      'Cerradura completa o solo bombín',
+      'Presupuesto claro en el lugar',
+      'Material acordado contigo',
+    ],
     href: '/servicios/cambio-cerradura',
   },
   {
     titulo: 'Bombín de seguridad',
     precio: 'presupuesto en sitio',
-    bullets: ['Antibumping y antitaladro', 'Asesoramiento según tu puerta', 'Instalación el mismo día si hay stock'],
+    icon: 'shield-check',
+    bullets: [
+      'Antibumping y antitaladro',
+      'Asesoramiento según tu puerta',
+      'Instalación el mismo día si hay stock',
+    ],
     href: '/servicios/bombines-seguridad',
   },
   {
     titulo: 'Urgencias 24h',
     precio: `desde ${precio}`,
-    bullets: ['24 horas todos los días del año', '10–20 min en Getafe', 'Efectivo, tarjeta y Bizum'],
+    icon: 'timer',
+    bullets: [
+      '24 horas todos los días del año',
+      '10 a 20 minutos en Getafe',
+      'Efectivo, tarjeta y Bizum',
+    ],
     href: '/cerrajero-urgente-24h/getafe',
   },
 ] as const;
 
-/** Comparativa honesta: ventajas de tener base en Getafe vs cerrajeros que vienen de Madrid. */
+/** Motivos de confianza (frase continua + icono, sin tabla). */
 export const getafeComparativa = [
-  { label: 'Tiempo de llegada en Getafe', nosotros: '10–20 min', otros: '20–30 min habitual' },
-  { label: 'Precio orientativo por teléfono', nosotros: 'Sí, antes de salir', otros: 'A veces solo al llegar' },
-  { label: 'Base en Getafe', nosotros: 'Sí (Calle Progreso 2)', otros: 'Suelen venir de Madrid' },
-  { label: 'Factura con IVA', nosotros: 'Sí', otros: 'No siempre' },
-  { label: 'Bizum y tarjeta', nosotros: 'Sí', otros: 'Solo efectivo a veces' },
-  { label: 'Garantía por escrito', nosotros: 'Sí', otros: 'No siempre' },
-  { label: 'Apertura sin romper', nosotros: 'Prioridad siempre', otros: 'Variable' },
+  { icon: 'timer', text: 'Llegada en Getafe de 10 a 20 minutos desde la base' },
+  { icon: 'phone', text: 'Precio orientativo por teléfono antes de salir' },
+  { icon: 'map-pin', text: 'Base en Getafe, Calle Progreso 2' },
+  { icon: 'receipt', text: 'Factura con IVA en cada servicio' },
+  { icon: 'device-mobile', text: 'Pago con Bizum, tarjeta o efectivo' },
+  { icon: 'seal-check', text: 'Garantía por escrito del trabajo' },
+  { icon: 'door-open', text: 'Apertura sin romper cuando es posible' },
 ] as const;
 
+/** Extras Getafe (sin repetir precio/llegada/festivos del frontmatter). */
 export const getafeFaqsExtra = [
   {
     q: '¿Atendéis en todos los barrios de Getafe?',
-    a: 'Sí: El Bercial, Las Margaritas, Sector III, Juan de la Cierva, Centro, La Alhóndiga, Perales del Río, Getafe Norte, Los Molinos, Buenavista, San Isidro y resto del municipio. Llegamos en 10–20 minutos desde nuestra base en Calle Progreso 2.',
-  },
-  {
-    q: '¿Cuánto cuesta abrir una puerta en Getafe?',
-    a: `La apertura sin romper va desde ${precio} con IVA incluido. Te damos precio orientativo por teléfono y lo confirmamos en persona antes de empezar. Si hay que forzar, te lo decimos antes y acordamos el importe.`,
+    a: 'Sí. Cubro El Bercial, Las Margaritas, Sector III, Juan de la Cierva, el Centro, La Alhóndiga, Perales del Río, Getafe Norte, Los Molinos, Buenavista, San Isidro y el resto del municipio. La llegada habitual es de 10 a 20 minutos desde Calle Progreso 2.',
   },
   {
     q: '¿Qué códigos postales de Getafe cubrís?',
-    a: 'Trabajamos en 28901, 28902, 28903, 28904, 28905, 28906, 28907 y 28909. Servicio urgente 24 horas en cualquier dirección del municipio.',
+    a: 'Trabajo en los códigos 28901, 28902, 28903, 28904, 28905, 28906, 28907 y 28909. El servicio urgente está disponible las 24 horas en cualquier dirección del municipio.',
   },
   {
     q: '¿Verificáis que soy el titular antes de abrir?',
-    a: 'Sí. Por seguridad confirmamos que quien solicita el servicio puede acceder al inmueble. Es protocolo estándar en cerrajería de urgencia.',
+    a: 'Sí. Por seguridad confirmo que quien pide el servicio puede acceder al inmueble. Es el protocolo habitual en cerrajería de urgencia.',
   },
   {
     q: '¿Qué formas de pago aceptáis?',
-    a: 'Efectivo, tarjeta y Bizum. Emitimos factura con IVA en todos los trabajos y entregamos garantía por escrito.',
+    a: 'Acepto efectivo, tarjeta y Bizum. Emito factura con IVA en todos los trabajos y entrego garantía por escrito.',
   },
 ] as const;

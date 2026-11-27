@@ -7,9 +7,18 @@ interface Props {
   title?: string;
   subtitle?: string;
   locale?: Locale;
+  /** Prefijo de id/for para varias instancias en la misma página. */
+  idPrefix?: string;
 }
 
-const { barrio, locale = DEFAULT_LOCALE } = Astro.props;
+const { barrio, locale = DEFAULT_LOCALE, idPrefix = 'contact' } = Astro.props;
+const ids = {
+  nombre: `${idPrefix}-nombre`,
+  movil: `${idPrefix}-movil`,
+  email: `${idPrefix}-email`,
+  mensaje: `${idPrefix}-mensaje`,
+  privacy: `${idPrefix}-privacy`,
+};
 /** Inglés tiene formulario propio; otros idiomas usan español hasta tener traducción. */
 const useEnglishForm = locale === 'en';
 const title = Astro.props.title ?? (useEnglishForm ? 'Contact form' : 'Formulario de contacto');
@@ -62,12 +71,12 @@ const labels = useEnglishForm
     };
 ---
 
-<section class="text-sm">
-  <h2 class="text-base font-semibold tracking-tight">
+<section class="contact-block">
+  <h2 class="contact-form-title tracking-tight">
     {title}
   </h2>
   {subtitle && (
-    <p class="mt-1 text-sm text-cream-muted">
+    <p class="mt-1 text-cream-muted">
       {subtitle}
     </p>
   )}
@@ -89,59 +98,59 @@ const labels = useEnglishForm
       <input type="hidden" name="barrio" value={barrio} />
     )}
     <div class="space-y-1">
-      <label for="contact-nombre" class="text-sm font-medium text-cream">
+      <label for={ids.nombre} class="font-medium text-cream">
         {labels.name} <span class="text-cream-muted">{labels.nameOpt}</span>
       </label>
       <input
-        id="contact-nombre"
+        id={ids.nombre}
         name="nombre"
         type="text"
-        class="w-full rounded-[2px] border border-[var(--line)] bg-ink px-3 py-2 text-sm text-cream outline-none focus:border-gold"
+        class="w-full rounded-[2px] border border-[var(--line)] bg-ink px-3 py-2 text-cream outline-none focus:border-gold"
         placeholder={labels.namePh}
       />
     </div>
     <div class="space-y-1">
-      <label for="contact-movil" class="text-sm font-medium text-cream">
+      <label for={ids.movil} class="font-medium text-cream">
         {labels.mobile} <span class="text-cream-muted">{labels.nameOpt}</span>
       </label>
       <input
-        id="contact-movil"
+        id={ids.movil}
         name="movil"
         type="tel"
-        class="w-full rounded-[2px] border border-[var(--line)] bg-ink px-3 py-2 text-sm text-cream outline-none focus:border-gold"
+        class="w-full rounded-[2px] border border-[var(--line)] bg-ink px-3 py-2 text-cream outline-none focus:border-gold"
         placeholder={labels.mobilePh}
       />
     </div>
     <div class="space-y-1">
-      <label for="contact-email" class="text-sm font-medium text-cream">
+      <label for={ids.email} class="font-medium text-cream">
         {labels.email}
       </label>
       <input
-        id="contact-email"
+        id={ids.email}
         name="email"
         type="email"
         required
-        class="w-full rounded-[2px] border border-[var(--line)] bg-ink px-3 py-2 text-sm text-cream outline-none focus:border-gold"
+        class="w-full rounded-[2px] border border-[var(--line)] bg-ink px-3 py-2 text-cream outline-none focus:border-gold"
         placeholder={labels.emailPh}
       />
     </div>
     <div class="space-y-1">
-      <label for="contact-mensaje" class="text-sm font-medium text-cream">
+      <label for={ids.mensaje} class="font-medium text-cream">
         {labels.message}
       </label>
       <textarea
-        id="contact-mensaje"
+        id={ids.mensaje}
         name="mensaje"
         rows="4"
         required
-        class="w-full resize-none rounded-[2px] border border-[var(--line)] bg-ink px-3 py-2 text-sm text-cream outline-none focus:border-gold"
+        class="w-full resize-none rounded-[2px] border border-[var(--line)] bg-ink px-3 py-2 text-cream outline-none focus:border-gold"
         placeholder={labels.messagePh}
       />
     </div>
     <div class="contact-form-feedback hidden" aria-live="polite"></div>
-    <label class="flex items-start gap-2 text-sm text-cream">
+    <label class="flex items-start gap-2 text-cream">
       <input
-        id="contact-privacy"
+        id={ids.privacy}
         name="privacyConsent"
         type="checkbox"
         required

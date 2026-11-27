@@ -1,4 +1,4 @@
-﻿---
+---
 import Layout from '../../components/Layout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import CtaLlamar from '../../components/CtaLlamar.astro';
@@ -10,6 +10,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { buildBarrioUrgenteDescription, buildBarrioUrgenteTitle } from '../../seo/snippets';
 import { sortBarriosByPriority, isSurBarrioIndexable } from '../../seo/priority-barrios';
 import GetafeLandingExtras from '../../components/GetafeLandingExtras.astro';
+import GetafeHero from '../../components/GetafeHero.astro';
 import SurBarrioExtras from '../../components/SurBarrioExtras.astro';
 import { getafeFaqsExtra } from '../../data/getafe-local';
 import { getSurBarrioZona } from '../../data/sur-barrio-zonas';
@@ -30,12 +31,14 @@ type Props = {
 const { entry } = Astro.props as Props;
 const data = entry.data;
 
-const allBlogPosts = await getCollection('blog', ({ data: d }) => !d.draft);
-const latestPosts = allBlogPosts
-  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
-  .slice(0, 3);
-
 const esBaseOperativa = data.esBaseOperativa === true;
+const allBlogPosts = await getCollection('blog', ({ data: d }) => !d.draft);
+const sortedBlog = allBlogPosts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const isGetafePost = (p: (typeof sortedBlog)[number]) =>
+  /getafe/i.test(p.slug) || /getafe/i.test(p.data.title);
+const latestPosts = esBaseOperativa
+  ? [...sortedBlog.filter(isGetafePost), ...sortedBlog.filter((p) => !isGetafePost(p))].slice(0, 3)
+  : sortedBlog.slice(0, 3);
 const surBarrioZona = !esBaseOperativa ? getSurBarrioZona(entry.slug) : undefined;
 const title = data.seoTitle ?? buildBarrioUrgenteTitle(data.nombre, entry.slug);
 const llegadaCorta = surBarrioZona
@@ -61,12 +64,18 @@ const otrasZonas = sortBarriosByPriority(allBarrios.filter((b) => b.slug !== ent
 /** Precios orientativos centralizados en site.ts (coherente con la home). */
 const faqPrecioUrgencia = siteConfig.urgenciaPreciosFaqEs;
 
-const faqItems = [
-  { q: `¿Cuánto tardáis en llegar a ${data.nombre}?`, a: data.faqLlegada },
-  { q: '¿El precio está cerrado antes de empezar?', a: faqPrecioUrgencia },
-  { q: `¿Trabajáis también de noche y en festivos en ${data.nombre}?`, a: data.faqFestivos },
-  ...(esBaseOperativa ? getafeFaqsExtra.map((f) => ({ q: f.q, a: f.a })) : []),
-];
+const faqItems = esBaseOperativa
+  ? [
+      { q: `¿Cuánto tardáis en llegar a ${data.nombre}?`, a: data.faqLlegada },
+      { q: '¿Cuánto cuesta una apertura en Getafe?', a: data.faqPrecio },
+      { q: `¿Trabajáis también de noche y en festivos en ${data.nombre}?`, a: data.faqFestivos },
+      ...getafeFaqsExtra.map((f) => ({ q: f.q, a: f.a })),
+    ]
+  : [
+      { q: `¿Cuánto tardáis en llegar a ${data.nombre}?`, a: data.faqLlegada },
+      { q: '¿El precio está cerrado antes de empezar?', a: faqPrecioUrgencia },
+      { q: `¿Trabajáis también de noche y en festivos en ${data.nombre}?`, a: data.faqFestivos },
+    ];
 
 const pageUrl = `${siteConfig.baseUrl.replace(/\/$/, '')}/cerrajero-urgente-24h/${entry.slug}`;
 const whatsappPrefix = WHATSAPP_PREFILL.es;
@@ -84,34 +93,80 @@ const faqSchemaBarrio = {
   })),
   ...(entry.data.actualizado && { dateModified: entry.data.actualizado.toISOString() }),
 };
+const serviceSchemaGetafe = esBaseOperativa
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: 'Cerrajero urgente en Getafe',
+      description:
+        'Cerrajería urgente a domicilio en Getafe: apertura sin romper, cambio de cerradura y bombines. Base en el municipio.',
+      provider: {
+        '@type': 'Locksmith',
+        name: siteConfig.nombreComercial,
+        telephone: siteConfig.telefono,
+        url: siteConfig.baseUrl,
+      },
+      areaServed: {
+        '@type': 'City',
+        name: 'Getafe',
+        containedInPlace: { '@type': 'AdministrativeArea', name: 'Comunidad de Madrid' },
+      },
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'EUR',
+        price: siteConfig.precioAperturaDesde.replace(/[^\d]/g, ''),
+        description: `Apertura sin romper desde ${siteConfig.precioAperturaDesde} IVA incluido`,
+        url: pageUrl,
+      },
+    }
+  : null;
 const dateModified = entry.data.actualizado?.toISOString();
 const noindex = !isSurBarrioIndexable(entry.slug);
 ---
 
-<Layout {title} {description} breadcrumb={breadcrumb} dateModified={dateModified} {noindex}>
+<Layout
+  {title}
+  {description}
+  breadcrumb={breadcrumb}
+  dateModified={dateModified}
+  {noindex}
+  mainFlush={esBaseOperativa}
+>
   {!noindex && <script type="application/ld+json" set:html={JSON.stringify(faqSchemaBarrio)} />}
+  {!noindex && serviceSchemaGetafe && (
+    <script type="application/ld+json" set:html={JSON.stringify(serviceSchemaGetafe)} />
+  )}
+  {esBaseOperativa ? (
+    <div class="getafe-page">
+      <GetafeHero h1={h1} breadcrumb={breadcrumb} />
+      <GetafeLandingExtras
+        intro={`Cerrajero urgente en Getafe, base en Calle Progreso 2. Apertura sin daños desde ${siteConfig.precioAperturaDesde} IVA incl., cambio de cerradura y avisos en todo el municipio. ${data.introExtra}`}
+        llegadaTexto={data.llegadaTexto}
+        whatsappHref={whatsappHref}
+        faqs={faqItems}
+        comoTrabajamos={data.comoTrabajamos}
+        otrasZonas={otrasZonas.map((z) => ({ slug: z.slug, nombre: z.data.nombre }))}
+        latestPosts={latestPosts.map((p) => ({
+          slug: p.slug,
+          title: p.data.title,
+          pubDate: p.data.pubDate,
+        }))}
+        actualizado={entry.data.actualizado}
+        basePath={basePath}
+      />
+    </div>
+  ) : (
   <section class="space-y-6">
     <Breadcrumb items={breadcrumb} />
-    <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+    <h1 class="font-extrabold tracking-tight">
       {h1}
     </h1>
-    <p class="text-sm text-cream sm:text-base">
-      {esBaseOperativa ? (
-        <>
-          <strong class="text-cream">Cerrajero urgente en Getafe</strong> con base en Calle Progreso 2.
-          Apertura de puertas sin daños desde{' '}
-          <strong class="text-cream">{siteConfig.precioAperturaDesde} IVA incl.</strong>, cambio de
-          cerraduras y asistencia en todo el municipio.
-        </>
-      ) : (
-        <>
-          Servicio de cerrajería urgente en {data.nombre} y alrededores. Apertura de puertas sin daños desde{' '}
-          <strong class="text-cream">{siteConfig.precioAperturaDesde} IVA incl.</strong>, cambio de
-          cerraduras y refuerzo de seguridad en viviendas, locales y comunidades de vecinos.
-        </>
-      )}
+    <p class="text-cream">
+      Servicio de cerrajería urgente en {data.nombre} y alrededores. Apertura de puertas sin daños desde{' '}
+      <strong class="text-cream">{siteConfig.precioAperturaDesde} IVA incl.</strong>, cambio de
+      cerraduras y refuerzo de seguridad en viviendas, locales y comunidades de vecinos.
     </p>
-    <p class="text-sm text-cream sm:text-base">
+    <p class="text-cream">
       {data.introExtra}
     </p>
 
@@ -125,21 +180,20 @@ const noindex = !isSurBarrioIndexable(entry.slug);
       >
         WhatsApp
       </a>
-      <p class="text-sm text-cream-muted">
+      <p class="text-cream-muted">
         {data.llegadaTexto}
-        {esBaseOperativa && siteConfig.profesional ? ` · Responde ${siteConfig.profesional.nombre}` : ''}
       </p>
     </div>
 
-    <p class="mt-2 text-sm text-cream">
+    <p class="mt-2 text-cream">
       Apertura sin romper desde {siteConfig.precioAperturaDesde} IVA incl.{' '}
       <a href={siteConfig.telefonoHref} class="font-semibold text-gold-ink hover:underline">
         {siteConfig.telefono}
       </a>
     </p>
 
-    {showReseñas && !esBaseOperativa && !surBarrioZona && (
-      <p class="mt-4 text-sm text-cream">
+    {showReseñas && !surBarrioZona && (
+      <p class="mt-4 text-cream">
         <span aria-label={`Valoración: ${reseñas.valoracionMedia} de 5`}>{reseñas.valoracionMedia} de 5</span>
         {' '}· {reseñas.totalResenas} reseñas en Google
         {siteConfig.googleMapsUrl && (
@@ -148,17 +202,11 @@ const noindex = !isSurBarrioIndexable(entry.slug);
       </p>
     )}
 
-    {esBaseOperativa && (
-      <div class="mt-8">
-        <GetafeLandingExtras whatsappHref={whatsappHref} />
-      </div>
-    )}
-
     {surBarrioZona && <SurBarrioExtras zona={surBarrioZona} />}
 
-    {!esBaseOperativa && !surBarrioZona && (
-    <section class="mt-8 space-y-2 text-sm text-cream">
-      <h2 class="text-base font-semibold tracking-tight">
+    {!surBarrioZona && (
+    <section class="mt-8 space-y-2 text-cream">
+      <h2 class="font-semibold tracking-tight">
         Cerrajeros en {data.nombre}: urgente y a domicilio
       </h2>
       <p>
@@ -167,24 +215,24 @@ const noindex = !isSurBarrioIndexable(entry.slug);
     </section>
     )}
 
-    {!esBaseOperativa && !surBarrioZona && (
-    <ul class="mt-6 space-y-4 text-sm">
+    {!surBarrioZona && (
+    <ul class="mt-6 space-y-4">
       <li>
-        <h2 class="mb-2 text-sm font-semibold">Urgencias sin daños</h2>
+        <h2 class="mb-2 font-semibold">Urgencias sin daños</h2>
         <p class="text-cream">
           Apertura de puertas blindadas y acorazadas sin romper la cerradura siempre que sea posible. Explicamos
           el trabajo antes de empezar.
         </p>
       </li>
       <li>
-        <h2 class="mb-2 text-sm font-semibold">Cambio e instalación de cerraduras</h2>
+        <h2 class="mb-2 font-semibold">Cambio e instalación de cerraduras</h2>
         <p class="text-cream">
           Cambiamos e instalamos cerraduras y bombines de alta seguridad, con opciones antibumping y antitaladro
           para viviendas y locales en {data.nombre}.
         </p>
       </li>
       <li>
-        <h2 class="mb-2 text-sm font-semibold">Ventanas y herrajes</h2>
+        <h2 class="mb-2 font-semibold">Ventanas y herrajes</h2>
         <p class="text-cream">
           Arreglo de ventanas oscilobatientes y osciloparalelas, así como ajuste de herrajes y cierres que no
           encajan bien.
@@ -193,42 +241,41 @@ const noindex = !isSurBarrioIndexable(entry.slug);
     </ul>
     )}
 
-    {!esBaseOperativa && !surBarrioZona && (
-    <section class="mt-8 space-y-3 text-sm text-cream">
-      <h2 class="text-base font-semibold tracking-tight">
+    {!surBarrioZona && (
+    <section class="mt-8 space-y-3 text-cream">
+      <h2 class="font-semibold tracking-tight">
         Servicios habituales de cerrajería en {data.nombre}
       </h2>
-      <p class="text-sm text-cream-muted">
+      <p class="text-cream-muted">
         Trabajamos a diario con aperturas urgentes, cambios de cerradura y arreglos de ventanas. Estos son algunos
         de los servicios más demandados:
       </p>
-      <ul class="grid gap-2 text-sm">
+      <ul class="grid gap-2">
         {servicios.slice(0, 5).map((servicio) => (
           <li>• {servicio.nombre}</li>
         ))}
       </ul>
-      <p class="text-sm text-cream-muted">
+      <p class="text-cream-muted">
         Si necesitas un trabajo de cerrajería diferente en {data.nombre}, llámanos y te diremos al momento si
         podemos ayudarte.
       </p>
     </section>
     )}
 
-    <section class="mt-8 space-y-3 text-sm text-cream">
-      <h2 class="text-base font-semibold tracking-tight">
+    <section class="mt-8 space-y-3 text-cream">
+      <h2 class="font-semibold tracking-tight">
         Cómo trabajamos en {data.nombre}
       </h2>
-      <p class="text-sm text-cream-muted">
+      <p class="text-cream-muted">
         {data.comoTrabajamos}
       </p>
     </section>
 
-    {!esBaseOperativa && (
-    <section class="mt-8 space-y-3 text-sm text-cream">
-      <h2 class="text-base font-semibold tracking-tight">
+    <section class="mt-8 space-y-3 text-cream">
+      <h2 class="font-semibold tracking-tight">
         Preguntas frecuentes sobre cerrajería urgente en {data.nombre}
       </h2>
-      <div class="space-y-3 text-sm text-cream">
+      <div class="space-y-3 text-cream">
         {faqItems.map((item) => (
           <p>
             <strong>{item.q}</strong> {item.a}
@@ -236,20 +283,13 @@ const noindex = !isSurBarrioIndexable(entry.slug);
         ))}
       </div>
       {entry.data.actualizado && (
-        <p class="mt-3 text-sm text-cream-muted">
+        <p class="mt-3 text-cream-muted">
           Contenido revisado: <time datetime={entry.data.actualizado.toISOString()}>{entry.data.actualizado.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}</time>
         </p>
       )}
     </section>
-    )}
 
-    {esBaseOperativa && entry.data.actualizado && (
-      <p class="mt-3 text-sm text-cream-muted">
-        Contenido revisado: <time datetime={entry.data.actualizado.toISOString()}>{entry.data.actualizado.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}</time>
-      </p>
-    )}
-
-    <section class="mt-8 text-sm text-cream-muted">
+    <section class="mt-8 text-cream-muted">
       <p>
         Si quieres ver el detalle de todos los trabajos que realizamos como aperturas, cambios de cerradura o arreglos
         de ventanas, puedes visitar la página de{' '}
@@ -262,10 +302,10 @@ const noindex = !isSurBarrioIndexable(entry.slug);
 
     {otrasZonas.length > 0 && (
       <section class="mt-8 space-y-3">
-        <h2 class="text-base font-semibold tracking-tight">
+        <h2 class="font-semibold tracking-tight">
           Otras zonas donde atendemos
         </h2>
-        <ul class="grid gap-2 text-sm sm:grid-cols-2">
+        <ul class="grid gap-2 sm:grid-cols-2">
           {otrasZonas.map((other) => (
             <li>
               <a
@@ -277,7 +317,7 @@ const noindex = !isSurBarrioIndexable(entry.slug);
             </li>
           ))}
         </ul>
-        <p class="text-sm text-cream-muted">
+        <p class="text-cream-muted">
           <a href={basePath} class="text-gold-ink hover:underline">Ver todas las zonas</a>
         </p>
       </section>
@@ -285,10 +325,10 @@ const noindex = !isSurBarrioIndexable(entry.slug);
 
     {latestPosts.length > 0 && (
       <section class="mt-10 space-y-3">
-        <h2 class="text-base font-semibold tracking-tight">
+        <h2 class="font-semibold tracking-tight">
           Últimas entradas del blog
         </h2>
-        <ul class="space-y-2 text-sm">
+        <ul class="space-y-2">
           {latestPosts.map((post) => (
             <li>
               <a
@@ -297,20 +337,20 @@ const noindex = !isSurBarrioIndexable(entry.slug);
               >
                 {post.data.title}
               </a>
-              <time datetime={post.data.pubDate.toISOString()} class="ml-2 text-sm text-cream-muted">
+              <time datetime={post.data.pubDate.toISOString()} class="ml-2 text-cream-muted">
                 {post.data.pubDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })}
               </time>
             </li>
           ))}
         </ul>
-        <p class="mt-3 text-sm text-cream-muted">
+        <p class="mt-3 text-cream-muted">
           <a href="/blog" class="text-gold-ink hover:underline">Ver todo el blog</a>
         </p>
       </section>
     )}
 
     <div class="mt-10 flex flex-wrap items-center gap-3">
-      <p class="text-sm text-cream">
+      <p class="text-cream">
         ¿Urgencia ahora? Llámanos y te atendemos en minutos.
       </p>
       <a
@@ -322,10 +362,10 @@ const noindex = !isSurBarrioIndexable(entry.slug);
     </div>
 
     <section class="mt-10">
-      <h2 class="mb-3 text-lg font-semibold tracking-tight">
+      <h2 class="mb-3 font-semibold tracking-tight">
         Consulta para cerrajería en {data.nombre}
       </h2>
-      <p class="mb-4 text-sm text-cream-muted">
+      <p class="mb-4 text-cream-muted">
         Si no es urgente, puedes enviarnos tu consulta y te respondemos lo antes posible.
       </p>
       <ContactForm
@@ -335,4 +375,5 @@ const noindex = !isSurBarrioIndexable(entry.slug);
       />
     </section>
   </section>
+  )}
 </Layout>

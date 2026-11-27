@@ -1,211 +1,379 @@
-﻿---
+---
 import { siteConfig } from '../config/site';
 import {
   getafeBarrios,
   getafeCasosReales,
   getafeCodigosPostales,
   getafeComparativa,
-  getafeFaqsExtra,
-  getafePrecioTiers,
+  getafeCredenciales,
+  getafeFotos,
+  getafeHeroKeywords,
+  getafePrecioHechos,
   getafeServiciosDestacados,
-  getafeTrustPills,
+  type GetafeFotoKey,
 } from '../data/getafe-local';
+import ContactForm from './ContactForm.astro';
+import Icon from './Icon.astro';
 import ReviewsGrid from './ReviewsGrid.astro';
 
 interface Props {
+  intro: string;
+  llegadaTexto: string;
   whatsappHref: string;
+  faqs: Array<{ q: string; a: string }>;
+  comoTrabajamos: string;
+  otrasZonas: Array<{ slug: string; nombre: string }>;
+  latestPosts: Array<{ slug: string; title: string; pubDate: Date }>;
+  actualizado?: Date;
+  basePath?: string;
 }
 
-const { whatsappHref } = Astro.props;
+const {
+  intro,
+  llegadaTexto,
+  whatsappHref,
+  faqs,
+  comoTrabajamos,
+  otrasZonas,
+  latestPosts,
+  actualizado,
+  basePath = '/cerrajero-urgente-24h',
+} = Astro.props;
 const direccion = siteConfig.direccion;
 const profesional = siteConfig.profesional;
 const fotoPath = profesional?.fotoPath;
+const fotoCatedral = getafeFotos.catedral;
+
+function fotoBarrio(key: GetafeFotoKey | undefined) {
+  return key ? getafeFotos[key] : undefined;
+}
 ---
 
-<div class="space-y-10">
-  <ul class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-cream">
-    {getafeTrustPills.map((pill) => (
-      <li>{pill}</li>
-    ))}
-  </ul>
-
-  <div class="flex flex-wrap items-center gap-3">
-    <a
-      href={siteConfig.telefonoHref}
-      class="btn-call"
-    >
-      Llamar ahora: {siteConfig.telefono}
-    </a>
-    <a
-      href={whatsappHref}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn-quiet"
-    >
-      WhatsApp
-    </a>
-    <p class="text-sm text-cream-muted">En Getafe · Responde {profesional?.nombre} · 24h</p>
+{/* Clara → oscura → … → clara (form). Tipografía = global. */}
+<div class="space-y-0">
+  <div class="section-light getafe-fullbleed">
+    <div class="getafe-fullbleed-inner space-y-10">
+      {profesional && (
+        <section class="grid gap-6 sm:grid-cols-[minmax(0,22rem)_1fr]">
+          <div class="mx-auto w-full max-w-[18rem] sm:mx-0 sm:max-w-[22rem]">
+            {fotoPath ? (
+              <img
+                src={fotoPath}
+                alt={`${profesional.nombre}, cerrajero urgente en Getafe`}
+                class="getafe-pro-photo"
+                width="800"
+                height="1000"
+                loading="lazy"
+              />
+            ) : (
+              <div
+                class="getafe-pro-photo flex flex-col items-center justify-center px-3 text-center"
+                aria-hidden="true"
+              >
+                <span class="font-display text-[2rem] font-semibold">{profesional.nombre.charAt(0)}</span>
+                <span class="mt-2">{profesional.nombre}</span>
+              </div>
+            )}
+          </div>
+          <div>
+            <h2 class="font-bold tracking-tight">Hola, soy {profesional.nombre}</h2>
+            <p class="mt-1 font-medium">{profesional.titulo}</p>
+            <p class="mt-3">{profesional.bio}</p>
+            <ul class="getafe-icon-list mt-8">
+              {getafeCredenciales.map((item) => (
+                <li>
+                  <Icon name={item.icon} size={20} class="shrink-0 text-gold-ink" />
+                  <span>{item.text}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-5">
+              <a href={siteConfig.telefonoHref} class="btn-call getafe-section-cta">
+                Llamar: {siteConfig.telefono}
+              </a>
+            </p>
+          </div>
+        </section>
+      )}
+    </div>
   </div>
 
-  {profesional && (
-    <section class="grid gap-6 sm:grid-cols-[minmax(0,11rem)_1fr]">
-      <div class="mx-auto w-full max-w-[11rem] sm:mx-0">
-        {fotoPath ? (
-          <img
-            src={fotoPath}
-            alt={`${profesional.nombre}, cerrajero urgente en Getafe`}
-            class="aspect-square w-full object-cover object-top"
-            width="800"
-            height="800"
-            loading="lazy"
-          />
-        ) : (
-          <div
-            class="flex aspect-square w-full flex-col items-center justify-center px-3 text-center text-sm text-cream-muted"
-            aria-hidden="true"
-          >
-            <span class="font-display text-3xl font-semibold text-cream-muted">{profesional.nombre.charAt(0)}</span>
-            <span class="mt-2">{profesional.nombre}</span>
-          </div>
-        )}
-      </div>
-      <div>
-        <h2 class="text-xl font-bold tracking-tight text-cream sm:text-2xl">
-          Hola, soy {profesional.nombre}
-        </h2>
-        <p class="mt-1 text-sm font-medium text-cream">{profesional.titulo}</p>
-        <p class="mt-3 text-sm text-cream">{profesional.bio}</p>
-        <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-cream">
-          <li>Autónomo registrado</li>
-          <li>Factura con IVA</li>
-          <li>Bizum y tarjeta</li>
-          <li>Garantía por escrito</li>
-          <li>Base en Getafe</li>
+  <div class="section-dark getafe-fullbleed">
+    <div class="getafe-fullbleed-inner space-y-4">
+      <h2 class="font-bold tracking-tight">¿Cuánto va a costar?</h2>
+      <p>Te confirmo un precio orientativo por teléfono antes de salir.</p>
+      <ul class="space-y-4">
+        {getafePrecioHechos.map((hecho) => (
+          <li>
+            <h3 class="font-semibold">
+              {hecho.label}, {hecho.valor}
+            </h3>
+            <p class="mt-1">{hecho.detalle}</p>
+          </li>
+        ))}
+      </ul>
+      <a href={siteConfig.telefonoHref} class="btn-call getafe-section-cta">
+        Llamar: {siteConfig.telefono}
+      </a>
+    </div>
+  </div>
+
+  <div class="section-light getafe-fullbleed">
+    <div class="getafe-fullbleed-inner space-y-6">
+      <h2 class="font-bold tracking-tight">Servicios de cerrajería urgente en Getafe</h2>
+      <p>{getafeHeroKeywords}</p>
+      <figure class="getafe-figure">
+        <img
+          src={fotoCatedral.src}
+          srcset={fotoCatedral.srcSet}
+          sizes={fotoCatedral.sizes}
+          alt={fotoCatedral.alt}
+          width="1080"
+          height="720"
+          loading="lazy"
+        />
+        <figcaption>
+          {fotoCatedral.alt} ·{' '}
+          <a href={fotoCatedral.commonsUrl} target="_blank" rel="noopener noreferrer">
+            {fotoCatedral.autor}, Wikimedia Commons
+          </a>
+          {' '}· {fotoCatedral.licencia}
+        </figcaption>
+      </figure>
+      <ul class="space-y-4">
+        {getafeServiciosDestacados.map((servicio) => (
+          <li>
+            <h3 class="font-semibold">
+              <span class="flex items-center gap-2">
+                <Icon name={servicio.icon} size={22} class="shrink-0 text-gold-ink" />
+                <span>
+                  {servicio.titulo}{' '}
+                  <span class="font-normal">({servicio.precio})</span>
+                </span>
+              </span>
+            </h3>
+            <p class="mt-1">{servicio.bullets.join('. ')}.</p>
+            <a href={servicio.href} class="hover:underline">Ver más información</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  {getafeCasosReales.length > 0 && (
+    <section class="section-dark getafe-fullbleed">
+      <div class="getafe-fullbleed-inner space-y-4">
+        <h2 class="font-bold tracking-tight">Situaciones que hemos resuelto en Getafe</h2>
+        <ul class="space-y-4">
+          {getafeCasosReales.map((caso) => (
+            <li>
+              <h3 class="font-semibold">{caso.etiqueta}: {caso.titulo}</h3>
+              <p class="mt-2">{caso.resumen}</p>
+              <p class="mt-2">{caso.detalle}</p>
+              {caso.precio && <p class="mt-2">{caso.precio}</p>}
+              <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                <a href={caso.href} class="hover:underline">{caso.enlaceLabel}</a>
+                {caso.blogHref && caso.blogLabel && (
+                  <a href={caso.blogHref} class="hover:underline">{caso.blogLabel}</a>
+                )}
+              </p>
+            </li>
+          ))}
         </ul>
       </div>
     </section>
   )}
 
-  <section class="space-y-4">
-    <h2 class="text-xl font-bold tracking-tight sm:text-2xl">¿Cuánto va a costar?</h2>
-    <p class="text-sm text-cream-muted">Precio orientativo confirmado por teléfono antes de salir.</p>
-    <dl class="space-y-4 text-sm">
-      {getafePrecioTiers.map((tier) => (
-        <div>
-          <dt class="font-semibold text-cream">{tier.nombre}: {tier.precio}</dt>
-          <dd class="mt-1 text-cream">{tier.bullets.join('. ')}.</dd>
-        </div>
-      ))}
-    </dl>
-    <a href={siteConfig.telefonoHref} class="btn-call">Llamar: {siteConfig.telefono}</a>
-  </section>
+  <div class="section-light getafe-fullbleed">
+    <div class="getafe-fullbleed-inner space-y-6">
+      <section id="barrios-getafe" class="space-y-6">
+        <h2 class="font-bold tracking-tight">Cerrajero en todos los barrios de Getafe</h2>
+        <p>
+          Con base en {direccion?.calle ?? 'Getafe'}, atiendo urgencias en todo el municipio en 10 a 20 minutos.
+        </p>
+        <ul class="space-y-8">
+          {getafeBarrios.map((barrio) => {
+            const foto = fotoBarrio('fotoKey' in barrio ? barrio.fotoKey : undefined);
+            return (
+              <li id={barrio.id} class="space-y-3">
+                <h3 class="font-semibold">{barrio.nombre}</h3>
+                <p>{barrio.nota}</p>
+                {foto && (
+                  <figure class="getafe-figure">
+                    <img
+                      src={foto.src}
+                      srcset={foto.srcSet}
+                      sizes={foto.sizes}
+                      alt={foto.alt}
+                      width="1080"
+                      height="720"
+                      loading="lazy"
+                    />
+                    <figcaption>
+                      {foto.alt} ·{' '}
+                      <a href={foto.commonsUrl} target="_blank" rel="noopener noreferrer">
+                        {foto.autor}, Wikimedia Commons
+                      </a>
+                      {' '}· {foto.licencia}
+                    </figcaption>
+                  </figure>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        <p>
+          Cubrimos los códigos postales {getafeCodigosPostales.join(', ')}.
+        </p>
+      </section>
+    </div>
+  </div>
 
-  <section class="space-y-4">
-    <h2 class="text-xl font-bold tracking-tight sm:text-2xl">
-      Servicios de cerrajería urgente en Getafe
-    </h2>
-    <ul class="space-y-4 text-sm">
-      {getafeServiciosDestacados.map((servicio) => (
-        <li>
-          <h3 class="font-semibold text-cream">
-            {servicio.titulo} <span class="font-normal text-cream">({servicio.precio})</span>
-          </h3>
-          <p class="mt-1 text-cream">{servicio.bullets.join('. ')}.</p>
-          <a href={servicio.href} class="text-gold-ink hover:underline">Ver más información</a>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  {getafeCasosReales.length > 0 && (
-    <section class="space-y-4">
-      <h2 class="text-xl font-bold tracking-tight sm:text-2xl">Situaciones que hemos resuelto en Getafe</h2>
-      <ul class="space-y-4 text-sm">
-        {getafeCasosReales.map((caso) => (
+  <div class="section-dark getafe-fullbleed">
+    <div class="getafe-fullbleed-inner space-y-4">
+      <h2 class="font-bold tracking-tight">Por qué llamarnos si estás en Getafe</h2>
+      <ul class="getafe-icon-list getafe-icon-list--on-dark">
+        {getafeComparativa.map((row) => (
           <li>
-            <h3 class="font-semibold text-cream">{caso.etiqueta}: {caso.titulo}</h3>
-            <p class="mt-2 text-cream">{caso.resumen}</p>
-            <p class="mt-2 text-cream">{caso.detalle}</p>
-            {caso.precio && <p class="mt-2 text-cream">{caso.precio}</p>}
+            <Icon name={row.icon} size={20} class="shrink-0 text-[var(--gold-dim)]" />
+            <span>{row.text}</span>
           </li>
         ))}
       </ul>
-    </section>
-  )}
-
-  <section class="space-y-4">
-    <h2 class="text-xl font-bold tracking-tight sm:text-2xl">
-      Cerrajero en todos los barrios de Getafe
-    </h2>
-    <p class="text-sm text-cream">
-      Con base en {direccion?.calle ?? 'Getafe'}, atendemos urgencias en todo el municipio en 10–20 minutos.
-    </p>
-    <ul class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-cream">
-      {getafeBarrios.map((barrio) => (
-        <li>{barrio}</li>
-      ))}
-    </ul>
-    <p class="text-sm text-cream-muted">
-      Códigos postales: {getafeCodigosPostales.join(', ')}.
-    </p>
-  </section>
-
-  <section class="space-y-4">
-    <h2 class="text-xl font-bold tracking-tight sm:text-2xl">
-      Por qué llamarnos si estás en Getafe
-    </h2>
-    <div class="overflow-x-auto">
-      <table class="w-full min-w-[320px] text-left text-sm">
-        <thead class="border-b border-[var(--line)] text-sm text-cream-muted">
-          <tr>
-            <th class="px-4 py-3 font-semibold">Criterio</th>
-            <th class="px-4 py-3 font-semibold text-gold-ink">{siteConfig.nombreComercial}</th>
-            <th class="px-4 py-3 font-semibold">Otros cerrajeros</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-[var(--line)] text-cream">
-          {getafeComparativa.map((row) => (
-            <tr>
-              <td class="px-4 py-3 text-cream-muted">{row.label}</td>
-              <td class="px-4 py-3 font-medium text-cream">{row.nosotros}</td>
-              <td class="px-4 py-3">{row.otros}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
     </div>
-  </section>
+  </div>
 
-  <ReviewsGrid />
+  <div class="section-light getafe-fullbleed">
+    <div class="getafe-fullbleed-inner">
+      <ReviewsGrid />
+    </div>
+  </div>
 
-  <section class="space-y-4 text-sm text-cream">
-    <h2 class="text-xl font-bold tracking-tight text-cream sm:text-2xl">
-      Cerrajero en Getafe: todo lo que necesitas saber
-    </h2>
-    {getafeFaqsExtra.map((faq) => (
-      <div class="space-y-1">
-        <h3 class="font-semibold text-cream">{faq.q}</h3>
-        <p class="text-cream-muted">{faq.a}</p>
+  <div class="section-dark getafe-fullbleed">
+    <div class="getafe-fullbleed-inner space-y-10">
+      <section class="space-y-4">
+        <h2 class="font-bold tracking-tight">También en Getafe</h2>
+        <ul class="space-y-2">
+          <li>
+            <a href="/puertas-antiokupas/getafe" class="hover:underline">Puertas antiokupas en Getafe</a>
+          </li>
+          <li>
+            <a href="/duplicado-llaves-coche/getafe" class="hover:underline">Duplicado de llaves de coche en Getafe</a>
+          </li>
+          <li>
+            <a href="/blog/caso-real-apertura-comercio-las-margaritas-getafe" class="hover:underline">
+              Caso real: apertura de comercio en Las Margaritas
+            </a>
+          </li>
+          <li>
+            <a href="/blog/caso-real-cambio-bombin-sector-iii-getafe" class="hover:underline">
+              Caso real: cambio de bombín en Sector III
+            </a>
+          </li>
+          <li>
+            <a href="/blog/caso-real-portal-juan-de-la-cierva-getafe" class="hover:underline">
+              Caso real: portal en Juan de la Cierva
+            </a>
+          </li>
+          <li>
+            <a href="/servicios" class="hover:underline">Todos los servicios de cerrajería</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="font-bold tracking-tight">Cerrajero en Getafe, lo que necesitas saber</h2>
+        {faqs.map((faq) => (
+          <div class="space-y-1">
+            <h3 class="font-semibold">{faq.q}</h3>
+            <p>{faq.a}</p>
+          </div>
+        ))}
+        <p>
+          También cubrimos municipios cercanos:{' '}
+          <a href="/cerrajero-urgente-24h/leganes" class="hover:underline">Leganés</a>,{' '}
+          <a href="/cerrajero-urgente-24h/fuenlabrada" class="hover:underline">Fuenlabrada</a>,{' '}
+          <a href="/cerrajero-urgente-24h/parla" class="hover:underline">Parla</a>,{' '}
+          <a href="/cerrajero-urgente-24h/pinto" class="hover:underline">Pinto</a>,{' '}
+          <a href="/cerrajero-urgente-24h/valdemoro" class="hover:underline">Valdemoro</a> y{' '}
+          <a href="/cerrajero-urgente-24h/villaverde" class="hover:underline">Villaverde</a>.
+        </p>
+      </section>
+
+      {otrasZonas.length > 0 && (
+        <section class="space-y-3">
+          <h2 class="font-bold tracking-tight">Otras zonas donde atendemos</h2>
+          <ul class="grid gap-2 sm:grid-cols-2">
+            {otrasZonas.map((other) => (
+              <li>
+                <a href={`${basePath}/${other.slug}`} class="hover:underline">
+                  Cerrajero 24h en {other.nombre}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p>
+            <a href={basePath} class="underline hover:no-underline">Ver todas las zonas</a>
+          </p>
+        </section>
+      )}
+
+      {latestPosts.length > 0 && (
+        <section class="space-y-3">
+          <h2 class="font-bold tracking-tight">Últimas entradas del blog</h2>
+          <ul class="space-y-2">
+            {latestPosts.map((post) => (
+              <li>
+                <a href={`/blog/${post.slug}`} class="hover:underline">{post.title}</a>
+                <time datetime={post.pubDate.toISOString()} class="ml-2">
+                  {post.pubDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })}
+                </time>
+              </li>
+            ))}
+          </ul>
+          <p>
+            <a href="/blog" class="underline hover:no-underline">Ver todo el blog</a>
+          </p>
+        </section>
+      )}
+
+      <div class="flex flex-wrap items-center gap-3">
+        <p>Si tienes una urgencia en Getafe, te atiende {profesional?.nombre}.</p>
+        <a href={siteConfig.telefonoHref} class="btn-call">{siteConfig.telefono}</a>
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn-quiet">WhatsApp</a>
       </div>
-    ))}
-    <p>
-      También cubrimos municipios cercanos:{' '}
-      <a href="/cerrajero-urgente-24h/leganes" class="text-gold-ink hover:underline">Leganés</a>,{' '}
-      <a href="/cerrajero-urgente-24h/fuenlabrada" class="text-gold-ink hover:underline">Fuenlabrada</a>,{' '}
-      <a href="/cerrajero-urgente-24h/parla" class="text-gold-ink hover:underline">Parla</a>,{' '}
-      <a href="/cerrajero-urgente-24h/pinto" class="text-gold-ink hover:underline">Pinto</a>,{' '}
-      <a href="/cerrajero-urgente-24h/valdemoro" class="text-gold-ink hover:underline">Valdemoro</a> y{' '}
-      <a href="/cerrajero-urgente-24h/villaverde" class="text-gold-ink hover:underline">Villaverde</a>.
-    </p>
-  </section>
+    </div>
+  </div>
 
-  <div class="flex flex-wrap items-center gap-3">
-    <p class="text-sm text-cream">¿Urgencia en Getafe? Te atiende {profesional?.nombre}.</p>
-    <a href={siteConfig.telefonoHref} class="btn-call">
-      {siteConfig.telefono}
-    </a>
-    <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="text-sm text-gold-ink hover:underline">
-      WhatsApp
-    </a>
+  <div class="section-light getafe-fullbleed">
+    <div class="getafe-fullbleed-inner space-y-8">
+      <section class="space-y-3">
+        <h2 class="font-bold tracking-tight">Cómo trabajamos en Getafe</h2>
+        <p>{intro}</p>
+        <p>{llegadaTexto}</p>
+        <p>{comoTrabajamos}</p>
+        <p>
+          El detalle de aperturas, cambios de cerradura y ventanas está en{' '}
+          <a href="/servicios" class="underline hover:no-underline">servicios de cerrajería</a>.
+        </p>
+      </section>
+      <section>
+        <ContactForm
+          idPrefix="getafe-footer"
+          barrio="Getafe"
+          title="Consulta en Getafe, no urgente"
+          subtitle="Presupuestos y dudas por escrito. Si es una urgencia, llama."
+        />
+      </section>
+      {actualizado && (
+        <p>
+          Este contenido se revisó en{' '}
+          <time datetime={actualizado.toISOString()}>
+            {actualizado.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}
+          </time>
+          .
+        </p>
+      )}
+    </div>
   </div>
 </div>

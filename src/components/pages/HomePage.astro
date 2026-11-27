@@ -68,14 +68,14 @@ const workPairs = MEDIA.workPairs
 
   <section class="home-hero -mx-4 grid lg:mx-0 lg:min-h-[min(70vh,42rem)] lg:grid-cols-2 lg:items-stretch lg:gap-8">
     <div class="order-2 flex flex-col justify-center gap-5 px-4 py-8 lg:order-1 lg:px-0 lg:py-6">
-      <p class="font-display text-4xl font-bold tracking-tight text-cream sm:text-5xl lg:text-6xl">
+      <p class="brand-lockup font-display font-bold tracking-tight text-cream">
         {brand}
       </p>
-      <h1 class="font-display text-2xl font-bold tracking-tight text-cream sm:text-3xl lg:text-4xl">
+      <h1 class="font-display font-bold tracking-tight text-cream">
         {copy.heroTitle}
       </h1>
       <span class="hero-rule" data-hero-rule aria-hidden="true"></span>
-      <p class="text-sm text-cream sm:text-base" set:html={copy.heroIntroHtml} />
+      <p class="text-cream" set:html={copy.heroIntroHtml} />
       <div class="flex flex-wrap items-center gap-3">
         <a href={siteConfig.telefonoHref} class="btn-call">
           {copy.ctaCall} · {siteConfig.telefono}
@@ -88,7 +88,7 @@ const workPairs = MEDIA.workPairs
         >
           {copy.ctaWhatsApp}
         </a>
-        <p class="w-full text-sm text-cream sm:w-auto">
+        <p class="w-full text-cream sm:w-auto">
           {copy.ctaSub}
         </p>
       </div>
@@ -115,7 +115,7 @@ const workPairs = MEDIA.workPairs
     </figure>
   </section>
 
-  <ul class="mt-8 grid gap-2 text-sm text-cream sm:grid-cols-2">
+  <ul class="mt-8 grid gap-2 text-cream sm:grid-cols-2">
     {copy.bullets.map((line) => (
       <li>{line}</li>
     ))}
@@ -123,46 +123,46 @@ const workPairs = MEDIA.workPairs
 
   <dl class="mt-10 grid gap-6 sm:grid-cols-2">
     <div>
-      <dt class="flex items-center gap-2 text-sm text-cream-muted">
+      <dt class="flex items-center gap-2 text-cream-muted">
         <Icon name={HOME_STATS_ICONS.arrival} size={18} class="shrink-0 text-gold-ink" />
         {copy.stats.arrivalLabel}
       </dt>
       <dd>
-        <p class="font-display text-2xl font-bold tracking-tight text-cream">20–30 min</p>
-        <p class="mt-1 text-sm text-cream-muted">{copy.stats.arrivalSub}</p>
+        <p class="font-display font-bold tracking-tight text-cream">20–30 min</p>
+        <p class="mt-1 text-cream-muted">{copy.stats.arrivalSub}</p>
       </dd>
     </div>
     <div>
-      <dt class="flex items-center gap-2 text-sm text-cream-muted">
+      <dt class="flex items-center gap-2 text-cream-muted">
         <Icon name={HOME_STATS_ICONS.availability} size={18} class="shrink-0 text-gold-ink" />
         {copy.stats.availLabel}
       </dt>
       <dd>
-        <p class="font-display text-2xl font-bold tracking-tight text-cream">24/7</p>
-        <p class="mt-1 text-sm text-cream-muted">{copy.stats.availSub}</p>
+        <p class="font-display font-bold tracking-tight text-cream">24/7</p>
+        <p class="mt-1 text-cream-muted">{copy.stats.availSub}</p>
       </dd>
     </div>
     <div>
-      <dt class="flex items-center gap-2 text-sm text-cream-muted">
+      <dt class="flex items-center gap-2 text-cream-muted">
         <Icon name={HOME_STATS_ICONS.price} size={18} class="shrink-0 text-gold-ink" />
         {copy.stats.priceLabel}
       </dt>
       <dd>
-        <p class="font-display text-2xl font-bold tracking-tight text-cream">{copy.stats.priceValue}</p>
-        <p class="mt-1 text-sm text-cream-muted">{copy.stats.priceSub}</p>
+        <p class="font-display font-bold tracking-tight text-cream">{copy.stats.priceValue}</p>
+        <p class="mt-1 text-cream-muted">{copy.stats.priceSub}</p>
       </dd>
     </div>
     {showReseñas && reseñas ? (
       <div>
-        <dt class="flex items-center gap-2 text-sm text-cream-muted">
+        <dt class="flex items-center gap-2 text-cream-muted">
           <Icon name={HOME_STATS_ICONS.rating} size={18} class="shrink-0 text-gold-ink" />
           {copy.stats.ratingLabel}
         </dt>
         <dd>
-          <p class="font-display text-2xl font-bold tracking-tight text-cream">
+          <p class="font-display font-bold tracking-tight text-cream">
             {reseñas.valoracionMedia} de 5
           </p>
-          <p class="mt-1 text-sm text-cream-muted">{ratingSub}</p>
+          <p class="mt-1 text-cream-muted">{ratingSub}</p>
         </dd>
       </div>
     ) : null}
@@ -171,23 +171,23 @@ const workPairs = MEDIA.workPairs
   {showReseñas && reseñas && (
     <section class="section-cream reveal -mx-4 mt-10 space-y-6 px-4 py-10">
       <div class="space-y-2">
-        <h2 class="text-lg font-semibold tracking-tight">
+        <h2 class="font-semibold tracking-tight">
           {copy.reviews.title}
         </h2>
         {copy.reviews.noteHtml ? (
-          <p class="text-sm text-cream-muted">{copy.reviews.noteHtml}</p>
+          <p class="text-cream-muted">{copy.reviews.noteHtml}</p>
         ) : null}
         <p class="flex flex-wrap items-baseline gap-x-3 gap-y-1" aria-label={ratingAria}>
-          <span class="font-display text-2xl font-bold tracking-tight text-cream">
+          <span class="font-display font-bold tracking-tight text-cream">
             {reseñas.valoracionMedia} de 5
           </span>
-          <span class="text-sm text-cream-muted">{ratingSub}</span>
+          <span class="text-cream-muted">{ratingSub}</span>
           {siteConfig.googleMapsUrl && (
             <a
               href={siteConfig.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-sm font-medium text-gold-ink hover:underline"
+              class="font-medium text-gold-ink hover:underline"
             >
               {copy.reviews.seeAllGoogle}
             </a>
@@ -198,7 +198,7 @@ const workPairs = MEDIA.workPairs
         <ul class="grid gap-6 sm:grid-cols-2">
           {reseñas.reseñas.slice(0, 4).map((r) => (
             <li
-              class="quote-rule text-sm"
+              class="quote-rule"
               {...(copy.locale === 'en' ? { lang: 'es' } : {})}
             >
               <div class="mb-3 flex items-baseline justify-between gap-3">
@@ -206,7 +206,7 @@ const workPairs = MEDIA.workPairs
                 <span class="shrink-0 text-cream-muted">{r.valoracion} de 5</span>
               </div>
               <p class="text-cream leading-relaxed">"{r.texto}"</p>
-              <time datetime={r.fecha} class="mt-3 block text-sm text-cream-muted">
+              <time datetime={r.fecha} class="mt-3 block text-cream-muted">
                 {new Date(r.fecha).toLocaleDateString(copy.dateLocale, {
                   day: 'numeric',
                   month: 'long',
@@ -221,8 +221,8 @@ const workPairs = MEDIA.workPairs
   )}
 
   <section class="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center">
-    <div class="space-y-3 text-sm text-cream">
-      <h2 class="text-lg font-semibold tracking-tight">
+    <div class="space-y-3 text-cream">
+      <h2 class="font-semibold tracking-tight">
         {copy.block24h.title}
       </h2>
       <p set:html={copy.block24h.bodyHtml} />
@@ -242,12 +242,12 @@ const workPairs = MEDIA.workPairs
 
   {workPairs.length > 0 && (
     <section class="reveal mt-12 space-y-4">
-      <h2 class="text-lg font-semibold tracking-tight">{copy.works.title}</h2>
-      <p class="text-sm text-cream-muted">{copy.works.intro}</p>
+      <h2 class="font-semibold tracking-tight">{copy.works.title}</h2>
+      <p class="text-cream-muted">{copy.works.intro}</p>
       <ul class="grid gap-8 sm:grid-cols-2">
         {workPairs.map((job) => (
           <li class="space-y-3">
-            <p class="text-sm font-semibold text-cream">{job.caption}</p>
+            <p class="font-semibold text-cream">{job.caption}</p>
             <div class="grid grid-cols-2 gap-2">
               <figure class="space-y-1">
                 <img
@@ -259,7 +259,7 @@ const workPairs = MEDIA.workPairs
                   loading="lazy"
                   decoding="async"
                 />
-                <figcaption class="text-sm font-medium text-cream-muted">{copy.works.beforeLabel}</figcaption>
+                <figcaption class="font-medium text-cream-muted">{copy.works.beforeLabel}</figcaption>
               </figure>
               <figure class="space-y-1">
                 <img
@@ -271,7 +271,7 @@ const workPairs = MEDIA.workPairs
                   loading="lazy"
                   decoding="async"
                 />
-                <figcaption class="text-sm font-medium text-cream-muted">{copy.works.afterLabel}</figcaption>
+                <figcaption class="font-medium text-cream-muted">{copy.works.afterLabel}</figcaption>
               </figure>
             </div>
           </li>
@@ -281,11 +281,11 @@ const workPairs = MEDIA.workPairs
   )}
 
   <section class="reveal mt-12 space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">
+    <h2 class="font-semibold tracking-tight">
       {copy.areasTitle}
     </h2>
-    <p class="text-sm text-cream-muted" set:html={copy.areasIntroHtml} />
-    <ul class="grid max-w-xl text-sm">
+    <p class="text-cream-muted" set:html={copy.areasIntroHtml} />
+    <ul class="grid max-w-xl">
       {barriosDestacados.map((entry) => {
         const esBase = entry.slug === siteConfig.baseBarrioSlug;
         return (
@@ -296,7 +296,7 @@ const workPairs = MEDIA.workPairs
               class="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--line)] py-3 text-cream"
             >
               <span class="font-semibold">{esBase ? 'Cerrajero urgente Getafe' : entry.data.nombre}</span>
-              <span class="shrink-0 text-sm font-medium text-gold-ink">
+              <span class="shrink-0 font-medium text-gold-ink">
                 {esBase ? 'Base · 10-20 min' : copy.barrioLinkSuffix}
                 <span aria-hidden="true"> →</span>
               </span>
@@ -308,29 +308,29 @@ const workPairs = MEDIA.workPairs
     <a
       href="/cerrajero-urgente-24h"
       {...(copy.areaLinksHreflang ? { hreflang: copy.areaLinksHreflang } : {})}
-      class="inline-flex min-h-11 items-center text-sm font-medium text-gold-ink hover:underline"
+      class="inline-flex min-h-11 items-center font-medium text-gold-ink hover:underline"
     >
       {copy.areasSeeAll}
     </a>
   </section>
 
-  <section class="section-cream reveal -mx-4 mt-12 space-y-4 px-4 py-10 text-sm text-cream">
-    <h2 class="text-lg font-semibold tracking-tight">
+  <section class="section-cream reveal -mx-4 mt-12 space-y-4 px-4 py-10 text-cream">
+    <h2 class="font-semibold tracking-tight">
       {whyTitle}
     </h2>
     <p set:html={copy.why.leadHtml} />
     <ul class="mt-2">
       {copy.why.cards.map((card) => (
         <li class="border-b border-[var(--line)] py-4">
-          <h3 class="text-base font-semibold text-cream">{card.title}</h3>
-          <p class="mt-1 text-sm text-cream-muted">{card.body}</p>
+          <h3 class="font-semibold text-cream">{card.title}</h3>
+          <p class="mt-1 text-cream-muted">{card.body}</p>
         </li>
       ))}
     </ul>
   </section>
 
-  <section class="reveal mt-12 space-y-3 text-sm text-cream">
-    <h2 class="text-lg font-semibold tracking-tight">
+  <section class="reveal mt-12 space-y-3 text-cream">
+    <h2 class="font-semibold tracking-tight">
       {copy.faqSectionTitle}
     </h2>
     <div class="faq-list">
@@ -343,8 +343,8 @@ const workPairs = MEDIA.workPairs
     </div>
   </section>
 
-  <section class="section-cream reveal -mx-4 mt-12 space-y-3 px-4 py-10 text-sm text-cream">
-    <h2 class="text-lg font-semibold tracking-tight">
+  <section class="section-cream reveal -mx-4 mt-12 space-y-3 px-4 py-10 text-cream">
+    <h2 class="font-semibold tracking-tight">
       {servicesTitle}
     </h2>
     <p class="text-cream-muted" set:html={copy.servicesSection.introHtml} />
@@ -363,7 +363,7 @@ const workPairs = MEDIA.workPairs
               </span>
               <span class="mt-1 block text-cream-muted">{servicio.descripcionCorta}</span>
             </span>
-            <span class="shrink-0 pt-0.5 text-sm font-medium text-gold-ink">
+            <span class="shrink-0 pt-0.5 font-medium text-gold-ink">
               {copy.servicesSection.linkSuffix}
               <span aria-hidden="true"> →</span>
             </span>

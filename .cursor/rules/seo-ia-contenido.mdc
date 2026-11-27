@@ -1,0 +1,42 @@
+---
+description: SEO e IA generativa (Google + prosa del repo). Contenido útil, no spam, no mitos GEO; estilo de párrafos 2A.
+alwaysApply: true
+---
+
+# SEO e IA (contenido)
+
+Fuentes a respetar (resumen operativo; no copiar páginas enteras):
+
+- [Guía Google: optimización para IA generativa](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=es)
+- [5 AI SEO rules (prioridad práctica)](https://agenticstorefront.com/blog/five-ai-seo-rules-what-to-prioritize/)
+- Postura pública Google (p. ej. Danny Sullivan / SearchLiaison): **no hay penalización por ser contenido de IA**; mandan calidad, utilidad y políticas de spam. Ver hilos enlazados por el equipo; no reescribir «para detectarores».
+- No aplicar las reglas de Wikipedia contra contenido de IA como si fueran de Google o de este repo.
+
+Si choca con RGPD / LOPDGDD / LSSI-CE, gana la ley española.
+
+## Qué priorizar
+
+1. Contenido útil, no genérico, con punto de vista propio (experiencia local, datos reales de `data.ts` / `CONTEXT.md`).
+2. SEO técnico básico: indexable, rastreable, HTML legible, buen móvil, poco duplicado inútil.
+3. Evidencia original cuando exista (casos reales, fotos con licencia, precios/teléfono verificables).
+4. Schema preciso solo si describe la página (FAQ, LocalBusiness, Service); no como truco para «citas» de chatbots.
+5. Menciones y reseñas **reales**; nada comprado ni inventado.
+6. Medir consultas reales de cliente con el tiempo; no fórmulas mágicas de GEO/AEO.
+
+## Qué ignorar o no hacer
+
+- Archivos `llms.txt` u otro marcado «especial para IA» como requisito de Google (Google no los usa para ranking).
+- Fragmentar o reescribir copy solo para sistemas de IA.
+- Buscar menciones no auténticas.
+- Spam a gran escala: muchas landings casi iguales sin valor añadido (abuso de contenido a gran escala).
+- Confiar en detectores de IA o en «trucos» de terceros con métricas internas de Google.
+
+## Prosa de este repo (capricho)
+
+Detalle también en `DESIGN.md` → Copy.
+
+- Párrafos continuos de varias frases bien formadas.
+- Cada párrafo empieza en **mayúscula** y termina en **punto**.
+- Evitar estilo telegráfico (`Nota:`, `Tip;`, encadenar con `:` / `;` como muletilla).
+- Listas solo para hechos escaneables (precios, FAQs, barrios); narración en prosa.
+- Valor único por URL; sin reseñas ni cifras inventadas.

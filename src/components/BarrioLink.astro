@@ -5,11 +5,11 @@ const { href, title, subtitle } = Astro.props;
 
 <a
   href={href}
-  class="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--line)] py-3 text-sm text-cream"
+  class="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--line)] py-3 text-cream"
 >
   <span class="min-w-0">
     <span class="block font-semibold">{title}</span>
-    {subtitle && <span class="mt-1 block text-sm text-cream-muted">{subtitle}</span>}
+    {subtitle && <span class="mt-1 block text-cream-muted">{subtitle}</span>}
   </span>
   <span class="shrink-0 font-medium text-gold-ink" aria-hidden="true">→</span>
 </a>

@@ -14,17 +14,17 @@ const whatsappHref = `${siteConfig.whatsappUrl}?text=${encodeURIComponent(whatsa
 ---
 
 <Layout {title} {description} noindex={true}>
-  <section class="space-y-8 text-sm text-cream">
+  <section class="space-y-8 text-cream">
     <div class="space-y-4">
-      <h1 class="text-2xl font-extrabold tracking-tight text-cream sm:text-3xl">
+      <h1 class="font-extrabold tracking-tight text-cream">
         La página que deseas ver no existe
       </h1>
-      <p class="text-sm text-cream sm:text-base">
+      <p class="text-cream">
         Pero no te preocupes: <strong class="text-cream">llámanos o escríbenos sin compromiso</strong> y dinos
         en qué podemos ayudarte. Urgencias de cerrajería 24 horas en Madrid y sur. Te atiende{' '}
         {siteConfig.profesional?.nombre ?? 'el cerrajero'} directamente.
       </p>
-      <p class="text-sm text-cream-muted">
+      <p class="text-cream-muted">
         Si buscabas Getafe:{' '}
         <a href="/cerrajero-urgente-24h/getafe" class="text-gold-ink hover:underline">
           cerrajero urgente en Getafe

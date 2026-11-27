@@ -2,26 +2,25 @@
 nombre: "Getafe"
 esBaseOperativa: true
 seoTitle: "Cerrajero urgente Getafe 24h | Desde 90€"
-seoDescription: "Cerrajero urgente en Getafe 24h. Erickson, base en Getafe, 10-20 min. Desde 90€ IVA incl. Precio cerrado. ☎ 659 81 05 70."
+seoDescription: "Cerrajero a domicilio en Getafe las 24 horas. Base en el municipio con llegada habitual de 10 a 20 minutos. Apertura sin romper desde 90 € con IVA incluido y precio cerrado. Llama al 659 81 05 70."
 introExtra: >
-  Erickson, cerrajero con base operativa en Getafe (Calle Progreso 2). Conoce el casco, Getafe Norte,
-  Las Margaritas, El Bercial y las zonas de expansión: portales residenciales, comunidades de vecinos y
-  viviendas unifamiliares. Cuando llamas desde Getafe, te atiende Erickson: sin centralitas ni intermediarios.
+  Conozco el casco, Getafe Norte, Las Margaritas, El Bercial y el resto del municipio,
+  con portales, locales y unifamiliares. Si me llamas desde aquí, te atiendo yo, sin centralita.
 comoTrabajamos: >
-  Cuando me llamas desde Getafe hago una valoración previa por teléfono: soluciones posibles y rango de
-  precio aproximado. Al llegar reviso puerta y cerradura, confirmo el presupuesto contigo y solo empiezo
-  cuando lo aceptas. Precio cerrado antes de actuar.
+  Por teléfono te digo qué suele resolverse en tu caso y un rango de precio. En la puerta
+  reviso cerradura y marco, te confirmo el importe y solo empiezo si estás de acuerdo.
+  El precio queda cerrado antes de actuar.
 llegadaTexto: >
-  En Getafe llego en 10–20 minutos desde que confirmamos el aviso: es mi base. En hora punta puede
-  alargarse ligeramente; de madrugada suele ser aún más rápido.
+  Desde la base en Getafe suelo llegar en 10 a 20 minutos tras confirmar el aviso.
+  En hora punta puede alargarse un poco y de madrugada casi siempre es más rápido.
 faqLlegada: >
-  En Getafe atendemos la mayoría de avisos en 10–20 minutos (somos de la zona, base en Calle Progreso).
-  Si el tráfico puede retrasarnos, te avisamos por teléfono antes de salir.
+  En Getafe atendemos la mayoría de avisos en 10 a 20 minutos porque somos de la zona y
+  la base está en Calle Progreso. Si el tráfico puede retrasarnos, te avisamos por teléfono antes de salir.
 faqPrecio: >
-  Apertura sin romper desde 90 € IVA incl. Te damos precio orientativo por teléfono y lo confirmamos
-  en persona antes de empezar. Sin sorpresas al terminar.
+  La apertura sin romper parte desde 90 € con IVA incluido. Te damos un precio orientativo
+  por teléfono y lo confirmamos en persona antes de empezar, sin sorpresas al terminar.
 faqFestivos: >
-  Sí: cerrajero urgente en Getafe las 24 horas todos los días del año, incluidos fines de semana,
+  Sí. Hay cerrajero urgente en Getafe las 24 horas todos los días del año, incluidos fines de semana,
   festivos y noches.
-actualizado: 2026-06-26
+actualizado: 2026-11-22
 ---

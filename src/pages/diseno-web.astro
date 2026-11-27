@@ -8,8 +8,8 @@ const dev = siteConfig.desarrollador;
 ---
 
 <Layout {title} {description}>
-  <section class="mx-auto max-w-xl space-y-6 text-sm text-cream">
-    <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">
+  <section class="mx-auto max-w-xl space-y-6 text-cream">
+    <h1 class="font-extrabold tracking-tight">
       Diseño y desarrollo web
     </h1>
     <p class="text-cream-muted">
@@ -27,8 +27,8 @@ const dev = siteConfig.desarrollador;
             dev.nombre
           )}
         </p>
-        {dev.texto && <p class="text-sm text-cream-muted">{dev.texto}</p>}
-        <ul class="space-y-1.5 text-sm text-cream">
+        {dev.texto && <p class="text-cream-muted">{dev.texto}</p>}
+        <ul class="space-y-1.5 text-cream">
           {dev.url && (
             <li>
               <a href={dev.url} class="text-gold-ink hover:underline" target="_blank" rel="noopener noreferrer">
@@ -51,7 +51,7 @@ const dev = siteConfig.desarrollador;
             </li>
           )}
         </ul>
-        <p class="pt-1 text-sm text-cream-muted">
+        <p class="pt-1 text-cream-muted">
           Si quieres una web como esta o necesitas diseño o desarrollo a medida, contacta sin compromiso.
         </p>
       </div>

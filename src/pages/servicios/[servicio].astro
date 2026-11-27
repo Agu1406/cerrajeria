@@ -57,23 +57,23 @@ const otrosServicios = servicios
   <article class="space-y-8">
     <header class="space-y-4">
       <Breadcrumb items={breadcrumb} />
-      <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+      <h1 class="font-extrabold tracking-tight">
         {servicio.nombre} en Madrid
       </h1>
-      <p class="text-sm text-cream sm:text-base max-w-2xl">
+      <p class="text-cream max-w-2xl">
         {servicio.descripcionCorta} Trabajamos en toda la Comunidad de Madrid y nos desplazamos a domicilio cuando hace falta.
       </p>
       <div class="flex flex-wrap items-center gap-3 pt-2">
         <CtaLlamar />
-        <p class="text-sm text-cream-muted">
+        <p class="text-cream-muted">
           Presupuesto sin compromiso. Urgencias 24 horas.
         </p>
       </div>
     </header>
 
     {isCambioCerradura && (
-      <section class="space-y-3 text-sm text-cream">
-        <h2 class="text-lg font-semibold tracking-tight text-cream">
+      <section class="space-y-3 text-cream">
+        <h2 class="font-semibold tracking-tight text-cream">
           Cambio de bombín, cilindro o cerradura completa
         </h2>
         <p>
@@ -82,7 +82,7 @@ const otrosServicios = servicios
           veces la <strong class="text-cream">cerradura está rota</strong> o conviene cambiar el juego completo. En la visita
           valoramos la puerta y te proponemos la opción más adecuada y económica, con precio acordado antes de montar nada.
         </p>
-        <p class="text-sm text-cream-muted">
+        <p class="text-cream-muted">
           Si solo necesitas <a href={`${basePath}/bombines-seguridad`} class="text-gold-ink hover:underline">bombines de alta seguridad</a>
           {' '}o <a href={`${basePath}/apertura-puertas`} class="text-gold-ink hover:underline">apertura de puertas</a>, también lo cubrimos.
         </p>
@@ -90,8 +90,8 @@ const otrosServicios = servicios
     )}
 
     {isAperturaPuertas && (
-      <section class="space-y-3 text-sm text-cream">
-        <h2 class="text-lg font-semibold tracking-tight text-cream">
+      <section class="space-y-3 text-cream">
+        <h2 class="font-semibold tracking-tight text-cream">
           Apertura sin romper · desde {precio} IVA incl.
         </h2>
         <p>
@@ -99,12 +99,12 @@ const otrosServicios = servicios
           llave dentro, llave perdida, bombín atascado o puerta blindada/acorazada. Te damos precio orientativo por teléfono
           y lo confirmamos en el sitio antes de empezar.
         </p>
-        <ul class="list-disc space-y-1 pl-5 text-sm text-cream-muted">
+        <ul class="list-disc space-y-1 pl-5 text-cream-muted">
           <li>Urgencias 24 horas en Madrid y sur (base en Getafe)</li>
           <li>Precio cerrado antes de actuar · factura con IVA</li>
           <li>Bizum, tarjeta o efectivo · garantía por escrito</li>
         </ul>
-        <p class="text-sm text-cream-muted">
+        <p class="text-cream-muted">
           Si tras abrir conviene reforzar, también hacemos{' '}
           <a href={`${basePath}/cambio-cerradura`} class="text-gold-ink hover:underline">cambio de cerradura</a>
           {' '}y{' '}
@@ -114,8 +114,8 @@ const otrosServicios = servicios
     )}
 
     {isBombines && (
-      <section class="space-y-3 text-sm text-cream">
-        <h2 class="text-lg font-semibold tracking-tight text-cream">
+      <section class="space-y-3 text-cream">
+        <h2 class="font-semibold tracking-tight text-cream">
           Bombín antibumping, antiganzúa y antitaladro
         </h2>
         <p>
@@ -123,12 +123,12 @@ const otrosServicios = servicios
           frente a bumping, ganzúa o taladro. Te asesoramos según el tipo de puerta y el nivel de riesgo; instalamos el mismo
           día si hay stock, con presupuesto acordado antes de montar.
         </p>
-        <ul class="list-disc space-y-1 pl-5 text-sm text-cream-muted">
+        <ul class="list-disc space-y-1 pl-5 text-cream-muted">
           <li>Sustitución tras robo, llaves perdidas o upgrade de seguridad</li>
           <li>Factura con IVA · garantía por escrito · Bizum y tarjeta</li>
           <li>Compatible con la mayoría de cerraduras de vivienda y portal</li>
         </ul>
-        <p class="text-sm text-cream-muted">
+        <p class="text-cream-muted">
           Si la puerta no abre, primero{' '}
           <a href={`${basePath}/apertura-puertas`} class="text-gold-ink hover:underline">apertura de puertas</a>
           {' '}y luego el cambio. También{' '}
@@ -139,23 +139,26 @@ const otrosServicios = servicios
     )}
 
     <section class="space-y-3">
-      <h2 class="text-lg font-semibold tracking-tight">
+      <h2 class="font-semibold tracking-tight">
         Atendemos en toda la Comunidad de Madrid
       </h2>
-      <p class="text-sm text-cream">
+      <p class="text-cream">
         Este servicio está disponible en los mismos barrios y zonas donde prestamos cerrajería urgente: priorizamos Getafe,
         Villaverde, Valdemoro, Fuenlabrada, Parla, Leganés y el sur de Madrid; también el resto de la Comunidad. Puedes consultar
         zonas, tiempos de llegada y teléfono de urgencias en la página de barrios.
       </p>
-      <p>
+      <p class="flex flex-wrap gap-x-4 gap-y-2">
+        <a href="/cerrajero-urgente-24h/getafe" class="font-semibold text-gold-ink hover:underline">
+          Cerrajero urgente en Getafe (base)
+        </a>
         <a href="/cerrajero-urgente-24h" class="font-semibold text-gold-ink hover:underline">
           Ver barrios y zonas donde atendemos
         </a>
       </p>
     </section>
 
-    <section class="space-y-2 text-sm text-cream">
-      <h2 class="text-base font-semibold tracking-tight mb-2">
+    <section class="space-y-2 text-cream">
+      <h2 class="font-semibold tracking-tight mb-2">
         Otros servicios de cerrajería
       </h2>
       <p class="mb-3">
@@ -177,7 +180,7 @@ const otrosServicios = servicios
     </section>
 
     <div class="flex flex-wrap items-center gap-3">
-      <p class="text-sm text-cream">
+      <p class="text-cream">
         ¿Necesitas presupuesto o es una urgencia? Llámanos.
       </p>
       <a

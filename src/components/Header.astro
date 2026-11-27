@@ -24,7 +24,7 @@ const whatsappHref =
 ---
 
 <header class="site-header border-b border-[var(--line)] bg-ink">
-  <div class="site-header-wrap mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:py-4">
+  <div class="site-header-wrap content-width flex items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:py-4">
     <a
       href={homePath}
       class="brand flex min-h-11 items-center gap-2 font-display text-xl font-semibold tracking-tight text-cream sm:text-2xl"
@@ -37,7 +37,7 @@ const whatsappHref =
         aria-hidden="true"
         focusable="false"
       >
-        <rect width="64" height="64" fill="#E8EBEE"></rect>
+        <rect width="64" height="64" fill="#DCE2E8"></rect>
         <path fill="#6E5518" d="M50 12H36L18 22v20l18 10h14v-8H38l-10-6V28l10-6h12z"></path>
       </svg>
       <span>{siteConfig.nombreComercial}</span>
@@ -103,7 +103,7 @@ const whatsappHref =
     data-menu
     hidden
   >
-    <div class="mx-auto flex max-w-5xl flex-col px-4 py-2">
+    <div class="content-width flex flex-col px-4 py-2">
       <a href={homePath} class="nav-mobile-link">{nav.home}</a>
       <a href="/servicios" class="nav-mobile-link">{nav.services}</a>
       <a href="/cerrajero-urgente-24h" class="nav-mobile-link">{nav.areas}</a>

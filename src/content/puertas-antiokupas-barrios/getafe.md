@@ -6,8 +6,8 @@ intro: >
   unifamiliares vacías; refuerzo de cerraduras, instalación de puertas de seguridad y asesoramiento
   para disuadir intrusiones.
 llegadaTexto: >
-  A Getafe llegamos normalmente en 25–35 minutos desde que confirmamos la cita. La A-42 y el acceso
-  desde Madrid pueden variar con el tráfico; en horario nocturno el tiempo suele reducirse. Te
-  indicamos opciones y precios por teléfono antes del desplazamiento.
-actualizado: 2026-03-03
+  En Getafe llegamos normalmente en 10–20 minutos desde que confirmamos la cita: es nuestra base
+  operativa (Calle Progreso 2). En hora punta puede alargarse ligeramente. Te indicamos opciones y
+  precios por teléfono antes del desplazamiento.
+actualizado: 2026-11-22
 ---

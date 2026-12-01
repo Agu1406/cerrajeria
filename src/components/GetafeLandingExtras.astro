@@ -17,7 +17,8 @@ import Icon from './Icon.astro';
 import ReviewsGrid from './ReviewsGrid.astro';
 
 interface Props {
-  intro: string;
+  /** Uno o más párrafos (prosa 2A). */
+  intro: string | string[];
   llegadaTexto: string;
   whatsappHref: string;
   faqs: Array<{ q: string; a: string }>;
@@ -39,6 +40,7 @@ const {
   actualizado,
   basePath = '/cerrajero-urgente-24h',
 } = Astro.props;
+const introParagraphs = Array.isArray(intro) ? intro : [intro];
 const direccion = siteConfig.direccion;
 const profesional = siteConfig.profesional;
 const fotoPath = profesional?.fotoPath;
@@ -167,7 +169,8 @@ function fotoBarrio(key: GetafeFotoKey | undefined) {
         <ul class="space-y-4">
           {getafeCasosReales.map((caso) => (
             <li>
-              <h3 class="font-semibold">{caso.etiqueta}: {caso.titulo}</h3>
+              <h3 class="font-semibold">{caso.titulo}</h3>
+              <p class="mt-1 font-medium">{caso.etiqueta}.</p>
               <p class="mt-2">{caso.resumen}</p>
               <p class="mt-2">{caso.detalle}</p>
               {caso.precio && <p class="mt-2">{caso.precio}</p>}
@@ -349,7 +352,9 @@ function fotoBarrio(key: GetafeFotoKey | undefined) {
     <div class="getafe-fullbleed-inner space-y-8">
       <section class="space-y-3">
         <h2 class="font-bold tracking-tight">Cómo trabajamos en Getafe</h2>
-        <p>{intro}</p>
+        {introParagraphs.map((parrafo) => (
+          <p>{parrafo}</p>
+        ))}
         <p>{llegadaTexto}</p>
         <p>{comoTrabajamos}</p>
         <p>

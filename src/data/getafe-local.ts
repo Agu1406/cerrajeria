@@ -7,6 +7,13 @@ const precio = siteConfig.precioAperturaDesde;
 export const getafeHeroKeywords =
   'En Getafe abrimos sin daños cuando es posible, cambiamos cerraduras y atendemos urgencias las 24 horas.';
 
+/** Párrafos de apertura para «Cómo trabajamos» (prosa 2A; precio desde data). */
+export function getafeIntroParagraphs(precioDesde: string, introExtra: string): string[] {
+  const lead = `Soy cerrajero urgente en Getafe, con base en Calle Progreso 2. La apertura sin daños parte desde ${precioDesde} con IVA incluido, y también hago cambios de cerradura y avisos en todo el municipio.`;
+  const extra = introExtra.replace(/\s+/g, ' ').trim();
+  return extra ? [lead, extra] : [lead];
+}
+
 /** Barrios de Getafe con nota propia (anclas en la landing; sin pages doorway). */
 export const getafeBarrios = [
   {

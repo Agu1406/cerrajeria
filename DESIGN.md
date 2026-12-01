@@ -115,6 +115,8 @@ Prosa (capricho del repo):
 
 ## Landing urgente barrio (patrón Getafe)
 
+Checklist oro (sí/no + evidencia, virus a otras URLs): [`GETAFE_GOLD.md`](GETAFE_GOLD.md). Referencia canónica: `/cerrajero-urgente-24h/getafe`.
+
 Dos plantillas distintas. No mezclarlas.
 
 | Plantilla | Dónde | Hero y layout |

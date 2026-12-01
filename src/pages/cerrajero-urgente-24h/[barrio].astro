@@ -12,7 +12,7 @@ import { sortBarriosByPriority, isSurBarrioIndexable } from '../../seo/priority-
 import GetafeLandingExtras from '../../components/GetafeLandingExtras.astro';
 import GetafeHero from '../../components/GetafeHero.astro';
 import SurBarrioExtras from '../../components/SurBarrioExtras.astro';
-import { getafeFaqsExtra } from '../../data/getafe-local';
+import { getafeFaqsExtra, getafeIntroParagraphs } from '../../data/getafe-local';
 import { getSurBarrioZona } from '../../data/sur-barrio-zonas';
 import { WHATSAPP_PREFILL, whatsappPageUrlSuffix } from '../../i18n/ui';
 
@@ -47,8 +47,8 @@ const llegadaCorta = surBarrioZona
 const description =
   data.seoDescription ?? buildBarrioUrgenteDescription(data.nombre, entry.slug, llegadaCorta);
 const h1 = esBaseOperativa
-  ? `Cerrajero urgente Getafe · 24 horas`
-  : `Cerrajero urgente en ${data.nombre} · 24 horas`;
+  ? 'Cerrajero urgente Getafe, 24 horas'
+  : `Cerrajero urgente en ${data.nombre}, 24 horas`;
 const basePath = '/cerrajero-urgente-24h';
 const breadcrumb = [
   { name: 'Inicio', path: '/' },
@@ -140,7 +140,7 @@ const noindex = !isSurBarrioIndexable(entry.slug);
     <div class="getafe-page">
       <GetafeHero h1={h1} breadcrumb={breadcrumb} />
       <GetafeLandingExtras
-        intro={`Cerrajero urgente en Getafe, base en Calle Progreso 2. Apertura sin daños desde ${siteConfig.precioAperturaDesde} IVA incl., cambio de cerradura y avisos en todo el municipio. ${data.introExtra}`}
+        intro={getafeIntroParagraphs(siteConfig.precioAperturaDesde, data.introExtra)}
         llegadaTexto={data.llegadaTexto}
         whatsappHref={whatsappHref}
         faqs={faqItems}

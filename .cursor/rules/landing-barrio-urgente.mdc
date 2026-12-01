@@ -6,7 +6,9 @@ alwaysApply: false
 
 # Landing urgente barrio (patrón Getafe)
 
-Cuando se pida «igual que Getafe» u otra landing premium de `/cerrajero-urgente-24h/{slug}`, seguir la sección **Landing urgente barrio (patrón Getafe)** de `DESIGN.md`. Esta regla es el checklist operativo.
+Cuando se pida «igual que Getafe» u otra landing premium de `/cerrajero-urgente-24h/{slug}`, seguir la sección **Landing urgente barrio (patrón Getafe)** de `DESIGN.md` y el checklist oro [`GETAFE_GOLD.md`](../../GETAFE_GOLD.md) (sí/no + evidencia; no «casi»).
+
+**Veredicto:** la URL Getafe es referencia de contenido/UX/SEO. El virus a otros slugs exige Fase B (generalizar `Getafe*` → `BarrioPremium*`) documentada en `GETAFE_GOLD.md`.
 
 ## Referencia canónica
 
@@ -48,4 +50,4 @@ Antes de implementar hace falta (o se acuerda en el mismo mensaje):
 - Si se **generaliza** `Getafe*` a componentes reutilizables o se **clona** el módulo por slug.
 - Confirmación de indexación si el slug no está en `PRIORITY_BARRIO_SLUGS`.
 
-Orden sugerido tras Getafe: resto de `PRIORITY_BARRIO_SLUGS` (villaverde, valdemoro, fuenlabrada, parla, leganes, pinto, mostoles, carabanchel, puente-de-vallecas).
+Orden virus (detalle en `GETAFE_GOLD.md` Fase B/C): generalizar componentes → 9 prioritarios urgente → hubs → servicios → verticales → blog/legales → noindex ligero → `/en`.

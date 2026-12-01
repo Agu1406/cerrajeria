@@ -83,6 +83,7 @@ export const siteData = {
   } as { calle: string; localidad: string; codigoPostal: string } | null,
   /** Vacío mientras GBP esté suspendido; al reactivar, URL pública estable de la ficha. */
   googleMapsUrl: '' as string,
+  /** Cifra Google (totalResenas) + citas reales publicables (subconjunto). No inventar. */
   reseñas: {
     valoracionMedia: 4.8,
     totalResenas: 8,

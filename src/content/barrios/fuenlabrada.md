@@ -1,23 +1,26 @@
 ---
 nombre: "Fuenlabrada"
+premium: true
+seoTitle: "Cerrajero urgente en Fuenlabrada 24h | Precio desde 90€"
+seoDescription: "Cerrajero a domicilio en Fuenlabrada las 24 horas. Llegada habitual 15 a 30 minutos desde Getafe. Apertura sin romper desde 90 € IVA. Llama al 659 81 05 70."
 introExtra: >
-  Fuenlabrada es un municipio grande con muchos portales residenciales, comunidades de vecinos y
-  viviendas unifamiliares. Atendemos cerraduras antiguas, bombines desgastados y puertas de todo tipo;
-  conocemos el casco, Loranca, El Naranjo y las zonas de expansión.
+  Fuenlabrada es un municipio grande con muchos portales, comunidades y viviendas unifamiliares.
+  Atiendo cerraduras antiguas, bombines desgastados y puertas de todo tipo en el casco, Loranca,
+  El Naranjo y las zonas de expansión.
 llegadaTexto: >
-  A Fuenlabrada llegamos en general en 15–30 minutos desde la confirmación (cerca de nuestra base en
-  Getafe). La M-50 puede alargar el trayecto en hora punta; de madrugada suele acortarse.
+  A Fuenlabrada suelo llegar en 15 a 30 minutos desde la confirmación, porque queda cerca de la
+  base en Getafe. La M-50 puede alargar el trayecto en hora punta. De madrugada suele acortarse.
 comoTrabajamos: >
-  Al recibir tu llamada hacemos una valoración: soluciones posibles y rango de precio aproximado. En el
-  lugar inspeccionamos puerta y cerradura, confirmamos el presupuesto contigo y solo empezamos con tu visto bueno.
+  Al recibir tu llamada te digo soluciones posibles y un rango de precio. En el lugar inspecciono
+  puerta y cerradura, confirmo el presupuesto contigo y solo empiezo con tu visto bueno.
 faqLlegada: >
-  Llegamos a cualquier zona de Fuenlabrada en unos 15–30 minutos desde que se confirma el aviso. En hora
-  punta puede alargarse; te avisamos por teléfono.
+  Llego a cualquier zona de Fuenlabrada en unos 15 a 30 minutos desde que se confirma el aviso.
+  En hora punta puede alargarse. Te aviso por teléfono.
 faqPrecio: >
-  Orientación de precio por teléfono; importe final cuando vemos la cerradura. Actuamos solo si estás
-  de acuerdo; no hay cargos sorpresa al terminar.
+  Orientación de precio por teléfono. Importe final cuando vemos la cerradura. Actúo solo si
+  estás de acuerdo, sin cargos sorpresa al terminar.
 faqFestivos: >
-  Servicio de cerrajería urgente en Fuenlabrada disponible 24 horas, todos los días del año: fines de
-  semana, festivos y noches.
-actualizado: 2026-06-26
+  El servicio de cerrajería urgente en Fuenlabrada está disponible las 24 horas todos los días
+  del año, incluidos fines de semana, festivos y noches.
+actualizado: 2026-12-01
 ---

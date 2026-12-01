@@ -22,5 +22,5 @@ faqPrecio: >
 faqFestivos: >
   Sí. Hay cerrajero urgente en Getafe las 24 horas todos los días del año, incluidos fines de semana,
   festivos y noches.
-actualizado: 2026-11-22
+actualizado: 2026-12-01
 ---

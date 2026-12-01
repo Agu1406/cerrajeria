@@ -46,11 +46,9 @@ const llegadaCorta = surBarrioZona
   : undefined;
 const description =
   data.seoDescription ?? buildBarrioUrgenteDescription(data.nombre, entry.slug, llegadaCorta);
-const h1 = isPremium
-  ? premiumLocal!.slug === 'getafe'
-    ? 'Cerrajero urgente Getafe, 24 horas'
-    : `Cerrajero urgente en ${data.nombre}, 24 horas`
-  : `Cerrajero urgente en ${data.nombre}, 24 horas`;
+const h1 =
+  (isPremium && premiumLocal?.h1) ||
+  `Cerrajero urgente en ${data.nombre}, 24 horas`;
 const basePath = '/cerrajero-urgente-24h';
 const breadcrumb = [
   { name: 'Inicio', path: '/' },
@@ -101,7 +99,7 @@ const serviceSchemaPremium =
         '@context': 'https://schema.org',
         '@type': 'Service',
         name: `Cerrajero urgente en ${premiumLocal.nombre}`,
-        description: `Cerrajería urgente a domicilio en ${premiumLocal.nombre}: apertura sin romper, cambio de cerradura y bombines. Base en el municipio.`,
+        description: `Cerrajería urgente a domicilio en ${premiumLocal.nombre}: apertura sin romper, cambio de cerradura y bombines. Base operativa en Getafe.`,
         provider: {
           '@type': 'Locksmith',
           name: siteConfig.nombreComercial,

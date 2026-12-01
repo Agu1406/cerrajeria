@@ -1,4 +1,13 @@
 import { getafePremium } from './getafe';
+import { villaverdePremium } from './villaverde';
+import { valdemoroPremium } from './valdemoro';
+import { fuenlabradaPremium } from './fuenlabrada';
+import { parlaPremium } from './parla';
+import { leganesPremium } from './leganes';
+import { pintoPremium } from './pinto';
+import { mostolesPremium } from './mostoles';
+import { carabanchelPremium } from './carabanchel';
+import { puenteDeVallecasPremium } from './puente-de-vallecas';
 import type { BarrioPremiumLocal } from './types';
 
 export type { BarrioPremiumLocal, PremiumFoto, PremiumCasoReal } from './types';
@@ -7,6 +16,15 @@ export { getafeFaqsExtra, getafeIntroParagraphs } from './getafe';
 
 const registry: Record<string, BarrioPremiumLocal> = {
   [getafePremium.slug]: getafePremium,
+  [villaverdePremium.slug]: villaverdePremium,
+  [valdemoroPremium.slug]: valdemoroPremium,
+  [fuenlabradaPremium.slug]: fuenlabradaPremium,
+  [parlaPremium.slug]: parlaPremium,
+  [leganesPremium.slug]: leganesPremium,
+  [pintoPremium.slug]: pintoPremium,
+  [mostolesPremium.slug]: mostolesPremium,
+  [carabanchelPremium.slug]: carabanchelPremium,
+  [puenteDeVallecasPremium.slug]: puenteDeVallecasPremium,
 };
 
 /** Devuelve el módulo premium del slug o `undefined` si aún no existe. */

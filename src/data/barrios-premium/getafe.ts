@@ -136,6 +136,7 @@ function introParagraphs(precioDesde: string, introExtra: string): string[] {
 export const getafePremium: BarrioPremiumLocal = {
   slug: 'getafe',
   nombre: 'Getafe',
+  h1: 'Cerrajero urgente Getafe, 24 horas',
   heroFotoKey: 'ayuntamiento',
   serviciosFotoKey: 'catedral',
   idSeccionBarrios: 'barrios-getafe',

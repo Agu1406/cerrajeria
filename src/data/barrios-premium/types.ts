@@ -43,6 +43,8 @@ export type PremiumNearbyLink = {
 export type BarrioPremiumLocal = {
   slug: string;
   nombre: string;
+  /** H1 visible; si falta, la página usa «Cerrajero urgente en {nombre}, 24 horas». */
+  h1?: string;
   /** Clave en `fotos` para el hero. */
   heroFotoKey: string;
   /** Clave en `fotos` para la sección de servicios. */

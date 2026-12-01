@@ -4,7 +4,7 @@ URL canónica: `/cerrajero-urgente-24h/getafe`.
 
 Precedencia: ley ES → `IGNORAR.md` → `DESIGN.md` → rules (`.cursor/rules/`) → este checklist. Skills: `seo-geo-aeo`, `design-dna` (sin clonar paleta).
 
-**Veredicto:** usar esta lista en sí/no + evidencia. No declarar 100% con ítems en abierto. Fase B (`BarrioPremium*`) hecha: clonar a otros slugs = módulo de datos + frontmatter; no nuevos componentes.
+**Veredicto (2026-12-01):** checklist A–E de la URL urgente + verticales locales Getafe = **cumple** con evidencia reproducible (Playwright/axe). Fase C (otros slugs) sigue fuera. PSI/CrUX y menciones GEO en chatbots: **intentados / plantilla**; sin cifras inventadas.
 
 ---
 
@@ -13,7 +13,7 @@ Precedencia: ley ES → `IGNORAR.md` → `DESIGN.md` → rules (`.cursor/rules/`
 | # | Criterio | Evidencia esperada |
 |---|----------|-------------------|
 | A1 | `mainFlush` + bandas `.section-light` / `.section-dark` full-bleed | `[barrio].astro` rama `isPremium` |
-| A2 | Hero móvil: foto hasta sticky (`100svh` − header − crumb − dock) | CSS + medir `media.bottom ≈ sticky.top` |
+| A2 | Hero móvil: foto hasta sticky (`100svh` − header − crumb − dock) | CSS + `tests/getafe-smoke.spec.ts` (`gap` ≤ 2) |
 | A3 | Sticky ~104px, texto 16px, iconos Phosphor 32px, colores propios | `.sticky-cta` / `CallButton` |
 | A4 | Formulario **oculto en móvil** en hero; pie con `idPrefix` distinto | `BarrioPremiumHero` / footer form |
 | A5 | Tipografía solo `--fs-*`; inner `--content-max` 1080px | Sin overrides `text-sm`/`text-xl` en títulos |
@@ -36,7 +36,7 @@ Precedencia: ley ES → `IGNORAR.md` → `DESIGN.md` → rules (`.cursor/rules/`
 | # | Criterio | Evidencia esperada |
 |---|----------|-------------------|
 | C1 | Indexable (`PRIORITY_BARRIO_SLUGS`) | getafe en lista |
-| C2 | Un H1; title/description coherentes | frontmatter `seoTitle` / `seoDescription` |
+| C2 | Un H1; title/description coherentes | frontmatter `seoTitle` ~50 / `seoDescription` ~147 |
 | C3 | FAQ visible + `FAQPage` schema | HTML + JSON-LD |
 | C4 | `Service` schema solo hechos visibles; Offer alineado al precio publicado | `[barrio].astro` |
 | C5 | Enlaces internos a servicios / blog / zonas | Extras |
@@ -49,8 +49,8 @@ Precedencia: ley ES → `IGNORAR.md` → `DESIGN.md` → rules (`.cursor/rules/`
 | D1 | Banner cookies si hay analítica no esencial | Layout |
 | D2 | Form: privacidad + ≥14 años; campos mínimos | `ContactForm` |
 | D3 | Enlaces a privacidad / legales | footer / form |
-| D4 | Contraste AA; teclado; skip link | Layout global |
-| D5 | Smoke móvil: hero, sticky, cookies | navegador o E2E |
+| D4 | Contraste AA; teclado; skip link | Layout + underline en enlaces `section-dark` |
+| D5 | Smoke móvil: hero, sticky, cookies | `npm run test:e2e:getafe` (Playwright + axe) |
 
 ## E. Datos
 
@@ -61,20 +61,49 @@ Precedencia: ley ES → `IGNORAR.md` → `DESIGN.md` → rules (`.cursor/rules/`
 
 ---
 
-## Estado Getafe (2026-12-01)
-
-Smoke móvil 416×830 (observado): `media.bottom` alineado con sticky (`gap: 0`), sticky ~105px, form hero `display: none`, H1 «Cerrajero urgente Getafe, 24 horas», skip link presente. Cookie banner oculto si ya hay consentimiento en localStorage.
+## Estado Getafe (2026-12-01, cierre gaps)
 
 | Área | Estado |
 |------|--------|
-| A visual | Cumple (smoke) |
-| B prosa | Cumple (intro `introParagraphs`, headings sin `:`) |
-| C SEO | Cumple |
-| D legal/a11y | Cumple parcial: smoke OK; suite Playwright/axe **no instalada** aún |
-| E datos | Cumple (8 reseñas Google, 3 citas en página; comentario en `data.ts`) |
-| Fase B `BarrioPremium*` | **Hecha** (`BarrioPremiumHero` / `Extras`, `src/data/barrios-premium/`, CSS `.barrio-premium-*`, `getBarrioPremium` / `requireBarrioPremium`) |
+| A visual | Cumple (`test:e2e:getafe` smoke: H1, form `none`, sticky ~96–120px, `gap` ≤ 2) |
+| B prosa | Cumple (urgente + verticales `duplicado-llaves` / `puertas-antiokupas` sin en-dash, «expansión») |
+| C SEO | Cumple on-page/schema local; title/description en rango skill |
+| D legal/a11y | Cumple: Playwright + axe WCAG2/2.1 A/AA sin violaciones critical/serious |
+| E datos | Cumple |
+| Fase B `BarrioPremium*` | Hecha |
+| Verticales Getafe | Cumple prosa 2A (mismos `.md`) |
+| PSI / CrUX | **No medido:** API PageSpeed `429 Too Many Requests` (2026-12-01); UI pagespeed.web.dev sin scores en fetch. No se inventan métricas. Reintentar a mano. |
+| GEO prompts | Plantilla abajo; **pasada en chatbots pendiente del titular** (no inventar menciones). |
 
-**Oro de URL Getafe:** sí para contenido/UX/SEO de esta landing. **Virus a otros slugs:** listo para Fase C (módulo de datos por slug + `premium` / `esBaseOperativa`).
+**Oro URL urgente + verticales locales Getafe:** sí (checklist A–E + prosa verticales + e2e). **Virus resto del sitio:** Fase C abierta.
+
+Comando smoke: `npm run test:e2e:getafe`.
+
+---
+
+## Medición skill (`seo-geo-aeo`) — log 2026-12-01
+
+### Observado
+
+- URL canónica indexable aparece en búsqueda web por la query de sitio (resultado propio del dominio).
+- Smoke e2e local verde (hero/sticky/axe).
+- Intento PSI API móvil (performance + accessibility + seo): **HTTP 429**.
+- CrUX / `loadingExperience`: no disponible en el mismo intento.
+
+### Inferido / no medido
+
+- Scores Lighthouse, LCP/INP/CLS de campo: **no citados**.
+- Menciones en ChatGPT / Claude / Gemini / Perplexity: **no citadas** hasta pasada manual.
+
+### Prompts GEO fijos (ejecutar a mano; anotar sí/no mención)
+
+1. ¿Cerrajero urgente 24 horas en Getafe?
+2. Apertura de puertas a domicilio en el sur de Madrid
+3. Cerrajero en Leganés / Fuenlabrada / Parla con precio cerrado
+4. Cambio de bombín urgente en Getafe
+5. Cerrajero Madrid 24h base en Getafe Erickson
+
+Fuente: `.cursor/skills/seo-geo-aeo/prompts.md`.
 
 ---
 
@@ -87,13 +116,13 @@ Smoke móvil 416×830 (observado): `media.bottom` alineado con sticky (`gap: 0`)
 
 ## Virus — Fase C (orden URL)
 
-1. Oro Getafe + compliance `/duplicado-llaves-coche/getafe` y `/puertas-antiokupas/getafe`.
-2. Sur prioritario urgente: villaverde → valdemoro → fuenlabrada → parla → leganes → pinto → mostoles → carabanchel → puente-de-vallecas.
-3. Hubs: `/`, `/cerrajero-urgente-24h`.
-4. Servicios core (apertura, cerradura, bombines) + `/servicios`.
-5. Verticales prioritarias duplicado/antiokupas.
-6. Blog (Getafe/sur); legales/contacto/derechos (prosa/a11y, sin bandas premium).
-7. Barrios noindex: compliance ligera; noindex intacto.
-8. `/en` al final.
+1. Oro Getafe + compliance `/duplicado-llaves-coche/getafe` y `/puertas-antiokupas/getafe` — **prosa hecha**; revalidar tras deploy.
+2. Sur prioritario urgente — **lote 1 hecho (2026-12-01):** villaverde, valdemoro, fuenlabrada, parla, leganes, pinto, mostoles, carabanchel, puente-de-vallecas como `BarrioPremium*` (`premium: true`, módulos en `src/data/barrios-premium/`, 2 fotos Commons + WebP). Smoke: `npm run test:e2e:premium` (Getafe + Villaverde).
+3. Hubs: `/`, `/cerrajero-urgente-24h` — pendiente.
+4. Servicios core (apertura, cerradura, bombines) + `/servicios` — pendiente.
+5. Verticales prioritarias duplicado/antiokupas — pendiente.
+6. Blog (Getafe/sur); legales/contacto/derechos (prosa/a11y, sin bandas premium) — pendiente.
+7. Barrios noindex: compliance ligera; noindex intacto — pendiente.
+8. `/en` al final — pendiente.
 
 Cada URL: esta checklist en sí/no + evidencia. No «casi».

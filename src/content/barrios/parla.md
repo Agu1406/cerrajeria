@@ -1,23 +1,26 @@
 ---
 nombre: "Parla"
+premium: true
+seoTitle: "Cerrajero urgente 24h en Parla | Apertura desde 90€"
+seoDescription: "Cerrajero a domicilio en Parla las 24 horas. Llegada habitual 15 a 30 minutos desde Getafe. Apertura sin romper desde 90 € IVA. Llama al 659 81 05 70."
 introExtra: >
-  En Parla trabajamos en portales, comunidades de vecinos y viviendas en todo el municipio. Es habitual
-  encontrar cerraduras antiguas, bombines desgastados y puertas de toda clase; atendemos el casco y las
-  zonas residenciales con la misma rapidez.
+  En Parla trabajo en portales, comunidades y viviendas de todo el municipio. Es habitual
+  encontrar cerraduras antiguas y bombines desgastados. Atiendo el casco y las zonas residenciales
+  con la misma prioridad.
 llegadaTexto: >
-  A Parla llegamos normalmente en 15–30 minutos desde que confirmamos el aviso. El acceso desde Getafe
-  es directo; en hora punta puede alargarse; de madrugada el trayecto suele ser más corto.
+  A Parla suelo llegar en 15 a 30 minutos desde que confirmamos el aviso. El acceso desde Getafe
+  es directo. En hora punta puede alargarse. De madrugada el trayecto suele ser más corto.
 comoTrabajamos: >
-  Valoración por teléfono con opciones y rango de precio. Al llegar revisamos la puerta o cerradura,
-  te confirmamos el presupuesto y solo ejecutamos el trabajo cuando tú lo aceptas.
+  Valoramos por teléfono las opciones y un rango de precio. Al llegar reviso la puerta o la
+  cerradura, te confirmo el presupuesto y solo ejecuto el trabajo cuando lo aceptas.
 faqLlegada: >
-  Llegamos a cualquier zona de Parla en unos 15–30 minutos tras confirmar el aviso. En horas punta puede
-  alargarse; te avisamos por teléfono.
+  Llego a cualquier zona de Parla en unos 15 a 30 minutos tras confirmar el aviso. En horas punta
+  puede alargarse. Te aviso por teléfono.
 faqPrecio: >
-  Precio orientativo por teléfono; el importe final se confirma en persona tras ver la cerradura. Solo
-  trabajamos con tu conformidad y sin sorpresas en la factura final.
+  Precio orientativo por teléfono. El importe final se confirma en persona tras ver la cerradura.
+  Solo trabajo con tu conformidad y sin sorpresas en la factura final.
 faqFestivos: >
-  Cerrajería urgente en Parla disponible las 24 horas, todos los días del año, incluidos fines de semana,
+  Hay cerrajería urgente en Parla las 24 horas todos los días del año, incluidos fines de semana,
   festivos y noches.
-actualizado: 2026-06-26
+actualizado: 2026-12-01
 ---

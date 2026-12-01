@@ -1,0 +1,43 @@
+---
+description: SEO técnico, AEO y GEO para landings Astro de cerrajería. Sin stuffing ni métricas inventadas. Auditorías con skill seo-geo-aeo.
+globs: src/pages/**/*,src/seo/**/*,src/content/barrios/**/*,src/data/**/*,src/pages/sitemap.xml.ts,src/pages/robots.txt.ts
+alwaysApply: false
+---
+
+# SEO + GEO + AEO (este repo)
+
+Precedencia: ley ES → `IGNORAR.md` / `DESIGN.md` → `seo-ia-contenido` (prosa) → esta. Look solo `DESIGN.md` / `global.css`. No Lucide/shadcn.
+
+Intención principal: **cerrajero urgente 24h** en Madrid / Getafe y sur prioritario. Elegibilidad y claridad; **no** prometas posiciones ni citas en IA.
+
+## Fuentes de verdad
+
+- Negocio y NAP: `src/lib/data.ts`, `CONTEXT.md`.
+- Snippets / prioritarios: `src/seo/snippets.ts`, `src/seo/priority-barrios.ts`.
+- Contenido barrio: `src/content/barrios/{slug}.md` (+ módulos locales tipo `getafe-local.ts`).
+- Sitemap / robots: `src/pages/sitemap.xml.ts`, `src/pages/robots.txt.ts`.
+- Playbook premium: `landing-barrio-urgente` + sección Getafe en `DESIGN.md`.
+- Auditorías: skill `.cursor/skills/seo-geo-aeo/` (`/seo-geo-aeo`).
+
+## Al editar páginas indexables
+
+- Un `h1` por vista; H2/H3 lógicos; alt factual (no keyword stuffing).
+- Title/description coherentes con helpers o frontmatter; frases completas (prosa 2A en body).
+- FAQ: respuesta en la **primera frase**; texto visible antes que Schema.
+- JSON-LD solo hechos visibles. Sin `Offer`/precio inventado ni `aggregateRating` falso.
+- Fuera de `PRIORITY_BARRIO_SLUGS`: respetar `noindex` salvo instrucción explícita.
+
+## GEO / AEO (lean)
+
+- Pasajes citables: sujeto explícito, hechos verificables, NAP coherente.
+- No doorway pages por barrio sin valor único; no reseñas falsas; no relleno IA masivo.
+- Bots: no bloquear recuperación sin decisión explícita del titular.
+- `llms.txt` opcional; Google no lo usa para ranking.
+- Separar observado vs inferido; sin inventar traffic/rankings/CWV.
+
+## Anti-patrones
+
+- Schema de cosas que no se ven.
+- Keyword stuffing en H1 o alt.
+- «Garantizado en Google / ChatGPT».
+- Duplicar precios/teléfono fuera de `data.ts`.

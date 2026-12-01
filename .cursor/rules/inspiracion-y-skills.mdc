@@ -1,11 +1,11 @@
 ---
-description: Referencias visuales, skills de diseño/movimiento y herramientas. Design DNA primero; no copiar colores ni efectos de terceros.
+description: Referencias visuales, skills de diseño/movimiento, catálogos de rules y herramientas. Design DNA primero; no copiar colores ni efectos de terceros.
 alwaysApply: true
 ---
 
 # Inspiración, skills y herramientas
 
-Fuente: `IGNORAR.md`. Inspiran estructura y movimiento. No copiar código, fotos ni paleta de terceros. Este repo: paleta propia, Design DNA sin dimensión de efectos (`design/references.dna.json`).
+Fuente: `IGNORAR.md`. Inspiran estructura y movimiento. No copiar código, fotos ni paleta de terceros. Este repo: paleta propia. Design DNA (skill `.cursor/skills/design-dna/`): extraer ritmo/layout y **descartar colores y efectos**. **El look lo define `DESIGN.md`.**
 
 ## Webs
 
@@ -14,17 +14,43 @@ Fuente: `IGNORAR.md`. Inspiran estructura y movimiento. No copiar código, fotos
 - [shadergradient.co](https://shadergradient.co) — fondos 3D animados.
 - [unicorn.studio](https://unicorn.studio) — sitios de inspiración.
 
-Lenis, GSAP o Three.js no se añaden salvo que se pida. El movimiento actual es el de `DESIGN.md` (nivel medio, reduced-motion).
+Lenis, GSAP, Three.js o Lottie no se añaden salvo que se pida o que este `DESIGN.md` lo autorice. El movimiento actual es el de `DESIGN.md` (nivel medio, reduced-motion).
 
-## Skills (repos públicos, sin pago)
+## Skills de diseño (repos públicos, sin pago)
 
-Las skills no son prompts: se instalan una vez. Empieza por Design DNA. Se apilan: Design DNA marca dirección, GSAP y Motion Design el movimiento, Three.js la profundidad, Genjutsu el pase final.
+Las skills no son prompts: se instalan una vez. Empieza por Design DNA. Se apilan: Design DNA marca dirección (**descartar colores y efectos** de la referencia), GSAP y Motion el movimiento, Three.js la profundidad, Genjutsu el pase final.
 
 1. Three.js (`CloudAl-X/threejs-skills`) — escenas 3D, cámara, GLTF, luces, partículas.
 2. GSAP (`greensock/gsap-skills` / `GreenSock/gsap-skills`) — timeline, ScrollTrigger, texto, React.
-3. Design DNA (`zanwei/design-dna`) — tokens de un sitio de referencia (color, tipo, layout, espacio). En Ikaro: extraer, **descartar colores y efectos**, aplicar el resto.
+3. Design DNA (`zanwei/design-dna`) — tokens de un sitio de referencia (color, tipo, layout, espacio).
 4. Motion Design (`lottiefiles/motion-design-skill` / `LottieFiles/motion-design-skill`) — Lottie, SVG, keyframes, JSON o dotlottie.
 5. Genjutsu (`AThevon/genjutsu` / `Athevon/genjutsu`) — dirección creativa y pulido.
+
+**No instalar** el catálogo entero de motion/3D si `DESIGN.md` no lo pide.
+
+## Skills del repo
+
+- Design DNA: `.cursor/skills/design-dna/` (referencias → medidas; sin clonar paleta/efectos).
+- SEO/GEO/AEO: `.cursor/skills/seo-geo-aeo/` + rules `seo-geo` / `seo-ia-contenido`.
+
+## Catálogos de rules / skills (consultar, no volcar)
+
+Usar como **referencia** para destilar 1–2 ideas; nunca copiar el repo entero a `.cursor/rules/`.
+
+| Catálogo | Uso aquí |
+|----------|----------|
+| [PatrickJS/awesome-cursorrules](https://github.com/PatrickJS/awesome-cursorrules) | Ideas de stack; no volcar binders Next/enterprise. |
+| [spencerpauly/awesome-cursor-skills](https://github.com/spencerpauly/awesome-cursor-skills) | Skills opcionales si el usuario pide instalarlas. |
+| [RankSpotAI/awesome-seo-agent-skills](https://github.com/RankSpotAI/awesome-seo-agent-skills) | Índice SEO/GEO; **no** instalar packs masivos. Destilar al skill del repo. |
+| [Mukiria/seo-geo-aeo](https://github.com/Mukiria/seo-geo-aeo) | Base del skill `.cursor/skills/seo-geo-aeo/` + rule `seo-geo.mdc`. |
+| Packs tipo AgriciDaniel/claude-seo, marketingskills, seomachine | **No**: ruido y choque con anti-stuffing / prosa 2A. |
+| Colecciones enterprise (SOC2, DDD completo) | **No** (YAGNI). |
+
+Precedencia al absorber: ley ES → `IGNORAR.md` / `DESIGN.md` → rules de este repo.
+
+## Rules UX (Spencer Goldade / cursor-designer)
+
+Perfil lean + IA + microcopy en `.cursor/rules/design/` (origen: [spencergoldade/cursor-designer](https://github.com/spencergoldade/cursor-designer), traído vía agustinmarquez.dev). **Subordinadas** a la ley española, `IGNORAR.md`, `DESIGN.md`, `seo-ia-contenido` y al resto de rules de este repo.
 
 ## Cinco herramientas para que parezca de 10.000 €
 

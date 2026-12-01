@@ -8,15 +8,27 @@ Si el proyecto tiene `CONTEXT.md`, `DESIGN.md` u otras notas del negocio, léela
 
 ---
 
+## Este proyecto (cerrajería)
+
+- **Stack:** Astro 5 + Tailwind v4 bajo `src/`. Sitio estático (SSG).
+- **Negocio:** cerrajero urgente 24h, base operativa en Getafe (sur de Madrid). CTA principal = llamar. Sin horario de tienda ni Booksy.
+- **Fuente de verdad:** `CONTEXT.md`, `DESIGN.md`, `src/lib/data.ts` (precios, teléfono, NAP). Titular/NIF/email: `LEGAL_JSON` o `src/data/legal.local.json` (fuera de git).
+- **Look:** solo este `DESIGN.md` (urgencia diurna: acero + carbón + rojo CTA + oro). Movimiento nivel medio en CSS; **no** añadir GSAP, Lenis ni Three.js salvo que se pida y se actualice `DESIGN.md`.
+- **SEO:** intención «cerrajero urgente 24h» en Madrid / Getafe / sur prioritario. Prosa 2A en rule `seo-ia-contenido`. Auditorías: skill `seo-geo-aeo`.
+- **Landings premium:** playbook Getafe (`landing-barrio-urgente` + sección en `DESIGN.md`).
+- Precedencia al aplicar: ley ES → este `IGNORAR.md` → `DESIGN.md` → rules en `.cursor/rules/` → código.
+
+---
+
 ## 20 cosas que te pido que hagas para que la app no nos lleve a un juicio
 
-Por favor, comprueba y aplica cada punto. Si falta, impléméntalo o deja claro qué dato humano hace falta.
+Por favor, comprueba y aplica cada punto. Si falta, impléméntalo o deja claro qué dato humano hace falta. Detalle operativo en `.cursor/rules/legal-no-demandas.mdc`.
 
 1. Política de privacidad.
 2. Términos de servicio.
-3. Política de reembolsos.
+3. Política de reembolsos (existe ruta; el copy debe reflejar cobro en sitio / sin checkout web. No inventar e-commerce).
 4. Política de cookies.
-5. Banner de consentimiento de cookies.
+5. Banner de consentimiento de cookies (hay analítica opcional GTM/Vercel: el banner es obligatorio para no esenciales; ver Layout).
 6. Revisar los consentimientos de los formularios.
 7. No recoger datos innecesarios.
 8. Auditar los SDK de terceros.
@@ -37,7 +49,7 @@ Por favor, comprueba y aplica cada punto. Si falta, impléméntalo o deja claro 
 
 ## Arquitectura y datos: te pido SOLID, DRY, Singleton y CRUD
 
-Por favor, aplícalos siempre: SOLID, DRY, Singleton (solo donde haga falta una instancia compartida) y CRUD.
+Por favor, aplícalos siempre: SOLID, DRY, Singleton (solo donde haga falta una instancia compartida) y CRUD. Rule: `arquitectura-y-datos.mdc`.
 
 ### SOLID
 
@@ -81,6 +93,8 @@ En duda: no borres; inactiva y señala el choque.
 
 ## Principios que te pido en casi cualquier proyecto
 
+Detalle en `.cursor/rules/principios-generales.mdc`.
+
 ### Código
 
 - **KISS.** La solución más simple que cumple. Si un Singleton o una abstracción no ahorra trabajo, no está.
@@ -114,7 +128,7 @@ En duda: no borres; inactiva y señala el choque.
 
 ## 50 cosas que te pido que no uses: la app no debe parecer hecha con IA / «vibecoded»
 
-Por favor, evita todos estos patrones en el diseño. Si ya están, quítalos.
+Por favor, evita todos estos patrones en el diseño. Si ya están, quítalos. Rule: `anti-ia-vibecoded.mdc`. En este repo la excepción de degradado es solo el scrim del hero móvil.
 
 1. Degradado de morado a azul.
 2. Texto del hero con degradado.
@@ -184,59 +198,57 @@ Las webs buenas no esconden nada. Si encajan con esta app, por favor toma inspir
 - C) [shadergradient.co](https://shadergradient.co) — fondos 3D animados.
 - D) [unicorn.studio](https://unicorn.studio) — sitios de inspiración.
 
-Si hace falta instalar skills, usa los repos públicos de abajo. No hace falta comentar «DESIGN» ni esperar un mensaje privado: los comandos y los repos están aquí.
+Referencia de tipografía/altura sticky/hero (solo medidas, no paleta): reparacionentejadosmadrid.es, cuando se compare ritmo móvil.
 
 ---
 
-## Skills: te pido que las uses cuando la app se mueva
+## Skills: cuándo usarlas en este repo
 
-Claude Code puede instalar skills. Por favor, actívalas si el trabajo lo pide. La mayoría de la gente no activa ni una, y por eso el resultado sigue pareciendo una plantilla por defecto.
+Las skills no son prompts: viven en `.cursor/skills/` o se instalan una vez.
 
-Estas son las 5 que merecen la pena si construyes algo que se mueva. Empieza por Design DNA.
+### Ya en este repo
 
-### 1. Three.js (`CloudAl-X/threejs-skills`)
+- **Design DNA** (`.cursor/skills/design-dna/`): extraer tokens de una referencia. **Obligatorio:** descartar colores y efectos ajenos; aplicar layout/tipo/espacio solo alineado con este `DESIGN.md`.
+- **SEO + GEO + AEO** (`.cursor/skills/seo-geo-aeo/`): auditorías; intención cerrajero urgente Madrid/Getafe/sur. Rule pasiva `seo-geo.mdc` + prosa `seo-ia-contenido`.
 
-Escenas 3D interactivas, controles de cámara, modelos GLTF, iluminación y partículas. Convierte una página plana en algo por lo que puedes moverte.
+### Solo si se pide y se actualiza DESIGN.md
 
-### 2. GSAP (`greensock/gsap-skills`)
+1. Three.js (`CloudAl-X/threejs-skills`)
+2. GSAP (`greensock/gsap-skills` / `GreenSock/gsap-skills`)
+3. Motion Design (`lottiefiles/motion-design-skill`)
+4. Genjutsu (`AThevon/genjutsu`)
 
-La skill oficial de GreenSock. Animación con timeline, ScrollTrigger, revelado de texto, integración con React.
+Hoy el movimiento permitido es el de `DESIGN.md` (nivel medio, `prefers-reduced-motion`). No instalar GSAP/Lenis/Three en el sitio por defecto.
 
-Si alguna vez te has preguntado por qué las webs buenas se sienten tan suaves, esto es.
+Origen Design DNA: [zanwei/design-dna](https://github.com/zanwei/design-dna).
 
-### 3. Design DNA (`zanwei/design-dna`)
+---
 
-Apúntala a un sitio que encaje y extrae el diseño como tokens legibles por máquina. Paleta de color, tipografía, layout, espaciado.
+## Ya absorbido en `.cursor` (no volver a volcar catálogos)
 
-Dejas de adivinar por qué algo se ve caro.
+| Origen | Dónde en este repo |
+|--------|-------------------|
+| Encargo legal / anti-IA / principios / arquitectura | Rules `legal-no-demandas`, `anti-ia-vibecoded`, `principios-generales`, `arquitectura-y-datos` |
+| cursor-designer (Spencer Goldade) | `.cursor/rules/design/*` |
+| SEO/GEO (Mukiria + destilado) | `seo-geo-aeo` + `seo-geo` + `seo-ia-contenido` |
+| Seguridad lean | `seguridad-web` |
+| Playbook Getafe | `landing-barrio-urgente` + `DESIGN.md` |
+| Catálogos awesome-* / RankSpot | Solo consultar; destilar 1–2 ideas. **No** clonar packs enteros. |
 
-### 4. Motion Design (`lottiefiles/motion-design-skill`)
+Detalle de catálogos: `.cursor/rules/inspiracion-y-skills.mdc`.
 
-Hecha por el equipo de LottieFiles. Animación Lottie y SVG, keyframes, estados interactivos, y exportación directa a JSON o dotlottie.
+---
 
-### 5. Genjutsu (`AThevon/genjutsu`)
+## SEO / GEO (cerrajería)
 
-Dirección creativa y el último pase. Patrones de UI premiados, layout moderno, el pulido que separa «publicado» de «bueno».
+Objetivo: cuando alguien busque cerrajero urgente en Getafe, Madrid o el sur prioritario, la web sea elegible y clara. Sin garantías de posición ni citas en IA.
 
-### Cómo te pido que las uses
-
-Las skills no son prompts. Las instalas una vez y conservas la capacidad, así que no hay que explicar lo mismo en cada sesión.
-
-Si no sabes por dónde empezar, instala Design DNA primero.
-
-Cambia cómo se ve todo lo demás que construyas, y se nota la diferencia enseguida.
-
-Se apilan. Design DNA marca la dirección, GSAP y Motion Design se ocupan de cómo se mueve, Three.js añade profundidad, Genjutsu hace el pase final.
-
-Las 5 son repos públicos. Nada de esto está de pago ni patrocinado.
-
-Comandos / repos de instalación:
-
-- Three.js (`CloudAl-X/threejs-skills`)
-- GSAP (`GreenSock/gsap-skills`)
-- Design DNA (`zanwei/design-dna`)
-- Motion Design (`LottieFiles/motion-design-skill`)
-- Genjutsu (`Athevon/genjutsu`)
+- Una intención primaria por URL; valor único por landing (no doorway).
+- Datos y NAP desde `data.ts`; schema solo hechos visibles.
+- Prosa 2A (párrafos con mayúscula y punto; sin estilo telegráfico).
+- Indexables: `PRIORITY_BARRIO_SLUGS`; resto `noindex` salvo instrucción.
+- `llms.txt` opcional; Google no lo usa para ranking.
+- Auditorías: skill `seo-geo-aeo` (observado vs inferido; sin inventar métricas).
 
 ---
 
@@ -248,10 +260,10 @@ Por favor, úsalas cuando ayuden, sin inflar el proyecto:
 - web-design-guidelines.
 - awasome-design-md
 - Image to code (¿Github?)
-- Playwright, no sé qué de Microsoft.
+- Playwright (Microsoft): E2E, axe y capturas.
 
 ---
 
 ## Contexto
 
-Por favor, lee el contexto del negocio **antes** de diseñar o de ver referencias en vídeo. Si el proyecto tiene `CONTEXT.md`, ábrelo y úsalo como fuente de verdad. No inventes lo que no esté ahí.
+Por favor, lee el contexto del negocio **antes** de diseñar o de ver referencias en vídeo. Abre `CONTEXT.md` y úsalo como fuente de verdad. No inventes lo que no esté ahí.

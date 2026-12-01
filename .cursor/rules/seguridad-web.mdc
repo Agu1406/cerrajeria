@@ -1,0 +1,41 @@
+---
+description: Seguridad web mínima (secretos, XSS, comandos). Subordinada a ley ES e IGNORAR.md.
+alwaysApply: true
+---
+
+# Seguridad web (lean)
+
+Precedencia: ley española / RGPD / LOPDGDD → `IGNORAR.md` → esta rule. No sustituye `legal-no-demandas.mdc`.
+
+Destilado corto y específico de este sitio. No binders SOC2/OWASP enterprise.
+
+## Secretos
+
+- Solo en `.env` local / variables del hosting (`LEGAL_JSON`, etc.). Nunca en git, issues ni chat.
+- Titular/NIF/email: `LEGAL_JSON` o `src/data/legal.local.json` (fuera de git).
+- Si un secreto se pega en el chat: avisar de rotar; no repetir la clave en la respuesta.
+- Plantillas `.env.example` sin valores reales.
+
+## Contenido y XSS
+
+- Preferir componentes Astro tipados y texto escapado.
+- `set:html` / HTML crudo solo con revisión explícita (p. ej. SVG Phosphor en `Icon.astro` desde JSON de iconos del build).
+- No ejecutar HTML crudo de strings de CMS o formularios sin sanitizar.
+
+## Formularios y terceros
+
+- Minimización RGPD: solo campos necesarios (ver `legal-no-demandas`).
+- No añadir SDKs de analítica, auth o chat sin pedirlo y sin base legal/cookies claras.
+- Teléfono y WhatsApp desde `data.ts`; no hardcodear números distintos.
+
+## Agente / terminal
+
+- No comandos destructivos (`rm -rf`, force push, reset hard) sin petición explícita del usuario.
+- No `--no-verify` en commits salvo petición explícita.
+- No exfiltrar `.env*` ni volcar su contenido en la conversación.
+
+## Anti-patrones
+
+- Hardcodear API keys o NIF en componentes.
+- «Arreglar» pegando la clave otra vez en el chat.
+- Añadir trackers «por si acaso».

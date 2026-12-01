@@ -60,7 +60,7 @@ Una sola escala en `src/styles/global.css` (`--fs-*`). Sin overrides Tailwind `t
 Patrón compartido entre webs (copiar-pegar esta sección). Aquí el primario es **Llamar** y el secundario **WhatsApp**.
 
 1. Cabecera móvil: CTA primario (`.btn-call`) + botón texto «Menú» (borde, 44 px; no icono ☰). El drawer solo lista enlaces; no duplica los CTAs.
-2. Barra inferior 50/50 (`.sticky-cta`): primario + secundario. Siempre visible en móvil desde el primer pintado. Oculta en escritorio. Tamaño inspirado en reparacionentejadosmadrid.es (solo medidas, no su teal ni FABs): altura de barra ~**104 px**, botones en columna con icono Phosphor **32 px** (`phone` / `whatsapp-logo`) + label **16 px** / weight 700, `min-height` del botón ~**5.5 rem**, gap fino entre mitades. Colores propios: `.btn-call` / `.btn-quiet` y fondo `--ink-soft`.
+2. Barra inferior 50/50 (`.sticky-cta`): primario + secundario. Siempre visible en móvil desde el primer pintado. Oculta desde **640 px**. Altura de barra ~**104 px**, botones en columna con icono Phosphor **32 px** (`phone` / `whatsapp-logo`) + label **16 px** / weight **700**, `min-height` del botón ~**5.5 rem**, gap fino entre mitades. Colores propios: `.btn-call` / `.btn-quiet` y fondo `--ink-soft`.
 3. Si hay banner de cookies: ambos viven en un `.bottom-dock` en columna. La barra CTA queda **por encima del banner en el eje vertical** (no solapada por z-index). Al aceptar o rechazar cookies, el banner sale del flujo (`display: none`) y el CTA baja al borde inferior. Altura del dock → `--bottom-dock-h` para el `padding-bottom` del body.
 4. Sin FABs circulares. El `tel:` (o la reserva) funciona sin JavaScript.
 

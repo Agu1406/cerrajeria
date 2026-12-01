@@ -1,0 +1,69 @@
+---
+description: Checklists for testing design, UX flows, and accessibility before shipping.
+category: binder
+tags: [ux, qa, testing]
+globs:
+  - src/**/*.{astro,ts,tsx,css}
+  - src/app/**/*.css
+alwaysApply: false
+---
+
+# Design Quality Testing
+
+## Precedencia (este repo)
+
+Si algo de este archivo choca con la **ley española**, `IGNORAR.md`, `DESIGN.md` o las rules actuales en `.cursor/rules/` (anti-IA, sticky CTA, arquitectura, legal, seo-ia-contenido prosa 2A, contexto), **ganan esas**. Look visual: solo `DESIGN.md` + tokens en `src/styles/global.css`. No inventar paleta, tipografía ni sombras de plantilla. No Lucide ni emojis de adorno.
+
+Rules curated by **Spencer Goldade (spencergoldade.ca)**.
+
+Use this when reviewing a feature before release, writing test plans, or doing design/UX QA. This binder is a checklist only; principles and implementation live in `.cursor/rules/design/design-core.mdc` and the other files under `.cursor/rules/design/`. When docs exist (`DESIGN.md` / nav del sitio, `DESIGN.md`, `IGNORAR.md`), verify consistency against them.
+
+## Flow and UX Checks
+
+- Can users **complete key tasks** without confusion?
+- Are steps in multi-step flows:
+  - Clearly labeled and ordered logically?
+  - Providing feedback at each step?
+- Are destructive or irreversible actions clearly differentiated and confirmed?
+
+## Visual and IA Consistency
+
+- Does the layout follow the project’s **spacing, typography, and visual language** tokens (`DESIGN.md`, `src/styles/global.css`)?
+- Are navigation labels, headings, and actions **consistent** across screens?
+- Does the IA (sections, groupings, and labels) match `DESIGN.md` and the site nav if no separate sitemap doc exists?
+
+IA principles and implementation rules live in `.cursor/rules/design/design-core.mdc` and `.cursor/rules/design/ia-navigation-and-structure.mdc`; this binder only checks consistency against `DESIGN.md` and the above.
+
+## Accessibility Checks
+
+Use the principles in `.cursor/rules/design/design-core.mdc` and the implementation rules in `.cursor/rules/design/accessibility-frontend.mdc`; this section is a short checklist only.
+
+- Keyboard: Can the flow be completed with keyboard only? Is focus visible and returning to sensible locations?
+- Screen readers: Are headings, landmarks, and labels present and meaningful? Are important updates announced where applicable?
+- Contrast: Do text and key interactive elements meet AA contrast standards?
+
+## Content Checks
+
+- Are messages, labels, and instructions clear, concise, and consistent with `DESIGN.md` (prohibido / tono) + `IGNORAR.md`?
+- Are error and success messages actionable and tied to specific contexts?
+
+## Rule Authoring Checklist
+
+Use this when adding or updating `.mdc` rule files.
+
+- **Purpose and scope**
+  - Does the rule have a clear, single purpose?
+  - Is it obvious when this rule should apply (core, frontend, or binder)?
+- **Integration with docs**
+  - Does it reference existing design docs or tokens where relevant (`DESIGN.md` / nav del sitio, `DESIGN.md`)?
+- **Structure and metadata**
+  - Does the frontmatter include `description`, `alwaysApply`, and, when needed, `globs`, `category`, and `tags`?
+  - Are `globs` written as an array (for example, `["**/*.tsx"]`)?
+- **Examples and anti-patterns**
+  - Does the rule include at least one concrete example or scenario where it applies?
+  - Does it include at least one **anti-pattern** to avoid?
+
+## Anti-patterns
+
+- Do **not** ship flows that pass functional tests but clearly violate basic UX or accessibility standards.
+- Do **not** treat design QA as optional; it is part of the definition of done for user-facing work.

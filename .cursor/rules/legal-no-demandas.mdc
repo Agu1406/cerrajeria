@@ -9,9 +9,9 @@ Fuente: `IGNORAR.md`. En España mandan RGPD, LOPDGDD y LSSI-CE. Si un punto cho
 
 1. Política de privacidad.
 2. Términos de servicio.
-3. Política de reembolsos (si hay cobros; si no, no inventar una).
+3. Política de reembolsos (ruta existe; copy acorde a cobro en sitio / sin checkout web. No inventar e-commerce).
 4. Política de cookies.
-5. Banner de consentimiento de cookies (solo si hay cookies no esenciales; esta web no las usa, no hay banner).
+5. Banner de consentimiento de cookies: obligatorio si hay cookies no esenciales. En esta web hay banner en Layout (analítica opcional GTM / Vercel Analytics solo tras aceptar). Sin aceptación, solo cookies técnicas.
 6. Revisar los consentimientos de los formularios.
 7. No recoger datos innecesarios.
 8. Auditar los SDK de terceros.

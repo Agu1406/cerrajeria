@@ -5,16 +5,19 @@ alwaysApply: true
 
 # Contexto del negocio
 
-Antes de inventar un dato, un precio, un horario o una afirmación, leer `CONTEXT.md`. Las notas de diseño, legal y arquitectura están en `IGNORAR.md`. Las reglas de Cursor las aplican; si hay conflicto, gana la ley española, luego `IGNORAR.md` y `DESIGN.md`, luego el código.
+Antes de inventar un dato, un precio, un horario o una afirmación, leer `CONTEXT.md`. Las notas de diseño, legal y arquitectura están en `IGNORAR.md` (adaptado a Astro / cerrajería urgente 24h). Las reglas de Cursor las aplican; si hay conflicto, gana la ley española, luego `IGNORAR.md` y `DESIGN.md`, luego el código.
 
 - Datos de negocio: `src/lib/data.ts` (origen: `CONTEXT.md`). `src/config/site.ts` reexporta para compatibilidad.
 - Titular, NIF, email: `LEGAL_JSON` (hosting) o `src/data/legal.local.json` (local, fuera de git); el build falla si el titular es inválido.
 - Plazos y rutas legales: `src/data/retention.js`, `src/data/legal.ts`.
 - Visual: `DESIGN.md` (urgencia diurna: acero claro + carbón + rojo CTA + oro de acento; Cormorant + Manrope).
 - Marca: isotipo SVG en `public/favicon.svg` (`MEDIA.brandMarkPath`); proceso común, colores de **este** `DESIGN.md` (no copiar Ikaro).
-- CTAs móviles: bloque «CTAs móviles (estándar)» en `DESIGN.md` (Llamar + Menú en cabecera; barra Llamar/WhatsApp ~104 px; dock encima del banner de cookies).
+- CTAs móviles: bloque «CTAs móviles (estándar)» en `DESIGN.md` (5.5 rem / 32 px / 16 px; Llamar + Menú en cabecera; barra Llamar/WhatsApp ~104 px; oculta desde 640 px; dock encima del banner de cookies).
 - Landings urgentes premium (estilo Getafe): sección «Landing urgente barrio (patrón Getafe)» en `DESIGN.md` + regla `landing-barrio-urgente`.
-- SEO / IA y prosa: regla `seo-ia-contenido` + sección Copy en `DESIGN.md`.
+- SEO / IA y prosa: regla `seo-ia-contenido` + sección Copy en `DESIGN.md`; auditorías: skill `seo-geo-aeo` + `seo-geo`.
+- Design DNA: skill `.cursor/skills/design-dna/` (descartar colores/efectos de referencias).
+- UX/design lean: `.cursor/rules/design/` (subordinadas a `DESIGN.md`).
+- Seguridad mínima: regla `seguridad-web`.
 - No reseñas, cifras ni fotos de IA presentadas como el negocio.
 - Medios provisionales: `MEDIA` en `data.ts` hasta confirmar permisos.
 - No hay horario de tienda ni Booksy: urgencia 24h; CTA = llamar.

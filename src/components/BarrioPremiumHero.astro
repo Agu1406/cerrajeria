@@ -1,0 +1,85 @@
+---
+import { siteConfig } from '../config/site';
+import type { BarrioPremiumLocal } from '../data/barrios-premium';
+import ContactForm from './ContactForm.astro';
+import Breadcrumb from './Breadcrumb.astro';
+
+interface Props {
+  nombre: string;
+  slug: string;
+  h1: string;
+  breadcrumb: Array<{ name: string; path: string }>;
+  local: BarrioPremiumLocal;
+}
+
+const { nombre, slug, h1, breadcrumb, local } = Astro.props;
+const foto = local.fotos[local.heroFotoKey];
+if (!foto) {
+  throw new Error(`BarrioPremiumHero: foto hero «${local.heroFotoKey}» no existe en ${slug}`);
+}
+const idPrefix = `${slug}-hero`;
+---
+
+<div class="barrio-premium-hero-stack">
+  <div class="barrio-premium-hero-breadcrumb barrio-premium-fullbleed">
+    <div class="barrio-premium-fullbleed-inner">
+      <Breadcrumb items={breadcrumb} />
+    </div>
+  </div>
+
+  <section class="barrio-premium-hero barrio-premium-fullbleed" aria-label={`Cerrajero urgente en ${nombre}`}>
+    <div class="barrio-premium-hero-media">
+      <img
+        src={foto.src}
+        srcset={foto.srcSet}
+        sizes="(max-width: 1023px) 100vw, 60vw"
+        alt={foto.alt}
+        class="barrio-premium-hero-img"
+        width="1080"
+        height="720"
+        fetchpriority="high"
+      />
+      <div class="barrio-premium-hero-copy">
+        <h1 class="font-display tracking-tight">{h1}</h1>
+        <a href={siteConfig.telefonoHref} class="btn-call">
+          Llamar ahora, {siteConfig.telefono}
+        </a>
+      </div>
+    </div>
+
+    <div class="barrio-premium-hero-form">
+      <ContactForm
+        idPrefix={idPrefix}
+        barrio={nombre}
+        title={`Consulta en ${nombre}, no urgente`}
+        subtitle="Presupuestos y dudas por escrito. Si es una urgencia, llama."
+      />
+    </div>
+
+    <p class="barrio-premium-hero-credit">
+      <span class="barrio-premium-fullbleed-inner block">
+        Foto: {foto.alt} ·{' '}
+        <a href={foto.commonsUrl} target="_blank" rel="noopener noreferrer">
+          {foto.autor}, Wikimedia Commons
+        </a>
+        {' '}· {foto.licencia}
+      </span>
+    </p>
+  </section>
+</div>
+
+<script>
+  function syncBarrioPremiumCrumbH() {
+    const crumb = document.querySelector('.barrio-premium-hero-breadcrumb');
+    document.documentElement.style.setProperty(
+      '--barrio-premium-crumb-h',
+      crumb instanceof HTMLElement ? `${crumb.offsetHeight}px` : '0px'
+    );
+  }
+  syncBarrioPremiumCrumbH();
+  if (typeof ResizeObserver !== 'undefined') {
+    const crumb = document.querySelector('.barrio-premium-hero-breadcrumb');
+    if (crumb) new ResizeObserver(syncBarrioPremiumCrumbH).observe(crumb);
+  }
+  window.addEventListener('resize', syncBarrioPremiumCrumbH);
+</script>

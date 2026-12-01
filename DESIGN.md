@@ -30,7 +30,7 @@ Ritmo de fondos: página en acero frío; bandas elevadas en blanco (`.section-cr
 
 ## Tipografía
 
-Una sola escala en `src/styles/global.css` (`--fs-*`). Sin overrides Tailwind `text-sm` / `text-xl` en títulos ni cuerpo de contenido. Sin tipografía duplicada en `.getafe-page`.
+Una sola escala en `src/styles/global.css` (`--fs-*`). Sin overrides Tailwind `text-sm` / `text-xl` en títulos ni cuerpo de contenido. Sin tipografía duplicada en `.barrio-premium-page`.
 
 | Rol | Móvil | Desktop (≥981px) |
 |---|---|---|
@@ -43,7 +43,7 @@ Una sola escala en `src/styles/global.css` (`--fs-*`). Sin overrides Tailwind `t
 
 - Display: Cormorant Garamond (600/700) en `h1`/`h2`. Sin cursiva. Sin Montserrat.
 - Cuerpo y `h3`: Manrope (400 a 800). Autoalojadas con Fontsource (licencia OFL). No cargar Google Fonts.
-- Ancho de contenido: `--content-max: 1080px` (`.content-width`, Layout/Header/Footer, `.getafe-fullbleed-inner`).
+- Ancho de contenido: `--content-max: 1080px` (`.content-width`, Layout/Header/Footer, `.barrio-premium-fullbleed-inner`).
 
 ## Composición
 
@@ -122,20 +122,20 @@ Dos plantillas distintas. No mezclarlas.
 | Plantilla | Dónde | Hero y layout |
 |---|---|---|
 | Home / genérica | `/`, y la rama `else` de `/cerrajero-urgente-24h/[barrio]` | Marca + un `h1` + frase + llamar/WhatsApp + `MEDIA.heroPath` (bloque «Composición»). Main con `content-width`. |
-| Premium (base / réplica) | Hoy: `esBaseOperativa` → `/cerrajero-urgente-24h/getafe`. Al replicar: mismo patrón en otros slugs prioritarios | Full-bleed, bandas, hero de foto + llamar. Referencia canónica: esa URL y los componentes `Getafe*`. |
+| Premium (base / réplica) | `esBaseOperativa` o `premium` + módulo en `src/data/barrios-premium/`. Hoy solo Getafe. | Full-bleed, bandas, hero de foto + llamar. Componentes `BarrioPremium*`. |
 
 ### Layout premium
 
 - `Layout` con `mainFlush` (main a ancho completo, sin padding de contenido).
-- Contenedor de página (hoy `.getafe-page`) + bandas `.section-light` / `.section-dark` a full-bleed.
-- Contenido dentro de `.getafe-fullbleed-inner` (= `--content-max`, 1080px).
+- Contenedor `.barrio-premium-page` + bandas `.section-light` / `.section-dark` a full-bleed.
+- Contenido dentro de `.barrio-premium-fullbleed-inner` (= `--content-max`, 1080px).
 - Tipografía solo con `--fs-*` global. Sin overrides de tamaño en la página premium.
 
 ### Hero premium
 
 - Foto dominante a borde de pantalla + scrim de legibilidad (única excepción de degradado).
 - Primer viewport: `h1` + CTA `.btn-call` (llamar). Sin badge, sin stats, sin tarjetas.
-- **Móvil:** la foto (`.getafe-hero-media`) llena hasta el borde superior de la sticky Llamar/WhatsApp (`100svh` menos cabecera, breadcrumb y `--bottom-dock-h`). El crédito Commons queda debajo, al hacer scroll.
+- **Móvil:** la foto (`.barrio-premium-hero-media`) llena hasta el borde superior de la sticky Llamar/WhatsApp (`100svh` menos cabecera, breadcrumb y `--bottom-dock-h`). El crédito Commons queda debajo, al hacer scroll.
 - **Sin formulario en móvil.** El formulario del hero solo en escritorio; en móvil el form va al pie.
 - Breadcrumb y crédito de foto (Commons u otra licencia) dentro del hero.
 - Keywords y precio orientativo fuera del primer viewport en móvil (van en secciones posteriores).
@@ -152,13 +152,13 @@ Dos plantillas distintas. No mezclarlas.
 8. Enlaces a servicios / blog / otras landings del mismo slug.
 9. Formulario de pie con `ContactForm` y `idPrefix` distinto al del hero (p. ej. `…-hero` / `…-footer`).
 
-Cada bloque de contenido lleva CTA llamar (`.getafe-section-cta` o equivalente) cuando aporta conversión; no saturar con WhatsApp en cada banda.
+Cada bloque de contenido lleva CTA llamar (`.barrio-premium-section-cta` o equivalente) cuando aporta conversión; no saturar con WhatsApp en cada banda.
 
 ### Medios y datos
 
 - Fotos en `public/images/` con atribución visible. Prioridad: trabajos reales; Commons u otras licencias libres con crédito. Sin fotos de IA presentadas como el negocio.
 - Variantes WebP 640w / 1080w y `srcset`/`sizes` (script `npm run optimize:getafe` como modelo; generalizar el script al ampliar slugs).
-- Un módulo de datos locales por zona (modelo: `src/data/getafe-local.ts`: barrios internos, fotos, credenciales, precio, comparativa, FAQs extra).
+- Un módulo por zona en `src/data/barrios-premium/{slug}.ts` (contrato `BarrioPremiumLocal`; registro `getBarrioPremium`). Modelo: `getafe.ts`.
 - Precios, teléfono y plazos solo desde `src/lib/data.ts` / frontmatter / `RETENTION`. No inventar.
 
 ### Qué no hacer en esta plantilla

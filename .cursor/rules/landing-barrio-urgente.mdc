@@ -1,6 +1,6 @@
 ---
 description: Replicar o adaptar landings /cerrajero-urgente-24h estilo Getafe (hero full-bleed, bandas, datos locales, fotos Commons).
-globs: src/pages/cerrajero-urgente-24h/**,src/components/Getafe*,src/data/getafe-local.ts,src/content/barrios/**,src/styles/global.css
+globs: src/pages/cerrajero-urgente-24h/**,src/components/BarrioPremium*,src/data/barrios-premium/**,src/content/barrios/**,src/styles/global.css
 alwaysApply: false
 ---
 
@@ -8,35 +8,35 @@ alwaysApply: false
 
 Cuando se pida «igual que Getafe» u otra landing premium de `/cerrajero-urgente-24h/{slug}`, seguir la sección **Landing urgente barrio (patrón Getafe)** de `DESIGN.md` y el checklist oro [`GETAFE_GOLD.md`](../../GETAFE_GOLD.md) (sí/no + evidencia; no «casi»).
 
-**Veredicto:** la URL Getafe es referencia de contenido/UX/SEO. El virus a otros slugs exige Fase B (generalizar `Getafe*` → `BarrioPremium*`) documentada en `GETAFE_GOLD.md`.
+**Veredicto:** la URL Getafe es referencia de contenido/UX/SEO. Fase B hecha (`BarrioPremium*`); clonar = módulo `barrios-premium/{slug}.ts` + frontmatter (`esBaseOperativa` o `premium`).
 
 ## Referencia canónica
 
 | Pieza | Ruta |
 |---|---|
-| Página | `src/pages/cerrajero-urgente-24h/[barrio].astro` (rama `esBaseOperativa` / premium) |
-| Hero | `src/components/GetafeHero.astro` |
-| Secciones | `src/components/GetafeLandingExtras.astro` |
-| Datos locales | `src/data/getafe-local.ts` |
+| Página | `src/pages/cerrajero-urgente-24h/[barrio].astro` (rama `isPremium`) |
+| Hero | `src/components/BarrioPremiumHero.astro` |
+| Secciones | `src/components/BarrioPremiumExtras.astro` |
+| Datos | `src/data/barrios-premium/` (`getafe.ts`, `types.ts`, `getBarrioPremium`) |
 | Contenido | `src/content/barrios/getafe.md` (`esBaseOperativa: true`) |
-| CSS | `src/styles/global.css` (`.getafe-page`, `.getafe-hero*`, `.getafe-fullbleed*`, `.section-light` / `.section-dark`, `.getafe-icon-list`, `.getafe-figure`, `.getafe-pro-photo`) |
+| CSS | `src/styles/global.css` (`.barrio-premium-page`, `.barrio-premium-hero*`, `.barrio-premium-fullbleed*`, `.section-light` / `.section-dark`, `.barrio-premium-icon-list`, `.barrio-premium-figure`, `.barrio-premium-pro-photo`) |
 | Layout | `Layout` con `mainFlush={true}` |
 | Imágenes | `public/images/Getafe-*.jpg` + `*-640w.webp` / `*-1080w.webp` |
 | Optimize | `scripts/optimize-getafe-images.mjs` → `npm run optimize:getafe` |
-| Form IDs | `ContactForm` con `idPrefix` distinto en hero y pie |
+| Form IDs | `ContactForm` con `idPrefix` distinto en hero y pie (`{slug}-hero` / `{slug}-footer`) |
 | Indexables | `PRIORITY_BARRIO_SLUGS` en `src/seo/priority-barrios.ts` |
 
 No mezclar con `SurBarrioExtras` ni con la plantilla genérica (rama `else` del mismo `[barrio].astro`).
 
 ## Checklist al clonar / adaptar un slug
 
-1. Copy humano en `src/content/barrios/{slug}.md` (intro, llegada, cómo trabajamos, FAQs). Sin relleno SEO ni superlativos sin respaldo.
-2. Módulo de datos locales (clonar o generalizar `getafe-local.ts`): barrios internos, fotos + variantes, credenciales, hechos de precio, comparativa, FAQs extra sin duplicar la de precio.
+1. Copy humano en `src/content/barrios/{slug}.md` (intro, llegada, cómo trabajamos, FAQs). Sin relleno SEO ni superlativos sin respaldo. Flag `premium: true` o `esBaseOperativa: true`.
+2. Módulo `src/data/barrios-premium/{slug}.ts` (contrato `BarrioPremiumLocal`) y registro en `index.ts`. Sin módulo → el build falla.
 3. Fotos con licencia clara + atribución en UI. Generar WebP 640/1080 y cablear `srcset`/`sizes`.
 4. Hero: full-bleed, `h1` + llamar; **formulario oculto en móvil**; crédito Commons; breadcrumb.
 5. Bandas light/dark, orden de secciones igual que Getafe (móvil = escritorio). Una sola lista Phosphor de credenciales; precio en `ul`/`li`.
 6. `ContactForm`: `idPrefix` hero ≠ pie.
-7. Cableado en `[barrio].astro`: `mainFlush`, componentes premium, FAQs fusionadas, schema si indexable.
+7. Cableado en `[barrio].astro` ya es data-driven (`requireBarrioPremium`); FAQs fusionadas + schema si indexable.
 8. Tipografía solo `--fs-*`. Ancho inner `--content-max` (1080px).
 9. Precios y teléfono solo desde `data.ts` / frontmatter. No inventar reseñas ni cifras.
 10. `noindex` fuera de `PRIORITY_BARRIO_SLUGS` salvo instrucción explícita en contrario.
@@ -47,7 +47,6 @@ Antes de implementar hace falta (o se acuerda en el mismo mensaje):
 
 - Fotos locales con licencia y texto de crédito, o permiso para buscar Commons.
 - Copy del municipio / barrios internos (o autorización a reescribir el `.md` con tono de `DESIGN.md` / `CONTEXT.md`).
-- Si se **generaliza** `Getafe*` a componentes reutilizables o se **clona** el módulo por slug.
 - Confirmación de indexación si el slug no está en `PRIORITY_BARRIO_SLUGS`.
 
-Orden virus (detalle en `GETAFE_GOLD.md` Fase B/C): generalizar componentes → 9 prioritarios urgente → hubs → servicios → verticales → blog/legales → noindex ligero → `/en`.
+Orden virus (detalle en `GETAFE_GOLD.md` Fase C): 9 prioritarios urgente → hubs → servicios → verticales → blog/legales → noindex ligero → `/en`.

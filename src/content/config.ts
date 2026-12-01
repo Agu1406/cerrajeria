@@ -12,6 +12,8 @@ const barrios = defineCollection({
     faqFestivos: z.string(),
     /** Base operativa del negocio (p. ej. Getafe): badge y mensajes de llegada rápida. */
     esBaseOperativa: z.boolean().optional(),
+    /** Landing premium (plantilla BarrioPremium). También se activa con esBaseOperativa. */
+    premium: z.boolean().optional(),
     /** Override de <title> para consultas locales concretas. Opcional. */
     seoTitle: z.string().optional(),
     /** Override de meta description. Opcional. */

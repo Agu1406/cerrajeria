@@ -14,7 +14,7 @@ Intención principal: **cerrajero urgente 24h** en Madrid / Getafe y sur priorit
 
 - Negocio y NAP: `src/lib/data.ts`, `CONTEXT.md`.
 - Snippets / prioritarios: `src/seo/snippets.ts`, `src/seo/priority-barrios.ts`.
-- Contenido barrio: `src/content/barrios/{slug}.md` (+ módulos locales tipo `getafe-local.ts`).
+- Contenido barrio: `src/content/barrios/{slug}.md` (+ módulos premium en `src/data/barrios-premium/`).
 - Sitemap / robots: `src/pages/sitemap.xml.ts`, `src/pages/robots.txt.ts`.
 - Playbook premium: `landing-barrio-urgente` + sección Getafe en `DESIGN.md`.
 - Auditorías: skill `.cursor/skills/seo-geo-aeo/` (`/seo-geo-aeo`).

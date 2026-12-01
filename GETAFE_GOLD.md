@@ -4,7 +4,7 @@ URL canónica: `/cerrajero-urgente-24h/getafe`.
 
 Precedencia: ley ES → `IGNORAR.md` → `DESIGN.md` → rules (`.cursor/rules/`) → este checklist. Skills: `seo-geo-aeo`, `design-dna` (sin clonar paleta).
 
-**Veredicto:** usar esta lista en sí/no + evidencia. No declarar 100% con ítems en abierto. La generalización `BarrioPremium*` (Fase B) no bloquea el oro de contenido/UX de Getafe; sí bloquea clonar a otros slugs.
+**Veredicto:** usar esta lista en sí/no + evidencia. No declarar 100% con ítems en abierto. Fase B (`BarrioPremium*`) hecha: clonar a otros slugs = módulo de datos + frontmatter; no nuevos componentes.
 
 ---
 
@@ -12,20 +12,20 @@ Precedencia: ley ES → `IGNORAR.md` → `DESIGN.md` → rules (`.cursor/rules/`
 
 | # | Criterio | Evidencia esperada |
 |---|----------|-------------------|
-| A1 | `mainFlush` + bandas `.section-light` / `.section-dark` full-bleed | `[barrio].astro` rama `esBaseOperativa` |
+| A1 | `mainFlush` + bandas `.section-light` / `.section-dark` full-bleed | `[barrio].astro` rama `isPremium` |
 | A2 | Hero móvil: foto hasta sticky (`100svh` − header − crumb − dock) | CSS + medir `media.bottom ≈ sticky.top` |
 | A3 | Sticky ~104px, texto 16px, iconos Phosphor 32px, colores propios | `.sticky-cta` / `CallButton` |
-| A4 | Formulario **oculto en móvil** en hero; pie con `idPrefix` distinto | `GetafeHero` / footer form |
+| A4 | Formulario **oculto en móvil** en hero; pie con `idPrefix` distinto | `BarrioPremiumHero` / footer form |
 | A5 | Tipografía solo `--fs-*`; inner `--content-max` 1080px | Sin overrides `text-sm`/`text-xl` en títulos |
-| A6 | Una lista Phosphor de credenciales; precio en `ul`/`li` | `GetafeLandingExtras` |
+| A6 | Una lista Phosphor de credenciales; precio en `ul`/`li` | `BarrioPremiumExtras` |
 | A7 | Anti-IA: sin glass, badges, tres cajas icono, Lucide, em dash decorativo | UI Getafe |
-| A8 | Fotos Commons + crédito + WebP srcset | `getafeFotos` / figuras |
+| A8 | Fotos Commons + crédito + WebP srcset | `barrios-premium/getafe` / figuras |
 
 ## B. Copy / prosa 2A (`seo-ia-contenido`)
 
 | # | Criterio | Evidencia esperada |
 |---|----------|-------------------|
-| B1 | Párrafos narrativos: mayúscula inicial, punto final | frontmatter + `getafe-local` + intros |
+| B1 | Párrafos narrativos: mayúscula inicial, punto final | frontmatter + `barrios-premium/getafe` + intros |
 | B2 | Sin empalme SEO telegráfico («IVA incl.» + keywords en un string) | intro de «Cómo trabajamos» |
 | B3 | Headings sin muletilla `etiqueta: título` | casos reales |
 | B4 | Listas solo para hechos escaneables | credenciales, comparativa, FAQs Q/A |
@@ -68,24 +68,22 @@ Smoke móvil 416×830 (observado): `media.bottom` alineado con sticky (`gap: 0`)
 | Área | Estado |
 |------|--------|
 | A visual | Cumple (smoke) |
-| B prosa | Cumple (intro `getafeIntroParagraphs`, headings sin `:`) |
+| B prosa | Cumple (intro `introParagraphs`, headings sin `:`) |
 | C SEO | Cumple |
 | D legal/a11y | Cumple parcial: smoke OK; suite Playwright/axe **no instalada** aún |
 | E datos | Cumple (8 reseñas Google, 3 citas en página; comentario en `data.ts`) |
-| Acoplamiento `Getafe*` | **Pendiente Fase B** (no bloquea oro de URL Getafe; bloquea virus) |
+| Fase B `BarrioPremium*` | **Hecha** (`BarrioPremiumHero` / `Extras`, `src/data/barrios-premium/`, CSS `.barrio-premium-*`, `getBarrioPremium` / `requireBarrioPremium`) |
 
-**Oro de URL Getafe:** sí para contenido/UX/SEO de esta landing. **Virus a otros slugs:** no hasta Fase B.
+**Oro de URL Getafe:** sí para contenido/UX/SEO de esta landing. **Virus a otros slugs:** listo para Fase C (módulo de datos por slug + `premium` / `esBaseOperativa`).
 
 ---
 
-## Virus — Fase B (arquitectura)
+## Virus — Fase B (arquitectura) — hecha
 
-Antes de clonar prioritarios:
-
-1. Generalizar `GetafeHero` / `GetafeLandingExtras` → `BarrioPremium*`.
-2. Datos `src/data/barrios-premium/{slug}.ts` (Getafe primero).
-3. CSS `.getafe-*` → `.barrio-premium-*` (o alias).
-4. Flag `esBaseOperativa` / `premium` en frontmatter.
+1. `GetafeHero` / `GetafeLandingExtras` → `BarrioPremiumHero` / `BarrioPremiumExtras`.
+2. Datos `src/data/barrios-premium/{slug}.ts` (Getafe primero) + `getBarrioPremium(slug)`.
+3. CSS `.getafe-*` → `.barrio-premium-*`.
+4. Flag `esBaseOperativa` / `premium` en frontmatter; sin módulo → fallo de build.
 
 ## Virus — Fase C (orden URL)
 

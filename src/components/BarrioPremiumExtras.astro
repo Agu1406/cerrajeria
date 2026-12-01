@@ -1,22 +1,14 @@
 ---
 import { siteConfig } from '../config/site';
-import {
-  getafeBarrios,
-  getafeCasosReales,
-  getafeCodigosPostales,
-  getafeComparativa,
-  getafeCredenciales,
-  getafeFotos,
-  getafeHeroKeywords,
-  getafePrecioHechos,
-  getafeServiciosDestacados,
-  type GetafeFotoKey,
-} from '../data/getafe-local';
+import type { BarrioPremiumLocal } from '../data/barrios-premium';
 import ContactForm from './ContactForm.astro';
 import Icon from './Icon.astro';
 import ReviewsGrid from './ReviewsGrid.astro';
 
 interface Props {
+  nombre: string;
+  slug: string;
+  local: BarrioPremiumLocal;
   /** Uno o más párrafos (prosa 2A). */
   intro: string | string[];
   llegadaTexto: string;
@@ -30,6 +22,9 @@ interface Props {
 }
 
 const {
+  nombre,
+  slug,
+  local,
   intro,
   llegadaTexto,
   whatsappHref,
@@ -44,32 +39,38 @@ const introParagraphs = Array.isArray(intro) ? intro : [intro];
 const direccion = siteConfig.direccion;
 const profesional = siteConfig.profesional;
 const fotoPath = profesional?.fotoPath;
-const fotoCatedral = getafeFotos.catedral;
-
-function fotoBarrio(key: GetafeFotoKey | undefined) {
-  return key ? getafeFotos[key] : undefined;
+const fotoServicios = local.fotos[local.serviciosFotoKey];
+if (!fotoServicios) {
+  throw new Error(`BarrioPremiumExtras: foto servicios «${local.serviciosFotoKey}» no existe en ${slug}`);
 }
+
+function fotoBarrio(key: string | undefined) {
+  return key ? local.fotos[key] : undefined;
+}
+
+const nearby = local.nearbyLinks;
+const footerIdPrefix = `${slug}-footer`;
 ---
 
 {/* Clara → oscura → … → clara (form). Tipografía = global. */}
 <div class="space-y-0">
-  <div class="section-light getafe-fullbleed">
-    <div class="getafe-fullbleed-inner space-y-10">
+  <div class="section-light barrio-premium-fullbleed">
+    <div class="barrio-premium-fullbleed-inner space-y-10">
       {profesional && (
         <section class="grid gap-6 sm:grid-cols-[minmax(0,22rem)_1fr]">
           <div class="mx-auto w-full max-w-[18rem] sm:mx-0 sm:max-w-[22rem]">
             {fotoPath ? (
               <img
                 src={fotoPath}
-                alt={`${profesional.nombre}, cerrajero urgente en Getafe`}
-                class="getafe-pro-photo"
+                alt={`${profesional.nombre}, cerrajero urgente en ${nombre}`}
+                class="barrio-premium-pro-photo"
                 width="800"
                 height="1000"
                 loading="lazy"
               />
             ) : (
               <div
-                class="getafe-pro-photo flex flex-col items-center justify-center px-3 text-center"
+                class="barrio-premium-pro-photo flex flex-col items-center justify-center px-3 text-center"
                 aria-hidden="true"
               >
                 <span class="font-display text-[2rem] font-semibold">{profesional.nombre.charAt(0)}</span>
@@ -81,8 +82,8 @@ function fotoBarrio(key: GetafeFotoKey | undefined) {
             <h2 class="font-bold tracking-tight">Hola, soy {profesional.nombre}</h2>
             <p class="mt-1 font-medium">{profesional.titulo}</p>
             <p class="mt-3">{profesional.bio}</p>
-            <ul class="getafe-icon-list mt-8">
-              {getafeCredenciales.map((item) => (
+            <ul class="barrio-premium-icon-list mt-8">
+              {local.credenciales.map((item) => (
                 <li>
                   <Icon name={item.icon} size={20} class="shrink-0 text-gold-ink" />
                   <span>{item.text}</span>
@@ -90,7 +91,7 @@ function fotoBarrio(key: GetafeFotoKey | undefined) {
               ))}
             </ul>
             <p class="mt-5">
-              <a href={siteConfig.telefonoHref} class="btn-call getafe-section-cta">
+              <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
                 Llamar: {siteConfig.telefono}
               </a>
             </p>
@@ -100,12 +101,12 @@ function fotoBarrio(key: GetafeFotoKey | undefined) {
     </div>
   </div>
 
-  <div class="section-dark getafe-fullbleed">
-    <div class="getafe-fullbleed-inner space-y-4">
+  <div class="section-dark barrio-premium-fullbleed">
+    <div class="barrio-premium-fullbleed-inner space-y-4">
       <h2 class="font-bold tracking-tight">¿Cuánto va a costar?</h2>
       <p>Te confirmo un precio orientativo por teléfono antes de salir.</p>
       <ul class="space-y-4">
-        {getafePrecioHechos.map((hecho) => (
+        {local.precioHechos.map((hecho) => (
           <li>
             <h3 class="font-semibold">
               {hecho.label}, {hecho.valor}
@@ -114,36 +115,36 @@ function fotoBarrio(key: GetafeFotoKey | undefined) {
           </li>
         ))}
       </ul>
-      <a href={siteConfig.telefonoHref} class="btn-call getafe-section-cta">
+      <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
         Llamar: {siteConfig.telefono}
       </a>
     </div>
   </div>
 
-  <div class="section-light getafe-fullbleed">
-    <div class="getafe-fullbleed-inner space-y-6">
-      <h2 class="font-bold tracking-tight">Servicios de cerrajería urgente en Getafe</h2>
-      <p>{getafeHeroKeywords}</p>
-      <figure class="getafe-figure">
+  <div class="section-light barrio-premium-fullbleed">
+    <div class="barrio-premium-fullbleed-inner space-y-6">
+      <h2 class="font-bold tracking-tight">Servicios de cerrajería urgente en {nombre}</h2>
+      <p>{local.serviciosIntro}</p>
+      <figure class="barrio-premium-figure">
         <img
-          src={fotoCatedral.src}
-          srcset={fotoCatedral.srcSet}
-          sizes={fotoCatedral.sizes}
-          alt={fotoCatedral.alt}
+          src={fotoServicios.src}
+          srcset={fotoServicios.srcSet}
+          sizes={fotoServicios.sizes}
+          alt={fotoServicios.alt}
           width="1080"
           height="720"
           loading="lazy"
         />
         <figcaption>
-          {fotoCatedral.alt} ·{' '}
-          <a href={fotoCatedral.commonsUrl} target="_blank" rel="noopener noreferrer">
-            {fotoCatedral.autor}, Wikimedia Commons
+          {fotoServicios.alt} ·{' '}
+          <a href={fotoServicios.commonsUrl} target="_blank" rel="noopener noreferrer">
+            {fotoServicios.autor}, Wikimedia Commons
           </a>
-          {' '}· {fotoCatedral.licencia}
+          {' '}· {fotoServicios.licencia}
         </figcaption>
       </figure>
       <ul class="space-y-4">
-        {getafeServiciosDestacados.map((servicio) => (
+        {local.serviciosDestacados.map((servicio) => (
           <li>
             <h3 class="font-semibold">
               <span class="flex items-center gap-2">
@@ -162,12 +163,12 @@ function fotoBarrio(key: GetafeFotoKey | undefined) {
     </div>
   </div>
 
-  {getafeCasosReales.length > 0 && (
-    <section class="section-dark getafe-fullbleed">
-      <div class="getafe-fullbleed-inner space-y-4">
-        <h2 class="font-bold tracking-tight">Situaciones que hemos resuelto en Getafe</h2>
+  {local.casosReales.length > 0 && (
+    <section class="section-dark barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4">
+        <h2 class="font-bold tracking-tight">Situaciones que hemos resuelto en {nombre}</h2>
         <ul class="space-y-4">
-          {getafeCasosReales.map((caso) => (
+          {local.casosReales.map((caso) => (
             <li>
               <h3 class="font-semibold">{caso.titulo}</h3>
               <p class="mt-1 font-medium">{caso.etiqueta}.</p>
@@ -187,22 +188,22 @@ function fotoBarrio(key: GetafeFotoKey | undefined) {
     </section>
   )}
 
-  <div class="section-light getafe-fullbleed">
-    <div class="getafe-fullbleed-inner space-y-6">
-      <section id="barrios-getafe" class="space-y-6">
-        <h2 class="font-bold tracking-tight">Cerrajero en todos los barrios de Getafe</h2>
+  <div class="section-light barrio-premium-fullbleed">
+    <div class="barrio-premium-fullbleed-inner space-y-6">
+      <section id={local.idSeccionBarrios} class="space-y-6">
+        <h2 class="font-bold tracking-tight">Cerrajero en todos los barrios de {nombre}</h2>
         <p>
-          Con base en {direccion?.calle ?? 'Getafe'}, atiendo urgencias en todo el municipio en 10 a 20 minutos.
+          Con base en {direccion?.calle ?? nombre}, atiendo urgencias en todo el municipio en 10 a 20 minutos.
         </p>
         <ul class="space-y-8">
-          {getafeBarrios.map((barrio) => {
-            const foto = fotoBarrio('fotoKey' in barrio ? barrio.fotoKey : undefined);
+          {local.barrios.map((barrio) => {
+            const foto = fotoBarrio(barrio.fotoKey);
             return (
               <li id={barrio.id} class="space-y-3">
                 <h3 class="font-semibold">{barrio.nombre}</h3>
                 <p>{barrio.nota}</p>
                 {foto && (
-                  <figure class="getafe-figure">
+                  <figure class="barrio-premium-figure">
                     <img
                       src={foto.src}
                       srcset={foto.srcSet}
@@ -226,17 +227,17 @@ function fotoBarrio(key: GetafeFotoKey | undefined) {
           })}
         </ul>
         <p>
-          Cubrimos los códigos postales {getafeCodigosPostales.join(', ')}.
+          Cubrimos los códigos postales {local.codigosPostales.join(', ')}.
         </p>
       </section>
     </div>
   </div>
 
-  <div class="section-dark getafe-fullbleed">
-    <div class="getafe-fullbleed-inner space-y-4">
-      <h2 class="font-bold tracking-tight">Por qué llamarnos si estás en Getafe</h2>
-      <ul class="getafe-icon-list getafe-icon-list--on-dark">
-        {getafeComparativa.map((row) => (
+  <div class="section-dark barrio-premium-fullbleed">
+    <div class="barrio-premium-fullbleed-inner space-y-4">
+      <h2 class="font-bold tracking-tight">Por qué llamarnos si estás en {nombre}</h2>
+      <ul class="barrio-premium-icon-list barrio-premium-icon-list--on-dark">
+        {local.comparativa.map((row) => (
           <li>
             <Icon name={row.icon} size={20} class="shrink-0 text-[var(--gold-dim)]" />
             <span>{row.text}</span>
@@ -246,61 +247,47 @@ function fotoBarrio(key: GetafeFotoKey | undefined) {
     </div>
   </div>
 
-  <div class="section-light getafe-fullbleed">
-    <div class="getafe-fullbleed-inner">
+  <div class="section-light barrio-premium-fullbleed">
+    <div class="barrio-premium-fullbleed-inner">
       <ReviewsGrid />
     </div>
   </div>
 
-  <div class="section-dark getafe-fullbleed">
-    <div class="getafe-fullbleed-inner space-y-10">
+  <div class="section-dark barrio-premium-fullbleed">
+    <div class="barrio-premium-fullbleed-inner space-y-10">
       <section class="space-y-4">
-        <h2 class="font-bold tracking-tight">También en Getafe</h2>
+        <h2 class="font-bold tracking-tight">También en {nombre}</h2>
         <ul class="space-y-2">
-          <li>
-            <a href="/puertas-antiokupas/getafe" class="hover:underline">Puertas antiokupas en Getafe</a>
-          </li>
-          <li>
-            <a href="/duplicado-llaves-coche/getafe" class="hover:underline">Duplicado de llaves de coche en Getafe</a>
-          </li>
-          <li>
-            <a href="/blog/caso-real-apertura-comercio-las-margaritas-getafe" class="hover:underline">
-              Caso real: apertura de comercio en Las Margaritas
-            </a>
-          </li>
-          <li>
-            <a href="/blog/caso-real-cambio-bombin-sector-iii-getafe" class="hover:underline">
-              Caso real: cambio de bombín en Sector III
-            </a>
-          </li>
-          <li>
-            <a href="/blog/caso-real-portal-juan-de-la-cierva-getafe" class="hover:underline">
-              Caso real: portal en Juan de la Cierva
-            </a>
-          </li>
-          <li>
-            <a href="/servicios" class="hover:underline">Todos los servicios de cerrajería</a>
-          </li>
+          {local.relatedLinks.map((link) => (
+            <li>
+              <a href={link.href} class="hover:underline">{link.label}</a>
+            </li>
+          ))}
         </ul>
       </section>
 
       <section class="space-y-4">
-        <h2 class="font-bold tracking-tight">Cerrajero en Getafe, lo que necesitas saber</h2>
+        <h2 class="font-bold tracking-tight">Cerrajero en {nombre}, lo que necesitas saber</h2>
         {faqs.map((faq) => (
           <div class="space-y-1">
             <h3 class="font-semibold">{faq.q}</h3>
             <p>{faq.a}</p>
           </div>
         ))}
-        <p>
-          También cubrimos municipios cercanos:{' '}
-          <a href="/cerrajero-urgente-24h/leganes" class="hover:underline">Leganés</a>,{' '}
-          <a href="/cerrajero-urgente-24h/fuenlabrada" class="hover:underline">Fuenlabrada</a>,{' '}
-          <a href="/cerrajero-urgente-24h/parla" class="hover:underline">Parla</a>,{' '}
-          <a href="/cerrajero-urgente-24h/pinto" class="hover:underline">Pinto</a>,{' '}
-          <a href="/cerrajero-urgente-24h/valdemoro" class="hover:underline">Valdemoro</a> y{' '}
-          <a href="/cerrajero-urgente-24h/villaverde" class="hover:underline">Villaverde</a>.
-        </p>
+        {nearby.length > 0 && (
+          <p>
+            También cubrimos municipios cercanos:{' '}
+            {nearby.map((z, i) => (
+              <span>
+                {i > 0 ? (i === nearby.length - 1 ? ' y ' : ', ') : ''}
+                <a href={`${basePath}/${z.slug}`} class="underline">
+                  {z.nombre}
+                </a>
+              </span>
+            ))}
+            .
+          </p>
+        )}
       </section>
 
       {otrasZonas.length > 0 && (
@@ -341,17 +328,17 @@ function fotoBarrio(key: GetafeFotoKey | undefined) {
       )}
 
       <div class="flex flex-wrap items-center gap-3">
-        <p>Si tienes una urgencia en Getafe, te atiende {profesional?.nombre}.</p>
+        <p>Si tienes una urgencia en {nombre}, te atiende {profesional?.nombre}.</p>
         <a href={siteConfig.telefonoHref} class="btn-call">{siteConfig.telefono}</a>
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn-quiet">WhatsApp</a>
       </div>
     </div>
   </div>
 
-  <div class="section-light getafe-fullbleed">
-    <div class="getafe-fullbleed-inner space-y-8">
+  <div class="section-light barrio-premium-fullbleed">
+    <div class="barrio-premium-fullbleed-inner space-y-8">
       <section class="space-y-3">
-        <h2 class="font-bold tracking-tight">Cómo trabajamos en Getafe</h2>
+        <h2 class="font-bold tracking-tight">Cómo trabajamos en {nombre}</h2>
         {introParagraphs.map((parrafo) => (
           <p>{parrafo}</p>
         ))}
@@ -364,9 +351,9 @@ function fotoBarrio(key: GetafeFotoKey | undefined) {
       </section>
       <section>
         <ContactForm
-          idPrefix="getafe-footer"
-          barrio="Getafe"
-          title="Consulta en Getafe, no urgente"
+          idPrefix={footerIdPrefix}
+          barrio={nombre}
+          title={`Consulta en ${nombre}, no urgente`}
           subtitle="Presupuestos y dudas por escrito. Si es una urgencia, llama."
         />
       </section>

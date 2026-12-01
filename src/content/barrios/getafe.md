@@ -1,8 +1,8 @@
 ---
 nombre: "Getafe"
 esBaseOperativa: true
-seoTitle: "Cerrajero urgente Getafe 24h | Desde 90€"
-seoDescription: "Cerrajero a domicilio en Getafe las 24 horas. Base en el municipio con llegada habitual de 10 a 20 minutos. Apertura sin romper desde 90 € con IVA incluido y precio cerrado. Llama al 659 81 05 70."
+seoTitle: "Cerrajero urgente en Getafe 24h | Precio desde 90€"
+seoDescription: "Cerrajero a domicilio en Getafe las 24 horas. Base local con llegada en 10 a 20 minutos. Apertura sin romper desde 90 € IVA. Llama al 659 81 05 70."
 introExtra: >
   Conozco el casco, Getafe Norte, Las Margaritas, El Bercial y el resto del municipio,
   con portales, locales y unifamiliares. Si me llamas desde aquí, te atiendo yo, sin centralita.

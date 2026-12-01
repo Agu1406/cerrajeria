@@ -3,16 +3,15 @@ import Layout from '../../components/Layout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import CtaLlamar from '../../components/CtaLlamar.astro';
 import ContactForm from '../../components/ContactForm.astro';
-import BarrioLink from '../../components/BarrioLink.astro';
 import { siteConfig } from '../../config/site';
 import { servicios } from '../../data/servicios';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { buildBarrioUrgenteDescription, buildBarrioUrgenteTitle } from '../../seo/snippets';
 import { sortBarriosByPriority, isSurBarrioIndexable } from '../../seo/priority-barrios';
-import GetafeLandingExtras from '../../components/GetafeLandingExtras.astro';
-import GetafeHero from '../../components/GetafeHero.astro';
+import BarrioPremiumHero from '../../components/BarrioPremiumHero.astro';
+import BarrioPremiumExtras from '../../components/BarrioPremiumExtras.astro';
 import SurBarrioExtras from '../../components/SurBarrioExtras.astro';
-import { getafeFaqsExtra, getafeIntroParagraphs } from '../../data/getafe-local';
+import { requireBarrioPremium } from '../../data/barrios-premium';
 import { getSurBarrioZona } from '../../data/sur-barrio-zonas';
 import { WHATSAPP_PREFILL, whatsappPageUrlSuffix } from '../../i18n/ui';
 
@@ -31,23 +30,26 @@ type Props = {
 const { entry } = Astro.props as Props;
 const data = entry.data;
 
-const esBaseOperativa = data.esBaseOperativa === true;
+const isPremium = data.esBaseOperativa === true || data.premium === true;
+const premiumLocal = isPremium ? requireBarrioPremium(entry.slug) : undefined;
 const allBlogPosts = await getCollection('blog', ({ data: d }) => !d.draft);
 const sortedBlog = allBlogPosts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
-const isGetafePost = (p: (typeof sortedBlog)[number]) =>
-  /getafe/i.test(p.slug) || /getafe/i.test(p.data.title);
-const latestPosts = esBaseOperativa
-  ? [...sortedBlog.filter(isGetafePost), ...sortedBlog.filter((p) => !isGetafePost(p))].slice(0, 3)
+const isSlugPost = (p: (typeof sortedBlog)[number]) =>
+  new RegExp(entry.slug, 'i').test(p.slug) || new RegExp(data.nombre, 'i').test(p.data.title);
+const latestPosts = isPremium
+  ? [...sortedBlog.filter(isSlugPost), ...sortedBlog.filter((p) => !isSlugPost(p))].slice(0, 3)
   : sortedBlog.slice(0, 3);
-const surBarrioZona = !esBaseOperativa ? getSurBarrioZona(entry.slug) : undefined;
+const surBarrioZona = !isPremium ? getSurBarrioZona(entry.slug) : undefined;
 const title = data.seoTitle ?? buildBarrioUrgenteTitle(data.nombre, entry.slug);
 const llegadaCorta = surBarrioZona
   ? surBarrioZona.llegada.replace(/\s*desde\s+Getafe\s*/i, '').trim()
   : undefined;
 const description =
   data.seoDescription ?? buildBarrioUrgenteDescription(data.nombre, entry.slug, llegadaCorta);
-const h1 = esBaseOperativa
-  ? 'Cerrajero urgente Getafe, 24 horas'
+const h1 = isPremium
+  ? premiumLocal!.slug === 'getafe'
+    ? 'Cerrajero urgente Getafe, 24 horas'
+    : `Cerrajero urgente en ${data.nombre}, 24 horas`
   : `Cerrajero urgente en ${data.nombre}, 24 horas`;
 const basePath = '/cerrajero-urgente-24h';
 const breadcrumb = [
@@ -64,12 +66,12 @@ const otrasZonas = sortBarriosByPriority(allBarrios.filter((b) => b.slug !== ent
 /** Precios orientativos centralizados en site.ts (coherente con la home). */
 const faqPrecioUrgencia = siteConfig.urgenciaPreciosFaqEs;
 
-const faqItems = esBaseOperativa
+const faqItems = isPremium && premiumLocal
   ? [
       { q: `¿Cuánto tardáis en llegar a ${data.nombre}?`, a: data.faqLlegada },
-      { q: '¿Cuánto cuesta una apertura en Getafe?', a: data.faqPrecio },
+      { q: `¿Cuánto cuesta una apertura en ${data.nombre}?`, a: data.faqPrecio },
       { q: `¿Trabajáis también de noche y en festivos en ${data.nombre}?`, a: data.faqFestivos },
-      ...getafeFaqsExtra.map((f) => ({ q: f.q, a: f.a })),
+      ...premiumLocal.faqsExtra.map((f) => ({ q: f.q, a: f.a })),
     ]
   : [
       { q: `¿Cuánto tardáis en llegar a ${data.nombre}?`, a: data.faqLlegada },
@@ -93,33 +95,33 @@ const faqSchemaBarrio = {
   })),
   ...(entry.data.actualizado && { dateModified: entry.data.actualizado.toISOString() }),
 };
-const serviceSchemaGetafe = esBaseOperativa
-  ? {
-      '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: 'Cerrajero urgente en Getafe',
-      description:
-        'Cerrajería urgente a domicilio en Getafe: apertura sin romper, cambio de cerradura y bombines. Base en el municipio.',
-      provider: {
-        '@type': 'Locksmith',
-        name: siteConfig.nombreComercial,
-        telephone: siteConfig.telefono,
-        url: siteConfig.baseUrl,
-      },
-      areaServed: {
-        '@type': 'City',
-        name: 'Getafe',
-        containedInPlace: { '@type': 'AdministrativeArea', name: 'Comunidad de Madrid' },
-      },
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'EUR',
-        price: siteConfig.precioAperturaDesde.replace(/[^\d]/g, ''),
-        description: `Apertura sin romper desde ${siteConfig.precioAperturaDesde} IVA incluido`,
-        url: pageUrl,
-      },
-    }
-  : null;
+const serviceSchemaPremium =
+  isPremium && premiumLocal
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: `Cerrajero urgente en ${premiumLocal.nombre}`,
+        description: `Cerrajería urgente a domicilio en ${premiumLocal.nombre}: apertura sin romper, cambio de cerradura y bombines. Base en el municipio.`,
+        provider: {
+          '@type': 'Locksmith',
+          name: siteConfig.nombreComercial,
+          telephone: siteConfig.telefono,
+          url: siteConfig.baseUrl,
+        },
+        areaServed: {
+          '@type': 'City',
+          name: premiumLocal.nombre,
+          containedInPlace: { '@type': 'AdministrativeArea', name: 'Comunidad de Madrid' },
+        },
+        offers: {
+          '@type': 'Offer',
+          priceCurrency: 'EUR',
+          price: siteConfig.precioAperturaDesde.replace(/[^\d]/g, ''),
+          description: `Apertura sin romper desde ${siteConfig.precioAperturaDesde} IVA incluido`,
+          url: pageUrl,
+        },
+      }
+    : null;
 const dateModified = entry.data.actualizado?.toISOString();
 const noindex = !isSurBarrioIndexable(entry.slug);
 ---
@@ -130,17 +132,26 @@ const noindex = !isSurBarrioIndexable(entry.slug);
   breadcrumb={breadcrumb}
   dateModified={dateModified}
   {noindex}
-  mainFlush={esBaseOperativa}
+  mainFlush={isPremium}
 >
   {!noindex && <script type="application/ld+json" set:html={JSON.stringify(faqSchemaBarrio)} />}
-  {!noindex && serviceSchemaGetafe && (
-    <script type="application/ld+json" set:html={JSON.stringify(serviceSchemaGetafe)} />
+  {!noindex && serviceSchemaPremium && (
+    <script type="application/ld+json" set:html={JSON.stringify(serviceSchemaPremium)} />
   )}
-  {esBaseOperativa ? (
-    <div class="getafe-page">
-      <GetafeHero h1={h1} breadcrumb={breadcrumb} />
-      <GetafeLandingExtras
-        intro={getafeIntroParagraphs(siteConfig.precioAperturaDesde, data.introExtra)}
+  {isPremium && premiumLocal ? (
+    <div class="barrio-premium-page">
+      <BarrioPremiumHero
+        nombre={premiumLocal.nombre}
+        slug={premiumLocal.slug}
+        h1={h1}
+        breadcrumb={breadcrumb}
+        local={premiumLocal}
+      />
+      <BarrioPremiumExtras
+        nombre={premiumLocal.nombre}
+        slug={premiumLocal.slug}
+        local={premiumLocal}
+        intro={premiumLocal.introParagraphs(siteConfig.precioAperturaDesde, data.introExtra)}
         llegadaTexto={data.llegadaTexto}
         whatsappHref={whatsappHref}
         faqs={faqItems}

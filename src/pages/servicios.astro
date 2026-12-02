@@ -1,12 +1,31 @@
 ﻿---
 import Layout from '../components/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { siteConfig } from '../config/site';
 import { servicios } from '../data/servicios';
+import { getServiciosHubSeo } from '../data/servicios-seo';
+import { getCollection } from 'astro:content';
 
-const title = `Servicios de cerrajería 24h en ${siteConfig.ciudadPrincipal} | ${siteConfig.nombreComercial}`;
-const description =
-  'Listado de servicios de cerrajería urgente y no urgente: apertura de puertas y coches, cambio e instalación de cerraduras, duplicado de llaves a domicilio y de coche, arreglos de ventanas oscilobatientes y más en Madrid.';
+const hubSeo = getServiciosHubSeo(siteConfig.precioAperturaDesde, siteConfig.telefono);
+const title = hubSeo.title;
+const description = hubSeo.description;
+const faqItems = hubSeo.faqs;
+
+const breadcrumb = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Servicios', path: '/servicios' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
 
 const categorias = [
   { id: 'aperturas', nombre: 'Aperturas y urgencias' },
@@ -15,26 +34,57 @@ const categorias = [
   { id: 'ventanas', nombre: 'Ventanas y herrajes' },
   { id: 'otras', nombre: 'Otros trabajos de cerrajería' },
 ] as const;
+
+const precio = siteConfig.precioAperturaDesde;
+
+const relatedPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .filter((post) =>
+    /apertura|cerradura|bomb[ií]n|cerrajero/i.test(`${post.data.title} ${post.slug}`)
+  )
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 3);
 ---
 
-<Layout {title} {description}>
+<Layout {title} {description} breadcrumb={breadcrumb}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
   <section class="space-y-6">
+    <Breadcrumb items={breadcrumb} />
     <h1 class="font-extrabold tracking-tight">
       Servicios de cerrajería en {siteConfig.ciudadPrincipal}
     </h1>
     <p class="text-cream">
-      Estos son algunos de los servicios que ofrecemos a diario. Si tu problema no aparece en la lista, lo más
-      probable es que también podamos ayudarte: llámanos y cuéntanos qué ha pasado.
+      Somos cerrajeros de urgencia con base en Getafe. Aquí tienes el catálogo de aperturas,
+      cerraduras, bombines, llaves y arreglos que hacemos a diario en Madrid y la Comunidad. La
+      apertura sin romper parte desde {precio} con IVA incluido, con precio cerrado antes de actuar.
     </p>
-    <p class="text-cream-muted">
-      Trabajamos en toda la Comunidad de Madrid y podemos desplazarnos rápidamente a barrios como Getafe, Las Rozas,
-      Pinto o Leganés. También atendemos otros distritos de Madrid ciudad; puedes consultar las zonas actuales en la
-      página de{' '}
-      <a href="/cerrajero-urgente-24h" class="text-gold-ink hover:underline">
-        barrios
+    <p class="text-cream">
+      Si tu problema no aparece en la lista, llámanos y cuéntanos qué ha pasado. En muchos casos
+      también podemos ayudarte. Para tiempos de llegada por zona, consulta el{' '}
+      <a href="/cerrajero-urgente-24h" class="text-gold-ink underline">cerrajero urgente 24h por barrios</a>
+      {' '}o la{' '}
+      <a href="/cerrajero-urgente-24h/getafe" class="text-gold-ink underline">base en Getafe</a>.
+    </p>
+    <p class="text-cream">
+      Empieza por los servicios más demandados:{' '}
+      <a href="/servicios/apertura-puertas" class="text-gold-ink underline">apertura de puertas</a>,{' '}
+      <a href="/servicios/cambio-cerradura" class="text-gold-ink underline">cambio de cerradura</a>
+      {' '}y{' '}
+      <a href="/servicios/bombines-seguridad" class="text-gold-ink underline">bombines de alta seguridad</a>.
+      {' '}Urgencias al{' '}
+      <a href={siteConfig.telefonoHref} class="font-semibold text-gold-ink underline">
+        {siteConfig.telefono}
+      </a>.
+    </p>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <a href={siteConfig.telefonoHref} class="btn-call">
+        Llamar ahora · {siteConfig.telefono}
       </a>
-      .
-    </p>
+      <a href="/cerrajero-urgente-24h" class="btn-quiet">
+        Ver zonas y barrios
+      </a>
+    </div>
 
     {categorias.map((categoria) => (
       <section class="mt-4 space-y-3">
@@ -56,9 +106,9 @@ const categorias = [
                   ? 'Ver zonas donde está disponible'
                   : 'Más información';
               return (
-                <li >
+                <li>
                   <a href={href} class="block">
-                    <h3 class="font-semibold text-gold-ink hover:underline">{servicio.nombre}</h3>
+                    <h3 class="font-semibold text-gold-ink underline">{servicio.nombre}</h3>
                     <p class="mt-1 text-cream-muted">
                       {servicio.descripcionCorta}
                     </p>
@@ -97,6 +147,36 @@ const categorias = [
       </section>
     ))}
 
+    <section class="space-y-3 pt-4">
+      <h2 class="font-semibold tracking-tight">Preguntas frecuentes</h2>
+      <div class="space-y-3 text-cream">
+        {faqItems.map((item) => (
+          <div class="space-y-1">
+            <h3 class="font-semibold">{item.q}</h3>
+            <p>{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {relatedPosts.length > 0 && (
+      <section class="space-y-3 pt-4">
+        <h2 class="font-semibold tracking-tight">Casos y entradas del blog</h2>
+        <ul class="space-y-2">
+          {relatedPosts.map((post) => (
+            <li>
+              <a href={`/blog/${post.slug}`} class="text-gold-ink underline">
+                {post.data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <a href="/blog" class="text-gold-ink underline">Ver todo el blog</a>
+        </p>
+      </section>
+    )}
+
     <section class="mt-10 max-w-xl">
       <ContactForm
         title="Solicitar presupuesto o consulta"
@@ -105,4 +185,3 @@ const categorias = [
     </section>
   </section>
 </Layout>
-

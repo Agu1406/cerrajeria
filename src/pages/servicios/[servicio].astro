@@ -5,6 +5,12 @@ import CtaLlamar from '../../components/CtaLlamar.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import { siteConfig } from '../../config/site';
 import { servicios } from '../../data/servicios';
+import {
+  getServicioCoreSeo,
+  getServicioThinMeta,
+  isServicioCoreSlug,
+} from '../../data/servicios-seo';
+import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
   return servicios
@@ -23,23 +29,38 @@ const { servicio } = Astro.props as Props;
 const isCambioCerradura = servicio.slug === 'cambio-cerradura';
 const isAperturaPuertas = servicio.slug === 'apertura-puertas';
 const isBombines = servicio.slug === 'bombines-seguridad';
+const isCore = isServicioCoreSlug(servicio.slug);
 const precio = siteConfig.precioAperturaDesde;
 
-const title = isCambioCerradura
-  ? `Cambio de cerradura en Madrid | Bombín y cilindro | ${siteConfig.nombreComercial}`
-  : isAperturaPuertas
-    ? `Apertura de puertas Madrid 24h | Desde ${precio} | ${siteConfig.nombreComercial}`
-    : isBombines
-      ? `Bombines de seguridad Madrid | Antibumping | ${siteConfig.nombreComercial}`
-      : `${servicio.nombre} en Madrid | ${siteConfig.nombreComercial}`;
+const coreSeo = isCore
+  ? getServicioCoreSeo(
+      servicio.slug,
+      precio,
+      siteConfig.telefono,
+      siteConfig.urgenciaPreciosFaqEs
+    )
+  : null;
 
-const description = isCambioCerradura
-  ? `Cambio de cerradura, bombín o cilindro en Madrid y Comunidad. Cerradura rota o llaves perdidas. ${servicio.descripcionCorta} Tel. ${siteConfig.telefono}.`
-  : isAperturaPuertas
-    ? `Apertura de puertas sin romper desde ${precio} IVA incl. Blindadas y acorazadas. Urgencias 24h en Madrid y sur (Getafe). ☎ ${siteConfig.telefono}.`
-    : isBombines
-      ? `Bombines antibumping, antiganzúa y antitaladro en Madrid. Instalación a domicilio, factura con IVA y garantía por escrito. ☎ ${siteConfig.telefono}.`
-      : `${servicio.nombre} en la Comunidad de Madrid. ${servicio.descripcionCorta} Llama al ${siteConfig.telefono}.`;
+const thinMeta = !coreSeo
+  ? getServicioThinMeta(servicio.nombre, servicio.descripcionCorta, siteConfig.telefono)
+  : null;
+
+const title = coreSeo?.title ?? thinMeta!.title;
+const description = coreSeo?.description ?? thinMeta!.description;
+const faqItems = coreSeo?.faqs ?? [];
+
+const faqSchema =
+  faqItems.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqItems.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
+      }
+    : null;
 
 const basePath = '/servicios';
 const breadcrumb = [
@@ -51,9 +72,28 @@ const breadcrumb = [
 const otrosServicios = servicios
   .filter((s) => s.slug !== servicio.slug && s.slug !== 'duplicado-llaves-coche' && s.slug !== 'puertas-antiokupas')
   .slice(0, 4);
+
+const blogNeedle = isAperturaPuertas
+  ? /apertura/i
+  : isCambioCerradura
+    ? /cerradura|bomb[ií]n/i
+    : isBombines
+      ? /bomb[ií]n|cerradura/i
+      : null;
+
+const relatedPosts = blogNeedle
+  ? (await getCollection('blog', ({ data }) => !data.draft))
+      .filter((post) => blogNeedle.test(`${post.data.title} ${post.slug}`))
+      .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+      .slice(0, 2)
+  : [];
 ---
 
 <Layout {title} {description} breadcrumb={breadcrumb}>
+  {faqSchema && (
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  )}
+
   <article class="space-y-8">
     <header class="space-y-4">
       <Breadcrumb items={breadcrumb} />
@@ -61,7 +101,7 @@ const otrosServicios = servicios
         {servicio.nombre} en Madrid
       </h1>
       <p class="text-cream max-w-2xl">
-        {servicio.descripcionCorta} Trabajamos en toda la Comunidad de Madrid y nos desplazamos a domicilio cuando hace falta.
+        {servicio.descripcionCorta} Trabajamos en toda la Comunidad de Madrid y nos desplazamos a domicilio cuando hace falta. Base operativa en Getafe.
       </p>
       <div class="flex flex-wrap items-center gap-3 pt-2">
         <CtaLlamar />
@@ -77,14 +117,13 @@ const otrosServicios = servicios
           Cambio de bombín, cilindro o cerradura completa
         </h2>
         <p>
-          Mucha gente busca <strong class="text-cream">cambio de cerradura</strong> cuando en realidad basta con sustituir el{' '}
-          <strong class="text-cream">bombín</strong> (también llamado <strong class="text-cream">cilindro</strong>). Otras
-          veces la <strong class="text-cream">cerradura está rota</strong> o conviene cambiar el juego completo. En la visita
-          valoramos la puerta y te proponemos la opción más adecuada y económica, con precio acordado antes de montar nada.
+          Mucha gente busca un cambio de cerradura cuando en realidad basta con sustituir el bombín (también llamado cilindro). Otras veces la cerradura está rota o conviene cambiar el juego completo. En la visita valoramos la puerta y te proponemos la opción más adecuada y económica, con precio acordado antes de montar nada.
         </p>
-        <p class="text-cream-muted">
-          Si solo necesitas <a href={`${basePath}/bombines-seguridad`} class="text-gold-ink hover:underline">bombines de alta seguridad</a>
-          {' '}o <a href={`${basePath}/apertura-puertas`} class="text-gold-ink hover:underline">apertura de puertas</a>, también lo cubrimos.
+        <p>
+          Emitimos factura con IVA, dejamos la garantía por escrito y puedes pagar con Bizum, tarjeta o efectivo. Si solo necesitas{' '}
+          <a href={`${basePath}/bombines-seguridad`} class="text-gold-ink underline">bombines de alta seguridad</a>
+          {' '}o una{' '}
+          <a href={`${basePath}/apertura-puertas`} class="text-gold-ink underline">apertura de puertas</a>, también lo cubrimos.
         </p>
       </section>
     )}
@@ -92,23 +131,19 @@ const otrosServicios = servicios
     {isAperturaPuertas && (
       <section class="space-y-3 text-cream">
         <h2 class="font-semibold tracking-tight text-cream">
-          Apertura sin romper · desde {precio} IVA incl.
+          Apertura sin romper desde {precio} con IVA incluido
         </h2>
         <p>
-          Abrimos puertas de vivienda, locales y portales priorizando técnicas <strong class="text-cream">no destructivas</strong>:
-          llave dentro, llave perdida, bombín atascado o puerta blindada/acorazada. Te damos precio orientativo por teléfono
-          y lo confirmamos en el sitio antes de empezar.
+          Abrimos puertas de vivienda, locales y portales priorizando técnicas no destructivas: llave dentro, llave perdida, bombín atascado o puerta blindada y acorazada. Te damos precio orientativo por teléfono y lo confirmamos en el sitio antes de empezar.
         </p>
-        <ul class="list-disc space-y-1 pl-5 text-cream-muted">
-          <li>Urgencias 24 horas en Madrid y sur (base en Getafe)</li>
-          <li>Precio cerrado antes de actuar · factura con IVA</li>
-          <li>Bizum, tarjeta o efectivo · garantía por escrito</li>
-        </ul>
-        <p class="text-cream-muted">
+        <p>
+          Atendemos urgencias las 24 horas en Madrid y el sur, con base en Getafe. El material habitual de una apertura estándar va incluido. Si hay que forzar o el trabajo no encaja en ese supuesto, te lo decimos antes de actuar.
+        </p>
+        <p>
           Si tras abrir conviene reforzar, también hacemos{' '}
-          <a href={`${basePath}/cambio-cerradura`} class="text-gold-ink hover:underline">cambio de cerradura</a>
+          <a href={`${basePath}/cambio-cerradura`} class="text-gold-ink underline">cambio de cerradura</a>
           {' '}y{' '}
-          <a href={`${basePath}/bombines-seguridad`} class="text-gold-ink hover:underline">bombines de seguridad</a>.
+          <a href={`${basePath}/bombines-seguridad`} class="text-gold-ink underline">bombines de seguridad</a>.
         </p>
       </section>
     )}
@@ -119,20 +154,16 @@ const otrosServicios = servicios
           Bombín antibumping, antiganzúa y antitaladro
         </h2>
         <p>
-          Un <strong class="text-cream">bombín de alta seguridad</strong> (cilindro) es la pieza que más protege tu puerta
-          frente a bumping, ganzúa o taladro. Te asesoramos según el tipo de puerta y el nivel de riesgo; instalamos el mismo
-          día si hay stock, con presupuesto acordado antes de montar.
+          Un bombín de alta seguridad (cilindro) es la pieza que más protege tu puerta frente a bumping, ganzúa o taladro. Te asesoramos según el tipo de puerta y el nivel de riesgo. Instalamos el mismo día si hay stock, con presupuesto acordado antes de montar.
         </p>
-        <ul class="list-disc space-y-1 pl-5 text-cream-muted">
-          <li>Sustitución tras robo, llaves perdidas o upgrade de seguridad</li>
-          <li>Factura con IVA · garantía por escrito · Bizum y tarjeta</li>
-          <li>Compatible con la mayoría de cerraduras de vivienda y portal</li>
-        </ul>
-        <p class="text-cream-muted">
+        <p>
+          Sirve tras un robo, llaves perdidas o un upgrade de seguridad. Compatible con la mayoría de cerraduras de vivienda y portal. Factura con IVA y garantía por escrito.
+        </p>
+        <p>
           Si la puerta no abre, primero{' '}
-          <a href={`${basePath}/apertura-puertas`} class="text-gold-ink hover:underline">apertura de puertas</a>
+          <a href={`${basePath}/apertura-puertas`} class="text-gold-ink underline">apertura de puertas</a>
           {' '}y luego el cambio. También{' '}
-          <a href={`${basePath}/cambio-cerradura`} class="text-gold-ink hover:underline">cambio de cerradura completa</a>
+          <a href={`${basePath}/cambio-cerradura`} class="text-gold-ink underline">cambio de cerradura completa</a>
           {' '}cuando hace falta.
         </p>
       </section>
@@ -143,31 +174,58 @@ const otrosServicios = servicios
         Atendemos en toda la Comunidad de Madrid
       </h2>
       <p class="text-cream">
-        Este servicio está disponible en los mismos barrios y zonas donde prestamos cerrajería urgente: priorizamos Getafe,
-        Villaverde, Valdemoro, Fuenlabrada, Parla, Leganés y el sur de Madrid; también el resto de la Comunidad. Puedes consultar
-        zonas, tiempos de llegada y teléfono de urgencias en la página de barrios.
+        Este servicio está disponible en los mismos barrios y zonas donde prestamos cerrajería urgente. Priorizamos Getafe, Villaverde, Valdemoro, Fuenlabrada, Parla, Leganés y el sur de Madrid. También el resto de la Comunidad.
       </p>
       <p class="flex flex-wrap gap-x-4 gap-y-2">
-        <a href="/cerrajero-urgente-24h/getafe" class="font-semibold text-gold-ink hover:underline">
+        <a href="/cerrajero-urgente-24h/getafe" class="font-semibold text-gold-ink underline">
           Cerrajero urgente en Getafe (base)
         </a>
-        <a href="/cerrajero-urgente-24h" class="font-semibold text-gold-ink hover:underline">
+        <a href="/cerrajero-urgente-24h" class="font-semibold text-gold-ink underline">
           Ver barrios y zonas donde atendemos
         </a>
       </p>
     </section>
+
+    {faqItems.length > 0 && (
+      <section class="space-y-3">
+        <h2 class="font-semibold tracking-tight">Preguntas frecuentes</h2>
+        <div class="space-y-3 text-cream">
+          {faqItems.map((item) => (
+            <div class="space-y-1">
+              <h3 class="font-semibold">{item.q}</h3>
+              <p>{item.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {relatedPosts.length > 0 && (
+      <section class="space-y-3">
+        <h2 class="font-semibold tracking-tight">Casos relacionados en el blog</h2>
+        <ul class="space-y-2">
+          {relatedPosts.map((post) => (
+            <li>
+              <a href={`/blog/${post.slug}`} class="text-gold-ink underline">
+                {post.data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     <section class="space-y-2 text-cream">
       <h2 class="font-semibold tracking-tight mb-2">
         Otros servicios de cerrajería
       </h2>
       <p class="mb-3">
-        Si necesitas otro trabajo (apertura de puertas, cambio de cerradura, duplicado de llaves, arreglo de ventanas, etc.), tenemos el listado completo en la página de servicios. Para urgencias 24 horas por zona, consulta los barrios.
+        Si necesitas otro trabajo, el listado completo está en la página de servicios. Para urgencias 24 horas por zona, consulta los barrios.
       </p>
       <ul class="flex flex-wrap gap-x-2 gap-y-1">
         {otrosServicios.map((s, i) => (
           <li class="inline">
-            <a href={`${basePath}/${s.slug}`} class="text-gold-ink hover:underline">
+            <a href={`${basePath}/${s.slug}`} class="text-gold-ink underline">
               {s.nombre}
             </a>
             {i < otrosServicios.length - 1 && <span class="text-cream-muted"> · </span>}
@@ -175,7 +233,7 @@ const otrosServicios = servicios
         ))}
       </ul>
       <p class="mt-2">
-        <a href={basePath} class="text-gold-ink hover:underline">Ver todos los servicios</a>
+        <a href={basePath} class="text-gold-ink underline">Ver todos los servicios</a>
       </p>
     </section>
 

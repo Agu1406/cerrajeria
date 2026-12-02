@@ -119,7 +119,7 @@ Fuente: `.cursor/skills/seo-geo-aeo/prompts.md`.
 1. Oro Getafe + compliance `/duplicado-llaves-coche/getafe` y `/puertas-antiokupas/getafe` — **prosa hecha**; revalidar tras deploy.
 2. Sur prioritario urgente — **lote 1 hecho (2026-12-01):** villaverde, valdemoro, fuenlabrada, parla, leganes, pinto, mostoles, carabanchel, puente-de-vallecas como `BarrioPremium*` (`premium: true`, módulos en `src/data/barrios-premium/`, 2 fotos Commons + WebP). Smoke: `npm run test:e2e:premium` (Getafe + Villaverde).
 3. Hubs: `/`, `/cerrajero-urgente-24h` — **lote 2 hecho (2026-12-02):** prosa 2A, meta skill, FAQ visible↔schema (home 5 Q; hub 4 Q), breadcrumb hub, enlazado servicios/Getafe/blog, bullets/stats bajo el fold. Smoke: `npm run test:e2e:hubs`.
-4. Servicios core (apertura, cerradura, bombines) + `/servicios` — pendiente.
+4. Servicios core (apertura, cerradura, bombines) + `/servicios` — **lote 3 hecho (2026-12-02):** prosa 2A, meta skill, FAQ visible↔schema (hub 4 Q; core 4 Q), breadcrumb hub, enlazado Getafe/barrios/blog, thin meta en resto. Smoke: `npm run test:e2e:servicios`.
 5. Verticales prioritarias duplicado/antiokupas — pendiente.
 6. Blog (Getafe/sur); legales/contacto/derechos (prosa/a11y, sin bandas premium) — pendiente.
 7. Barrios noindex: compliance ligera; noindex intacto — pendiente.

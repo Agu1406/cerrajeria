@@ -6,9 +6,13 @@ import ContactForm from '../../components/ContactForm.astro';
 import BarrioLink from '../../components/BarrioLink.astro';
 import { siteConfig } from '../../config/site';
 import { getCollection } from 'astro:content';
+import { sortBarriosByPriority, isSurBarrioIndexable } from '../../seo/priority-barrios';
+import { getAntiokupasHubSeo, buildFaqSchema } from '../../data/verticales-seo';
 
-const title = 'Puertas antiokupas Madrid | Instalación';
-const description = `Instalación y refuerzo de puertas antiokupas en la Comunidad de Madrid. Viviendas y locales vacíos. Presupuesto sin compromiso. ${siteConfig.telefono}`;
+const hubSeo = getAntiokupasHubSeo(siteConfig.telefono);
+const title = hubSeo.title;
+const description = hubSeo.description;
+const faqItems = hubSeo.faqs;
 const basePath = '/puertas-antiokupas';
 const breadcrumb = [
   { name: 'Inicio', path: '/' },
@@ -16,23 +20,20 @@ const breadcrumb = [
   { name: 'Puertas antiokupas', path: basePath },
 ];
 
-const barrios = (await getCollection('puertas-antiokupas-barrios')).sort((a, b) =>
-  a.data.nombre.localeCompare(b.data.nombre, 'es')
-);
+const allBarrios = sortBarriosByPriority(await getCollection('puertas-antiokupas-barrios'));
+const prioritarios = allBarrios.filter((b) => isSurBarrioIndexable(b.slug));
+const resto = allBarrios.filter((b) => !isSurBarrioIndexable(b.slug));
 
-const faqSchemaAntiokupas = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Qué incluye una puerta antiokupa?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del caso: refuerzo de cerraduras, bombines de alta seguridad, puertas blindadas o de seguridad que cumplen normativa. Te asesoramos según tu situación.' } },
-    { '@type': 'Question', name: '¿Pueden venir a mi zona?', acceptedAnswer: { '@type': 'Answer', text: 'Atendemos en toda la Comunidad de Madrid. Si tienes dudas sobre disponibilidad, llámanos y te lo confirmamos.' } },
-    { '@type': 'Question', name: '¿Cuánto tarda la instalación?', acceptedAnswer: { '@type': 'Answer', text: 'Varía según el trabajo: un refuerzo de cerradura puede hacerse en una visita; una puerta nueva puede requerir medición y posterior instalación. Te lo concretamos al dar el presupuesto.' } },
-  ],
-};
+const faqSchema = buildFaqSchema(faqItems);
+
+const relatedPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .filter((post) => /cerradura|bomb[ií]n|robo|cerrajero|getafe/i.test(`${post.data.title} ${post.slug}`))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 3);
 ---
 
 <Layout {title} {description} breadcrumb={breadcrumb}>
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchemaAntiokupas)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <article class="space-y-8">
     <header class="space-y-4">
       <Breadcrumb items={breadcrumb} />
@@ -40,13 +41,27 @@ const faqSchemaAntiokupas = {
         Puertas antiokupas en Madrid
       </h1>
       <p class="text-cream max-w-2xl">
-        Instalamos y reforzamos puertas antiokupas para viviendas y locales vacíos en toda la Comunidad de Madrid. Refuerzo de cerraduras, instalación de puertas de seguridad y asesoramiento para disuadir intrusiones.
+        Instalamos y reforzamos puertas antiokupas para viviendas y locales vacíos en Madrid y el
+        sur, con base en Getafe. Refuerzo de cerraduras, puertas de seguridad y asesoramiento para
+        disuadir intrusiones.
+      </p>
+      <p class="text-cream">
+        Empieza por la{' '}
+        <a href={`${basePath}/getafe`} class="text-gold-ink underline">ficha de Getafe</a>
+        {' '}o consulta el{' '}
+        <a href="/cerrajero-urgente-24h" class="text-gold-ink underline">cerrajero urgente 24h por barrios</a>
+        {' '}y el catálogo de{' '}
+        <a href="/servicios" class="text-gold-ink underline">servicios de cerrajería</a>.
+        Presupuestos al{' '}
+        <a href={siteConfig.telefonoHref} class="font-semibold text-gold-ink underline">
+          {siteConfig.telefono}
+        </a>.
       </p>
       <div class="flex flex-wrap items-center gap-3 pt-2">
         <CtaLlamar />
-        <p class="text-cream-muted">
-          Presupuesto sin compromiso. Atendemos en toda la Comunidad de Madrid.
-        </p>
+        <a href={`${basePath}/getafe`} class="btn-quiet">
+          Base en Getafe
+        </a>
       </div>
     </header>
 
@@ -90,7 +105,10 @@ const faqSchemaAntiokupas = {
         Refuerzo e instalación
       </h2>
       <p>
-        Trabajamos con cerraduras de alta seguridad, bombines antibumping y puertas que cumplen normativa antiokupa cuando aplica. Te indicamos opciones y precios por teléfono; al visitar el inmueble concretamos la solución más adecuada al tipo de puerta y nivel de protección que busques.
+        Trabajamos con cerraduras de alta seguridad, bombines antibumping y puertas que cumplen
+        normativa antiokupa cuando aplica. Te indicamos opciones y precios por teléfono. Al visitar
+        el inmueble concretamos la solución más adecuada al tipo de puerta y al nivel de protección
+        que busques.
       </p>
     </section>
 
@@ -99,69 +117,97 @@ const faqSchemaAntiokupas = {
         Precio y desplazamiento
       </h2>
       <p>
-        El precio depende del tipo de refuerzo (solo cerradura, cambio de puerta, blindaje) y de las características del inmueble. Te damos un presupuesto orientativo por teléfono y lo cerramos en la visita. Nos desplazamos por toda la Comunidad de Madrid.
+        El precio depende del tipo de refuerzo (solo cerradura, cambio de puerta, blindaje) y de
+        las características del inmueble. Te damos un presupuesto orientativo por teléfono y lo
+        cerramos en la visita. Nos desplazamos por toda la Comunidad de Madrid.
       </p>
     </section>
 
     <section class="space-y-3 text-cream">
-      <h2 class="font-semibold tracking-tight">
-        Preguntas frecuentes sobre puertas antiokupas
-      </h2>
-      <dl class="space-y-3 text-cream">
-        <div>
-          <dt class="font-semibold text-cream">¿Qué incluye una puerta antiokupa?</dt>
-          <dd class="mt-1 text-cream-muted">
-            Depende del caso: refuerzo de cerraduras, bombines de alta seguridad, puertas blindadas o de seguridad que cumplen normativa. Te asesoramos según tu situación.
-          </dd>
-        </div>
-        <div>
-          <dt class="font-semibold text-cream">¿Pueden venir a mi zona?</dt>
-          <dd class="mt-1 text-cream-muted">
-            Atendemos en toda la Comunidad de Madrid. Si tienes dudas sobre disponibilidad, llámanos y te lo confirmamos.
-          </dd>
-        </div>
-        <div>
-          <dt class="font-semibold text-cream">¿Cuánto tarda la instalación?</dt>
-          <dd class="mt-1 text-cream-muted">
-            Varía según el trabajo: un refuerzo de cerradura puede hacerse en una visita; una puerta nueva puede requerir medición y posterior instalación. Te lo concretamos al dar el presupuesto.
-          </dd>
-        </div>
-      </dl>
+      <h2 class="font-semibold tracking-tight">Preguntas frecuentes</h2>
+      <div class="space-y-3">
+        {faqItems.map((item) => (
+          <div class="space-y-1">
+            <h3 class="font-semibold">{item.q}</h3>
+            <p class="text-cream-muted">{item.a}</p>
+          </div>
+        ))}
+      </div>
     </section>
 
-    <section class="space-y-4">
-      <h2 class="font-semibold tracking-tight">
-        Disponible en todos estos barrios y zonas
-      </h2>
+    <section class="space-y-3">
+      <h2 class="font-semibold tracking-tight">Zonas prioritarias del sur</h2>
       <p class="text-cream-muted">
-        Servicio de puertas antiokupas en toda la Comunidad de Madrid. Elige tu zona para ver información y teléfono:
+        Estas fichas concentran la demanda real y están preparadas para indexarse. Empieza por la
+        tuya o por la base en Getafe.
       </p>
       <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {barrios.map((entry) => (
+        {prioritarios.map((entry) => (
           <li>
             <BarrioLink
               href={`${basePath}/${entry.slug}`}
               title={entry.data.nombre}
-              subtitle={`Puertas antiokupas en ${entry.data.nombre}`}
+              subtitle={
+                entry.slug === 'getafe'
+                  ? 'Base operativa · antiokupas'
+                  : `Puertas antiokupas en ${entry.data.nombre}`
+              }
             />
           </li>
         ))}
       </ul>
-      <p class="text-cream-muted">
-        Si necesitas un cerrajero urgente 24 horas por zona:{' '}
-        <a href="/cerrajero-urgente-24h" class="text-gold-ink hover:underline">ver barrios (cerrajero 24h)</a>.
-      </p>
     </section>
+
+    {resto.length > 0 && (
+      <section class="space-y-3">
+        <h2 class="font-semibold tracking-tight">Más barrios y distritos</h2>
+        <p class="text-cream-muted">
+          Cobertura en el resto de la Comunidad. Estas páginas orientan la llamada. La indexación
+          es más conservadora fuera del sur prioritario.
+        </p>
+        <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {resto.map((entry) => (
+            <li>
+              <BarrioLink
+                href={`${basePath}/${entry.slug}`}
+                title={entry.data.nombre}
+                subtitle={`Puertas antiokupas en ${entry.data.nombre}`}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {relatedPosts.length > 0 && (
+      <section class="space-y-3">
+        <h2 class="font-semibold tracking-tight">Casos y entradas del blog</h2>
+        <ul class="space-y-2">
+          {relatedPosts.map((post) => (
+            <li>
+              <a href={`/blog/${post.slug}`} class="text-gold-ink underline">
+                {post.data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <a href="/blog" class="text-gold-ink underline">Ver todo el blog</a>
+        </p>
+      </section>
+    )}
 
     <section class="space-y-2 text-cream">
       <h2 class="font-semibold tracking-tight mb-2">
         Otros servicios de cerrajería
       </h2>
       <p>
-        Además de puertas antiokupas, realizamos apertura de puertas, cambio e instalación de cerraduras y bombines, duplicado de llaves a domicilio y de coche, y arreglo de ventanas oscilobatientes. Cerrajero urgente 24 horas por zona en{' '}
-        <a href="/cerrajero-urgente-24h" class="text-gold-ink hover:underline">cerrajero 24h por barrios</a>
-        {' '}y listado completo en{' '}
-        <a href="/servicios" class="text-gold-ink hover:underline">servicios de cerrajería</a>.
+        Además de puertas antiokupas, hacemos apertura de puertas, cambio de cerradura, bombines y{' '}
+        <a href="/duplicado-llaves-coche" class="text-gold-ink underline">duplicado de llaves de coche</a>.
+        Urgencias 24 horas en{' '}
+        <a href="/cerrajero-urgente-24h/getafe" class="text-gold-ink underline">Getafe</a>
+        {' '}y el listado completo en{' '}
+        <a href="/servicios" class="text-gold-ink underline">servicios de cerrajería</a>.
       </p>
     </section>
 
@@ -169,10 +215,7 @@ const faqSchemaAntiokupas = {
       <p class="text-cream">
         ¿Necesitas presupuesto o tienes dudas? Llámanos.
       </p>
-      <a
-        href={siteConfig.telefonoHref}
-        class="btn-call"
-      >
+      <a href={siteConfig.telefonoHref} class="btn-call">
         {siteConfig.telefono}
       </a>
     </div>

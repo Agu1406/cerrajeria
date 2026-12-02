@@ -6,9 +6,13 @@ import ContactForm from '../../components/ContactForm.astro';
 import BarrioLink from '../../components/BarrioLink.astro';
 import { siteConfig } from '../../config/site';
 import { getCollection } from 'astro:content';
+import { sortBarriosByPriority, isSurBarrioIndexable } from '../../seo/priority-barrios';
+import { getDuplicadoHubSeo, buildFaqSchema } from '../../data/verticales-seo';
 
-const title = 'Duplicado llaves coche Madrid | Zonas y 24h';
-const description = `Copia de llaves de coche y mandos a distancia en la Comunidad de Madrid. Llaves de reserva y sustitución. Presupuesto sin compromiso. ${siteConfig.telefono}`;
+const hubSeo = getDuplicadoHubSeo(siteConfig.telefono);
+const title = hubSeo.title;
+const description = hubSeo.description;
+const faqItems = hubSeo.faqs;
 const basePath = '/duplicado-llaves-coche';
 const breadcrumb = [
   { name: 'Inicio', path: '/' },
@@ -16,23 +20,20 @@ const breadcrumb = [
   { name: 'Duplicado llaves de coche', path: basePath },
 ];
 
-const barrios = (await getCollection('duplicado-llaves-coche-barrios')).sort((a, b) =>
-  a.data.nombre.localeCompare(b.data.nombre, 'es')
-);
+const allBarrios = sortBarriosByPriority(await getCollection('duplicado-llaves-coche-barrios'));
+const prioritarios = allBarrios.filter((b) => isSurBarrioIndexable(b.slug));
+const resto = allBarrios.filter((b) => !isSurBarrioIndexable(b.slug));
 
-const faqSchemaDuplicado = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Hacéis llaves de coche con chip?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, para la mayoría de marcas y modelos. En la llamada te indicamos si podemos atender tu vehículo o si conviene acudir a un servicio oficial.' } },
-    { '@type': 'Question', name: '¿Pueden venir a mi zona?', acceptedAnswer: { '@type': 'Answer', text: 'Atendemos en toda la Comunidad de Madrid: Madrid capital, Getafe, Leganés, Las Rozas, Móstoles, Alcalá de Henares, Fuenlabrada y resto de municipios. Si tienes dudas, llámanos y te decimos disponibilidad.' } },
-    { '@type': 'Question', name: '¿Cuánto tarda el trabajo?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del tipo de llave. Una copia mecánica puede hacerse en el acto; las llaves con chip o mandos a distancia pueden requerir más tiempo. Te lo concretamos al dar el presupuesto.' } },
-  ],
-};
+const faqSchema = buildFaqSchema(faqItems);
+
+const relatedPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .filter((post) => /llave|coche|cerrajero|getafe/i.test(`${post.data.title} ${post.slug}`))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 3);
 ---
 
 <Layout {title} {description} breadcrumb={breadcrumb}>
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchemaDuplicado)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <article class="space-y-8">
     <header class="space-y-4">
       <Breadcrumb items={breadcrumb} />
@@ -40,13 +41,27 @@ const faqSchemaDuplicado = {
         Duplicado de llaves de coche en Madrid
       </h1>
       <p class="text-cream max-w-2xl">
-        Realizamos copia de llaves de coche y mandos a distancia en toda la Comunidad de Madrid. Tanto si necesitas una llave de reserva como si has perdido la original, nos desplazamos a tu ubicación con el equipo necesario para la mayoría de marcas y modelos.
+        Copiamos llaves de coche y mandos a distancia en Madrid y el sur, con base en Getafe.
+        Tanto si necesitas una llave de reserva como si has perdido la original, nos desplazamos
+        con el equipo para la mayoría de marcas y modelos.
+      </p>
+      <p class="text-cream">
+        Empieza por la{' '}
+        <a href={`${basePath}/getafe`} class="text-gold-ink underline">ficha de Getafe</a>
+        {' '}o consulta el{' '}
+        <a href="/cerrajero-urgente-24h" class="text-gold-ink underline">cerrajero urgente 24h por barrios</a>
+        {' '}y el catálogo de{' '}
+        <a href="/servicios" class="text-gold-ink underline">servicios de cerrajería</a>.
+        Urgencias y presupuestos al{' '}
+        <a href={siteConfig.telefonoHref} class="font-semibold text-gold-ink underline">
+          {siteConfig.telefono}
+        </a>.
       </p>
       <div class="flex flex-wrap items-center gap-3 pt-2">
         <CtaLlamar />
-        <p class="text-cream-muted">
-          Presupuesto sin compromiso. Atendemos en toda la Comunidad de Madrid.
-        </p>
+        <a href={`${basePath}/getafe`} class="btn-quiet">
+          Base en Getafe
+        </a>
       </div>
     </header>
 
@@ -90,7 +105,11 @@ const faqSchemaDuplicado = {
         Llaves con chip y mandos a distancia
       </h2>
       <p>
-        Muchos coches actuales llevan llaves con transponder (chip) o mandos a distancia que requieren programación. Trabajamos con equipos adecuados para la mayoría de marcas; al llamar podemos orientarte sobre si tu modelo es viable y el tiempo aproximado. Si el vehículo es muy reciente o de gama alta, a veces hay que derivar a un especialista en tu marca; te lo indicamos con claridad.
+        Muchos coches actuales llevan llaves con transponder (chip) o mandos a distancia que
+        requieren programación. Trabajamos con equipos adecuados para la mayoría de marcas. Al
+        llamar podemos orientarte sobre si tu modelo es viable y el tiempo aproximado. Si el
+        vehículo es muy reciente o de gama alta, a veces hay que derivar a un especialista en tu
+        marca. Te lo indicamos con claridad.
       </p>
     </section>
 
@@ -99,69 +118,100 @@ const faqSchemaDuplicado = {
         Precio y desplazamiento
       </h2>
       <p>
-        El precio depende del tipo de llave (mecánica, con chip, mando a distancia) y de la marca del vehículo. Te damos un presupuesto orientativo por teléfono y lo cerramos al ver el coche. Nos desplazamos por toda la Comunidad de Madrid; si estás en una zona que ya cubrimos para cerrajería urgente (Getafe, Las Rozas, Leganés, Madrid capital, etc.), normalmente podemos atenderte el mismo día o al siguiente según disponibilidad.
+        El precio depende del tipo de llave (mecánica, con chip, mando a distancia) y de la marca
+        del vehículo. Te damos un presupuesto orientativo por teléfono y lo cerramos al ver el
+        coche. Nos desplazamos por toda la Comunidad de Madrid. Si estás en una zona que ya
+        cubrimos para cerrajería urgente, normalmente podemos atenderte el mismo día o al
+        siguiente según disponibilidad.
       </p>
     </section>
 
     <section class="space-y-3 text-cream">
-      <h2 class="font-semibold tracking-tight">
-        Preguntas frecuentes sobre duplicado de llaves de coche
-      </h2>
-      <dl class="space-y-3 text-cream">
-        <div>
-          <dt class="font-semibold text-cream">¿Hacéis llaves de coche con chip?</dt>
-          <dd class="mt-1 text-cream-muted">
-            Sí, para la mayoría de marcas y modelos. En la llamada te indicamos si podemos atender tu vehículo o si conviene acudir a un servicio oficial.
-          </dd>
-        </div>
-        <div>
-          <dt class="font-semibold text-cream">¿Pueden venir a mi zona?</dt>
-          <dd class="mt-1 text-cream-muted">
-            Atendemos en toda la Comunidad de Madrid: Madrid capital, Getafe, Leganés, Las Rozas, Móstoles, Alcalá de Henares, Fuenlabrada y resto de municipios. Si tienes dudas, llámanos y te decimos disponibilidad.
-          </dd>
-        </div>
-        <div>
-          <dt class="font-semibold text-cream">¿Cuánto tarda el trabajo?</dt>
-          <dd class="mt-1 text-cream-muted">
-            Depende del tipo de llave. Una copia mecánica puede hacerse en el acto; las llaves con chip o mandos a distancia pueden requerir más tiempo. Te lo concretamos al dar el presupuesto.
-          </dd>
-        </div>
-      </dl>
+      <h2 class="font-semibold tracking-tight">Preguntas frecuentes</h2>
+      <div class="space-y-3">
+        {faqItems.map((item) => (
+          <div class="space-y-1">
+            <h3 class="font-semibold">{item.q}</h3>
+            <p class="text-cream-muted">{item.a}</p>
+          </div>
+        ))}
+      </div>
     </section>
 
-    <section class="space-y-4">
-      <h2 class="font-semibold tracking-tight">
-        Disponible en todos estos barrios y zonas
-      </h2>
+    <section class="space-y-3">
+      <h2 class="font-semibold tracking-tight">Zonas prioritarias del sur</h2>
       <p class="text-cream-muted">
-        Servicio de duplicado de llaves de coche en toda la Comunidad de Madrid. Elige tu zona para ver información y teléfono:
+        Estas fichas concentran la demanda real y están preparadas para indexarse. Empieza por la
+        tuya o por la base en Getafe.
       </p>
       <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {barrios.map((entry) => (
+        {prioritarios.map((entry) => (
           <li>
             <BarrioLink
               href={`${basePath}/${entry.slug}`}
               title={entry.data.nombre}
-              subtitle={`Duplicado llaves coche en ${entry.data.nombre}`}
+              subtitle={
+                entry.slug === 'getafe'
+                  ? 'Base operativa · duplicado coche'
+                  : `Duplicado llaves coche en ${entry.data.nombre}`
+              }
             />
           </li>
         ))}
       </ul>
-      <p class="text-cream-muted">
-        Si necesitas un cerrajero urgente 24 horas por zona:{' '}
-        <a href="/cerrajero-urgente-24h" class="text-gold-ink hover:underline">ver barrios (cerrajero 24h)</a>.
-      </p>
     </section>
+
+    {resto.length > 0 && (
+      <section class="space-y-3">
+        <h2 class="font-semibold tracking-tight">Más barrios y distritos</h2>
+        <p class="text-cream-muted">
+          Cobertura en el resto de la Comunidad. Estas páginas orientan la llamada. La indexación
+          es más conservadora fuera del sur prioritario.
+        </p>
+        <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {resto.map((entry) => (
+            <li>
+              <BarrioLink
+                href={`${basePath}/${entry.slug}`}
+                title={entry.data.nombre}
+                subtitle={`Duplicado llaves coche en ${entry.data.nombre}`}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {relatedPosts.length > 0 && (
+      <section class="space-y-3">
+        <h2 class="font-semibold tracking-tight">Casos y entradas del blog</h2>
+        <ul class="space-y-2">
+          {relatedPosts.map((post) => (
+            <li>
+              <a href={`/blog/${post.slug}`} class="text-gold-ink underline">
+                {post.data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <a href="/blog" class="text-gold-ink underline">Ver todo el blog</a>
+        </p>
+      </section>
+    )}
 
     <section class="space-y-2 text-cream">
       <h2 class="font-semibold tracking-tight mb-2">
         Otros servicios de cerrajería
       </h2>
       <p>
-        Además del duplicado de llaves de coche, realizamos apertura de puertas, cambio e instalación de cerraduras y bombines, duplicado de llaves a domicilio (vivienda, portal) y arreglo de ventanas oscilobatientes. Si necesitas un cerrajero urgente 24 horas, tenemos páginas por zona en{' '}
-        <a href="/cerrajero-urgente-24h" class="text-gold-ink hover:underline">cerrajero 24h por barrios</a>
+        Además del duplicado de llaves de coche, hacemos apertura de puertas, cambio de cerradura,
+        bombines y{' '}
+        <a href="/puertas-antiokupas" class="text-gold-ink underline">puertas antiokupas</a>.
+        Urgencias 24 horas en{' '}
+        <a href="/cerrajero-urgente-24h/getafe" class="text-gold-ink underline">Getafe</a>
         {' '}y el listado completo en{' '}
-        <a href="/servicios" class="text-gold-ink hover:underline">servicios de cerrajería</a>.
+        <a href="/servicios" class="text-gold-ink underline">servicios de cerrajería</a>.
       </p>
     </section>
 
@@ -169,10 +219,7 @@ const faqSchemaDuplicado = {
       <p class="text-cream">
         ¿Necesitas presupuesto o tienes dudas? Llámanos.
       </p>
-      <a
-        href={siteConfig.telefonoHref}
-        class="btn-call"
-      >
+      <a href={siteConfig.telefonoHref} class="btn-call">
         {siteConfig.telefono}
       </a>
     </div>

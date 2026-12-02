@@ -1,5 +1,6 @@
 ---
 nombre: Puente de Vallecas
+indexable: true
 intro: >
   En Puente de Vallecas instalamos y reforzamos puertas antiokupas en Entrevías, San Diego, Palomeras
   Bajas, Palomeras Sureste, Portazgo y Numancia. Mucho bloque residencial y portales con cerraduras

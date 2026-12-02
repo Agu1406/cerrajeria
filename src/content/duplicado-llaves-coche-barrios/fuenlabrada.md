@@ -1,5 +1,6 @@
 ---
 nombre: Fuenlabrada
+indexable: true
 intro: >
   En Fuenlabrada damos servicio de duplicado de llaves de coche y mandos en el casco, Loranca, El
   Naranjo y las zonas de expansión. Municipio grande con muchos portales y parking accesible. Nos

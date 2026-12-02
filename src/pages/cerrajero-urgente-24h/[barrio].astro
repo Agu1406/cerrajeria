@@ -7,7 +7,7 @@ import { siteConfig } from '../../config/site';
 import { servicios } from '../../data/servicios';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { buildBarrioUrgenteDescription, buildBarrioUrgenteTitle } from '../../seo/snippets';
-import { sortBarriosByPriority, isSurBarrioIndexable } from '../../seo/priority-barrios';
+import { sortBarriosByPriority, isBarrioIndexable } from '../../seo/priority-barrios';
 import BarrioPremiumHero from '../../components/BarrioPremiumHero.astro';
 import BarrioPremiumExtras from '../../components/BarrioPremiumExtras.astro';
 import SurBarrioExtras from '../../components/SurBarrioExtras.astro';
@@ -121,7 +121,7 @@ const serviceSchemaPremium =
       }
     : null;
 const dateModified = entry.data.actualizado?.toISOString();
-const noindex = !isSurBarrioIndexable(entry.slug);
+const noindex = !isBarrioIndexable(entry.data);
 ---
 
 <Layout

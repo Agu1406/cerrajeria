@@ -1,5 +1,6 @@
 ---
 nombre: Carabanchel
+indexable: true
 intro: >
   En Carabanchel instalamos y reforzamos puertas antiokupas en Comillas, Opañel, San Isidro, Vista
   Alegre, Puerta Bonita, Buenavista y Abrantes. Muchos bloques de los años 70 y 80 con portales y

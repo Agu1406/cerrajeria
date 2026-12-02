@@ -1,5 +1,6 @@
 ---
 nombre: Parla
+indexable: true
 intro: >
   En Parla atendemos duplicado de llaves de coche y mandos en portales, comunidades y viviendas en todo
   el municipio. Casco y zonas residenciales con la misma rapidez. Muchos clientes piden llave de reserva

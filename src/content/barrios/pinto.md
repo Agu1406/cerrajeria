@@ -1,5 +1,6 @@
 ---
 nombre: "Pinto"
+indexable: true
 premium: true
 seoTitle: "Cerrajero urgente 24h en Pinto | Apertura desde 90€"
 seoDescription: "Cerrajero a domicilio en Pinto las 24 horas. Llegada habitual 20 a 30 minutos desde Getafe. Apertura sin romper desde 90 € IVA. Llama al 659 81 05 70."

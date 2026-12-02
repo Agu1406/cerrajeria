@@ -1,5 +1,6 @@
 ---
 nombre: Villaverde
+indexable: true
 intro: >
   En Villaverde instalamos y reforzamos puertas antiokupas en Villaverde Alto, San Cristóbal, Butarque,
   Los Rosales y Los Ángeles. Distrito residencial con bloques y portales de distintas épocas. La M-40

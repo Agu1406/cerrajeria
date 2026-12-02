@@ -1,5 +1,6 @@
 ---
 nombre: "Móstoles"
+indexable: true
 premium: true
 seoTitle: "Cerrajero urgente en Móstoles 24h | Precio desde 90€"
 seoDescription: "Cerrajero a domicilio en Móstoles las 24 horas. Llegada habitual 20 a 35 minutos desde Getafe. Apertura sin romper desde 90 € IVA. Llama al 659 81 05 70."

@@ -13,11 +13,8 @@ const f = getFooterStrings(locale);
 
 const showDesarrollador = siteConfig.desarrollador?.nombre;
 const direccion = siteConfig.direccion;
-const mapsHref = siteConfig.googleMapsUrl
-  ? siteConfig.googleMapsUrl
-  : direccion
-    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${direccion.calle}, ${direccion.codigoPostal} ${direccion.localidad}`)}`
-    : '';
+/** Solo enlace a ficha GBP real; sin maps/search mientras esté suspendido. */
+const mapsHref = siteConfig.googleMapsUrl || '';
 ---
 
 <footer class="site-footer">

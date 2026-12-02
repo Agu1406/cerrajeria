@@ -13,12 +13,8 @@ const breadcrumb = [
 ];
 
 const direccion = siteConfig.direccion;
-const mapsHref = siteConfig.googleMapsUrl
-  ? siteConfig.googleMapsUrl
-  : direccion
-    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${direccion.calle}, ${direccion.codigoPostal} ${direccion.localidad}`)}`
-    : '';
-const showMapBlock = direccion || siteConfig.googleMapsUrl;
+/** Solo ficha GBP real; sin fallback maps/search mientras esté suspendido. */
+const mapsHref = siteConfig.googleMapsUrl || '';
 ---
 
 <Layout {title} {description} breadcrumb={breadcrumb}>
@@ -48,17 +44,18 @@ const showMapBlock = direccion || siteConfig.googleMapsUrl;
         </p>
       </div>
 
-      {showMapBlock && (
+      {direccion && (
         <div class="space-y-2">
           <h2 class="font-semibold text-cream">
             Dónde estamos
           </h2>
-          {direccion && (
-            <p class="text-cream">
-              {direccion.calle}<br />
-              {direccion.codigoPostal} {direccion.localidad}, {siteConfig.ciudadPrincipal}
-            </p>
-          )}
+          <p class="text-cream">
+            {direccion.calle}<br />
+            {direccion.codigoPostal} {direccion.localidad}, {siteConfig.ciudadPrincipal}
+          </p>
+          <p class="text-cream-muted">
+            Base operativa a domicilio. Atención por teléfono y WhatsApp; no es un local de venta al público.
+          </p>
           {mapsHref && (
             <p>
               <a
@@ -67,7 +64,7 @@ const showMapBlock = direccion || siteConfig.googleMapsUrl;
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-1.5 font-semibold text-gold-ink underline"
               >
-                {siteConfig.googleMapsUrl ? 'Ver en Google Maps' : 'Cómo llegar (Google Maps)'}
+                Ver en Google Maps
               </a>
             </p>
           )}

@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { siteConfig } from '../config/site';
 import { servicios } from '../data/servicios';
 import { getCollection } from 'astro:content';
-import { isSurBarrioIndexable } from '../seo/priority-barrios';
+import { isBarrioIndexable } from '../seo/priority-barrios';
 
 type SitemapEntry = {
   path: string;
@@ -53,7 +53,7 @@ export const GET: APIRoute = async () => {
   ];
 
   const barrioPaths: SitemapEntry[] = barrios
-    .filter((entry) => isSurBarrioIndexable(entry.slug))
+    .filter((entry) => isBarrioIndexable(entry.data))
     .map((entry) => ({
       path: `/cerrajero-urgente-24h/${entry.slug}`,
       lastmod: toDate(entry.data.actualizado),
@@ -62,7 +62,7 @@ export const GET: APIRoute = async () => {
     }));
 
   const duplicadoPaths: SitemapEntry[] = duplicadoBarrios
-    .filter((entry) => isSurBarrioIndexable(entry.slug))
+    .filter((entry) => isBarrioIndexable(entry.data))
     .map((entry) => ({
       path: `/duplicado-llaves-coche/${entry.slug}`,
       lastmod: today,
@@ -71,7 +71,7 @@ export const GET: APIRoute = async () => {
     }));
 
   const antiokupasPaths: SitemapEntry[] = antiokupasBarrios
-    .filter((entry) => isSurBarrioIndexable(entry.slug))
+    .filter((entry) => isBarrioIndexable(entry.data))
     .map((entry) => ({
       path: `/puertas-antiokupas/${entry.slug}`,
       lastmod: today,

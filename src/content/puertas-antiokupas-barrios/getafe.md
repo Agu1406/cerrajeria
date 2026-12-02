@@ -1,5 +1,6 @@
 ---
 nombre: "Getafe"
+indexable: true
 intro: >
   En Getafe instalo y refuerzo puertas antiokupas en todo el municipio. Cubro el casco,
   Getafe Norte y las zonas de expansión. Trabajo en portales, comunidades de vecinos y

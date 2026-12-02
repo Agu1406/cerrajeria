@@ -18,6 +18,7 @@
     "test:e2e:verticales": "playwright test tests/verticales-smoke.spec.ts",
     "test:e2e:blog-legal": "playwright test tests/blog-legal-smoke.spec.ts",
     "test:e2e:noindex": "playwright test tests/noindex-smoke.spec.ts",
+    "test:e2e:index-gate": "playwright test tests/index-gate-smoke.spec.ts",
     "test:e2e:en": "playwright test tests/en-home-smoke.spec.ts"
   },
   "dependencies": {

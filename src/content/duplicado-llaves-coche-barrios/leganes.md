@@ -1,5 +1,6 @@
 ---
 nombre: "Leganés"
+indexable: true
 intro: >
   En Leganés realizamos duplicado de llaves de coche y mandos en bloques de pisos, zonas residenciales
   y cerca de centros comerciales y universidad. Tanto si necesitas una llave de reserva como si has

@@ -1,5 +1,6 @@
 ---
 nombre: "Fuenlabrada"
+indexable: true
 premium: true
 seoTitle: "Cerrajero urgente en Fuenlabrada 24h | Precio desde 90€"
 seoDescription: "Cerrajero a domicilio en Fuenlabrada las 24 horas. Llegada habitual 15 a 30 minutos desde Getafe. Apertura sin romper desde 90 € IVA. Llama al 659 81 05 70."

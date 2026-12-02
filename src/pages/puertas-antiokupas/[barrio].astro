@@ -5,7 +5,7 @@ import CtaLlamar from '../../components/CtaLlamar.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import { siteConfig } from '../../config/site';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { isSurBarrioIndexable, sortBarriosByPriority } from '../../seo/priority-barrios';
+import { isBarrioIndexable, sortBarriosByPriority } from '../../seo/priority-barrios';
 import { getAntiokupasBarrioSeo, buildFaqSchema } from '../../data/verticales-seo';
 
 export async function getStaticPaths() {
@@ -38,7 +38,7 @@ const allBarrios = sortBarriosByPriority(await getCollection('puertas-antiokupas
 const otrasZonas = allBarrios.filter((b) => b.slug !== entry.slug).slice(0, 6);
 
 const dateModified = entry.data.actualizado?.toISOString().slice(0, 10);
-const noindex = !isSurBarrioIndexable(entry.slug);
+const noindex = !isBarrioIndexable(entry.data);
 const faqSchema = buildFaqSchema(faqItems, dateModified);
 ---
 

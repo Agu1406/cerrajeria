@@ -7,7 +7,7 @@ interface Props {
   title?: string;
 }
 
-const { limit = 0, title = 'Opiniones de clientes en Google' } = Astro.props;
+const { limit = 0, title = 'Opiniones de clientes' } = Astro.props;
 const reseñas = siteConfig.reseñas;
 
 const esTextoGenerico = (texto: string) =>
@@ -21,7 +21,7 @@ const lista =
   <section class="reveal space-y-4">
     <h2 class="font-bold tracking-tight">{title}</h2>
     <p class="text-cream">
-      <strong>{reseñas.valoracionMedia} de 5</strong>, {reseñas.totalResenas} reseñas en Google.
+      <strong>{reseñas.valoracionMedia} de 5</strong>, {reseñas.totalResenas} reseñas de clientes.
     </p>
     {lista.length > 0 && (
       <ul class="grid gap-3 sm:grid-cols-2">

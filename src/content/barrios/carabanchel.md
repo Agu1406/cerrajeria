@@ -1,5 +1,6 @@
 ---
 nombre: "Carabanchel"
+indexable: true
 premium: true
 seoTitle: "Cerrajero urgente en Carabanchel 24h | Precio desde 90€"
 seoDescription: "Cerrajero a domicilio en Carabanchel las 24 horas. Llegada habitual 20 a 30 minutos desde Getafe. Apertura sin romper desde 90 € IVA. Llama al 659 81 05 70."

@@ -1,5 +1,6 @@
 ---
 nombre: "Pinto"
+indexable: true
 intro: >
   En Pinto damos servicio de duplicado de llaves de coche y mandos a domicilio en pisos de bloque,
   viviendas unifamiliares y zonas con parking accesible. Muchos clientes piden llave de reserva

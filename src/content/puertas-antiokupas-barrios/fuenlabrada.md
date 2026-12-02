@@ -1,5 +1,6 @@
 ---
 nombre: Fuenlabrada
+indexable: true
 intro: >
   En Fuenlabrada instalamos y reforzamos puertas antiokupas en el casco, Loranca, El Naranjo y las
   zonas de expansión. Municipio grande con muchos portales residenciales y comunidades. Refuerzo de

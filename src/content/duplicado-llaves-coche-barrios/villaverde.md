@@ -1,5 +1,6 @@
 ---
 nombre: Villaverde
+indexable: true
 intro: >
   En Villaverde atendemos duplicado de llaves de coche y mandos en Villaverde Alto, San Cristóbal,
   Butarque, Los Rosales y Los Ángeles. Distrito residencial con bloques de distintas épocas. La M-40

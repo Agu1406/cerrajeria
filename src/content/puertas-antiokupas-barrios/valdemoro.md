@@ -1,5 +1,6 @@
 ---
 nombre: "Valdemoro"
+indexable: true
 intro: >
   En Valdemoro instalamos y reforzamos puertas antiokupas en el casco, El Restón, Valderrey, Valle de la
   Oliva y el resto del municipio. Portales residenciales, comunidades de vecinos y viviendas

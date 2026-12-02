@@ -1,5 +1,6 @@
 ---
 nombre: "Valdemoro"
+indexable: true
 intro: >
   En Valdemoro ofrecemos duplicado de llaves de coche y mandos a domicilio en el casco, El Restón,
   Valderrey, Valle de la Oliva y el resto del municipio. Muchos clientes piden llave de reserva o

@@ -10,6 +10,11 @@ const barrios = defineCollection({
     faqLlegada: z.string(),
     faqPrecio: z.string(),
     faqFestivos: z.string(),
+    /**
+     * Si true, la landing puede indexarse (sitemap + robots + FAQ schema).
+     * Default false: anti-doorway; solo activar con prosa única verificada.
+     */
+    indexable: z.boolean().optional().default(false),
     /** Base operativa del negocio (p. ej. Getafe): badge y mensajes de llegada rápida. */
     esBaseOperativa: z.boolean().optional(),
     /** Landing premium (plantilla BarrioPremium). También se activa con esBaseOperativa. */
@@ -31,6 +36,8 @@ const duplicadoLlavesCocheBarrios = defineCollection({
     intro: z.string(),
     llegadaTexto: z.string(),
     faqPrecio: z.string().optional(),
+    /** Misma gate SEO que urgentes; default false. */
+    indexable: z.boolean().optional().default(false),
     /** Fecha de última revisión del contenido (SEO frescura). Opcional. */
     actualizado: z.coerce.date().optional(),
   }),
@@ -44,6 +51,8 @@ const puertasAntiokupasBarrios = defineCollection({
     intro: z.string(),
     llegadaTexto: z.string(),
     faqPrecio: z.string().optional(),
+    /** Misma gate SEO que urgentes; default false. */
+    indexable: z.boolean().optional().default(false),
     /** Fecha de última revisión del contenido (SEO frescura). Opcional. */
     actualizado: z.coerce.date().optional(),
   }),

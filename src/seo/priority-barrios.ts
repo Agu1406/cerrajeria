@@ -1,4 +1,4 @@
-/** Zonas con más impresiones en GSC y base operativa en el sur de Madrid. */
+/** Zonas con más impresiones en GSC y base operativa en el sur de Madrid (orden hubs/UI). */
 export const PRIORITY_BARRIO_SLUGS = [
   'getafe',
   'villaverde',
@@ -16,7 +16,15 @@ export type PriorityBarrioSlug = (typeof PRIORITY_BARRIO_SLUGS)[number];
 
 const surBarrioSlugs = new Set<string>(PRIORITY_BARRIO_SLUGS);
 
-/** Landings de barrio indexables en SEO: sur de Madrid (cerrajero 24h, duplicado coche, antiokupas). */
+/**
+ * Indexación SEO: solo frontmatter `indexable: true` (prosa única verificada).
+ * No confundir con PRIORITY_BARRIO_SLUGS (orden de hubs / «zonas prioritarias»).
+ */
+export function isBarrioIndexable(data: { indexable?: boolean }): boolean {
+  return data.indexable === true;
+}
+
+/** True si el slug está en la lista de prioritarios de UI (no implica indexable). */
 export function isSurBarrioIndexable(slug: string): boolean {
   return surBarrioSlugs.has(slug);
 }

@@ -1,5 +1,6 @@
 ---
 nombre: Puente de Vallecas
+indexable: true
 intro: >
   En Puente de Vallecas atendemos duplicado de llaves de coche y mandos en Entrevías, San Diego,
   Palomeras Bajas, Palomeras Sureste, Portazgo y Numancia. Mucho bloque residencial. La M-30 y

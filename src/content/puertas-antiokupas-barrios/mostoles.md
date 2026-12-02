@@ -1,5 +1,6 @@
 ---
 nombre: Móstoles
+indexable: true
 intro: >
   En Móstoles instalamos y reforzamos puertas antiokupas en el centro, Parque Coimbra y el resto del
   municipio. Portales residenciales, comunidades de vecinos y viviendas unifamiliares vacías. Refuerzo

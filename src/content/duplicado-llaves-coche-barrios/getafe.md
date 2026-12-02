@@ -1,5 +1,6 @@
 ---
 nombre: "Getafe"
+indexable: true
 intro: >
   En Getafe hago duplicados de llaves de coche y mandos a domicilio en todo el municipio.
   Cubro el casco, Getafe Norte y las zonas de expansión. Muchos clientes piden una llave de

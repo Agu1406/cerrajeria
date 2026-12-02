@@ -1,23 +1,26 @@
 ---
 nombre: "Coslada"
+indexable: true
+seoTitle: "Cerrajero urgente Coslada 24h | Desde 90€"
+seoDescription: "Cerrajero a domicilio en Coslada las 24 horas. Acceso por A-2 desde Getafe. Llegada 20 a 35 min. Apertura desde 90 € IVA. Llama al 659 81 05 70."
 introExtra: >
-  Coslada está junto a San Fernando y el eje de la A-2: portales, comunidades de vecinos y viviendas
-  con cerraduras antiguas, bombines y puertas de todo tipo. Atendemos el casco y las zonas residenciales;
-  la proximidad a Madrid permite tiempos de llegada contenidos.
+  Coslada queda junto a San Fernando y el eje de la A-2. Atiendo el casco y las zonas residenciales:
+  portales de comunidad, bombines antiguos y puertas de vivienda o local. La proximidad a Madrid
+  permite tiempos contenidos desde Getafe, con trato directo de Erickson.
 llegadaTexto: >
-  A Coslada llegamos normalmente en 20 a 35 minutos desde que confirmamos el aviso. La A-2 y la M-40
+  A Coslada llego normalmente en 20 a 35 minutos desde que confirmo el aviso. La A-2 y la M-40
   pueden variar con el tráfico; en horario nocturno el tiempo suele reducirse.
 comoTrabajamos: >
-  Al recibir tu llamada hacemos una valoración: soluciones posibles y rango de precio. En el lugar
-  inspeccionamos puerta y cerradura, confirmamos el presupuesto contigo y solo empezamos con tu visto bueno.
+  Al recibir tu llamada hago una valoración con soluciones posibles y rango de precio. En el lugar
+  inspecciono puerta y cerradura, confirmo el presupuesto contigo y solo empiezo con tu visto bueno.
 faqLlegada: >
-  Cubrimos todo Coslada en unos 20 a 35 minutos desde la confirmación. En hora punta puede alargarse
-  ligeramente; te avisamos por teléfono.
+  Cubro todo Coslada en unos 20 a 35 minutos desde la confirmación. En hora punta puede alargarse
+  ligeramente; te aviso por teléfono si hay retraso.
 faqPrecio: >
-  Orientación de precio por teléfono; importe final cuando vemos la cerradura. Actuamos solo si estás
-  de acuerdo; no hay cargos sorpresa al terminar.
+  La apertura sin romper parte desde 90 € con IVA incluido. Orientación de precio por teléfono e
+  importe final cuando vemos la cerradura, sin cargos sorpresa.
 faqFestivos: >
-  Sí: cerrajería urgente en Coslada las 24 horas, todos los días del año, fines de semana, festivos y
+  Sí. Cerrajería urgente en Coslada las 24 horas, todos los días del año, fines de semana, festivos y
   noches incluidos.
-actualizado: 2026-03-03
+actualizado: 2026-12-02
 ---

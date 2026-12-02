@@ -1,23 +1,29 @@
 ---
 nombre: "Alcorcón"
+indexable: true
+seoTitle: "Cerrajero urgente Alcorcón 24h | Desde 90€"
+seoDescription: "Cerrajero a domicilio en Alcorcón las 24 horas. Llegada habitual 25 a 40 min desde Getafe. Apertura sin romper desde 90 € IVA. Llama al 659 81 05 70."
 introExtra: >
-  En Alcorcón atendemos portales de edificios residenciales, comunidades de vecinos y viviendas
-  unifamiliares. Estamos acostumbrados a cerraduras antiguas, bombines desgastados y puertas de todo
-  tipo; conocemos el casco, San José de Valderas, Parque Lisboa y el resto del municipio.
+  En Alcorcón trabajo sobre todo en el casco, San José de Valderas, Parque Lisboa, Parque Oeste y
+  Ondarreta. Hay muchos bloques de los setenta y ochenta con bombines desgastados, portales de
+  comunidad y unifamiliares hacia Valderas. Si me llamas desde aquí, te atiende Erickson desde la
+  base de Getafe, sin centralita.
 llegadaTexto: >
-  A Alcorcón llegamos en general en 25 a 40 minutos desde la confirmación. La A-5 y la M-40 pueden
-  retrasar un poco en hora punta; por la noche el desplazamiento suele ser más ágil.
+  A Alcorcón suelo llegar en 25 a 40 minutos tras confirmar el aviso. La A-5 y la M-40 marcan el
+  trayecto desde Getafe; en hora punta el acceso por San José de Valderas puede alargarse un poco y
+  de madrugada casi siempre es más ágil.
 comoTrabajamos: >
-  Cuando recibimos una llamada desde Alcorcón hacemos una valoración previa por teléfono: soluciones
-  y rango de precio. Al llegar revisamos la puerta o cerradura, confirmamos el presupuesto y solo empezamos cuando tú lo aceptas.
+  Por teléfono te digo qué suele resolverse en tu caso y un rango de precio. En la puerta reviso
+  cerradura y marco, te confirmo el importe y solo empiezo si estás de acuerdo. El precio queda
+  cerrado antes de actuar.
 faqLlegada: >
-  En condiciones normales llegamos a cualquier zona de Alcorcón en unos 25 a 40 minutos desde que se
-  confirma el aviso. En hora punta puede alargarse; te avisamos por teléfono.
+  En condiciones normales llego a cualquier zona de Alcorcón en unos 25 a 40 minutos desde que
+  confirmamos el aviso. Si el tráfico de la A-5 puede retrasarnos, te aviso por teléfono antes de salir.
 faqPrecio: >
-  Antes de desplazarnos te explicamos el precio orientativo. Al ver la puerta confirmamos el importe
-  final y solo actuamos si estás de acuerdo, sin sorpresas al terminar.
+  La apertura sin romper parte desde 90 € con IVA incluido. Te doy un precio orientativo por teléfono
+  y lo confirmo en persona antes de empezar, sin sorpresas al terminar.
 faqFestivos: >
-  Sí: prestamos servicio de cerrajería urgente en Alcorcón las 24 horas todos los días del año,
-  incluidos fines de semana, festivos y noches.
-actualizado: 2026-03-03
+  Sí. Hay cerrajero urgente en Alcorcón las 24 horas todos los días del año, incluidos fines de semana,
+  festivos y noches.
+actualizado: 2026-12-02
 ---

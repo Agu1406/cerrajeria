@@ -1,5 +1,6 @@
 ---
 nombre: Leganés
+indexable: true
 intro: >
   En Leganés instalamos y reforzamos puertas antiokupas en bloques de pisos antiguos, edificios
   modernos y locales comerciales de barrio. Puertas de madera muy usadas y cerraduras sin renovar.

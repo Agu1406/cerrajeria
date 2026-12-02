@@ -1,5 +1,6 @@
 ---
 nombre: Carabanchel
+indexable: true
 intro: >
   En Carabanchel atendemos duplicado de llaves de coche y mandos en Comillas, Opañel, San Isidro,
   Vista Alegre, Puerta Bonita, Buenavista y Abrantes. Muchos bloques con parking en calle. Nos

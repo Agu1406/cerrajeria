@@ -1,5 +1,6 @@
 ---
 nombre: "Getafe"
+indexable: true
 esBaseOperativa: true
 seoTitle: "Cerrajero urgente en Getafe 24h | Precio desde 90€"
 seoDescription: "Cerrajero a domicilio en Getafe las 24 horas. Base local con llegada en 10 a 20 minutos. Apertura sin romper desde 90 € IVA. Llama al 659 81 05 70."

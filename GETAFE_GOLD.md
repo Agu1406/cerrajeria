@@ -4,7 +4,7 @@ URL canónica: `/cerrajero-urgente-24h/getafe`.
 
 Precedencia: ley ES → `IGNORAR.md` → `DESIGN.md` → rules (`.cursor/rules/`) → este checklist. Skills: `seo-geo-aeo`, `design-dna` (sin clonar paleta).
 
-**Veredicto (2026-12-01):** checklist A–E de la URL urgente + verticales locales Getafe = **cumple** con evidencia reproducible (Playwright/axe). Fase C (otros slugs) sigue fuera. PSI/CrUX y menciones GEO en chatbots: **intentados / plantilla**; sin cifras inventadas.
+**Veredicto (2026-12-01):** checklist A–E de la URL urgente + verticales locales Getafe = **cumple** con evidencia reproducible (Playwright/axe). **Fase C virus:** cerrada (2026-12-02). **Fase D:** indexación con prosa única + gate `indexable` (en curso / ver sección abajo). PSI/CrUX y menciones GEO: plantilla; sin cifras inventadas.
 
 ---
 
@@ -35,7 +35,7 @@ Precedencia: ley ES → `IGNORAR.md` → `DESIGN.md` → rules (`.cursor/rules/`
 
 | # | Criterio | Evidencia esperada |
 |---|----------|-------------------|
-| C1 | Indexable (`PRIORITY_BARRIO_SLUGS`) | getafe en lista |
+| C1 | Indexable (`indexable: true` en frontmatter) | getafe `indexable: true` |
 | C2 | Un H1; title/description coherentes | frontmatter `seoTitle` ~50 / `seoDescription` ~147 |
 | C3 | FAQ visible + `FAQPage` schema | HTML + JSON-LD |
 | C4 | `Service` schema solo hechos visibles; Offer alineado al precio publicado | `[barrio].astro` |
@@ -75,9 +75,38 @@ Precedencia: ley ES → `IGNORAR.md` → `DESIGN.md` → rules (`.cursor/rules/`
 | PSI / CrUX | **No medido:** API PageSpeed `429 Too Many Requests` (2026-12-01); UI pagespeed.web.dev sin scores en fetch. No se inventan métricas. Reintentar a mano. |
 | GEO prompts | Plantilla abajo; **pasada en chatbots pendiente del titular** (no inventar menciones). |
 
-**Oro URL urgente + verticales locales Getafe:** sí (checklist A–E + prosa verticales + e2e). **Virus resto del sitio:** Fase C abierta.
+**Oro URL urgente + verticales locales Getafe:** sí (checklist A–E + prosa verticales + e2e). **Virus Fase C:** cerrada. **Fase D:** ver sección siguiente.
 
 Comando smoke: `npm run test:e2e:getafe`.
+
+---
+
+## Checklist oro por URL indexable (Fase D)
+
+Antes de poner `indexable: true` (sí/no + evidencia; no «casi»):
+
+1. Prosa 2A en intro/llegada; sin en-dash; mayúscula y punto.
+2. Valor único (no calco de otra ficha).
+3. Meta title ~50–60 / description ~140–160 (`seoTitle` / `seoDescription` o helpers).
+4. Un H1; FAQ visible si hay schema FAQ.
+5. Hechos solo de `data.ts` / CONTEXT / observación local verificable.
+6. Enlaces hub + Getafe o servicio + underline a11y en plantilla.
+7. Sin Offer/rating inventados; sin CTA Maps mientras GBP suspendido.
+8. Smoke: sin `noindex`; en sitemap; axe critical/serious = 0.
+
+## Virus — Fase D (indexación + competencia + Maps)
+
+| Lote | Estado | Evidencia |
+|------|--------|-----------|
+| D0 Maps/GBP | Hecho (2026-12-02) | Contacto/Footer sin `maps/search`; NAP texto; ReviewsGrid sin CTA Maps |
+| D1 Competencia + baseline | Hecho (2026-12-02) | [`COMPETENCIA.md`](COMPETENCIA.md); gate `indexable` vs doorway |
+| D2a Gate | Hecho | `indexable` en schemas; `isBarrioIndexable`; plantillas ×3 + sitemap; 10 prioritarios migrados |
+| D2b Prosa batch | Hecho (8 urgentes) | Alcorcón, Usera, Latina, Villa de Vallecas, Arganzuela, Coslada, Rivas-Vaciamadrid, Torrejón |
+| D2c Smoke | `npm run test:e2e:index-gate` | Contacto sin Maps; Alcorcón indexable; Retiro noindex; sitemap |
+| D3+ resto urgentes | Pendiente | Misma checklist |
+| Dv1/Dv2 verticales | Pendiente | Intro única por slug |
+| Ds servicios thin | Pendiente | Consolidar o prosa |
+| Dr deploy / PSI / GEO | Pendiente | A mano; sin cifras inventadas |
 
 ---
 

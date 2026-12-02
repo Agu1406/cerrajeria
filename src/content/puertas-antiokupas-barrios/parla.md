@@ -1,5 +1,6 @@
 ---
 nombre: Parla
+indexable: true
 intro: >
   En Parla instalamos y reforzamos puertas antiokupas en portales, comunidades de vecinos y viviendas
   en todo el municipio. Casco y zonas residenciales con cerraduras antiguas y puertas de toda clase.

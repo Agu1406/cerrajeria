@@ -1,5 +1,6 @@
 ---
 nombre: Pinto
+indexable: true
 intro: >
   En Pinto instalamos y reforzamos puertas antiokupas en pisos de bloque, viviendas unifamiliares y
   locales comerciales vacíos. Muchas cerraduras antiguas que conviene revisar o sustituir. Refuerzo,

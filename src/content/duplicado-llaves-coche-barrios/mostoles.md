@@ -1,5 +1,6 @@
 ---
 nombre: "Móstoles"
+indexable: true
 intro: >
   En Móstoles atendemos duplicado de llaves de coche y mandos a domicilio en el centro, Parque
   Coimbra y el resto del municipio. Es habitual que nos llamen para llave de reserva o sustitución

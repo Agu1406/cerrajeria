@@ -1,5 +1,6 @@
 ---
 nombre: "Leganés"
+indexable: true
 premium: true
 seoTitle: "Cerrajero urgente en Leganés 24h | Precio desde 90€"
 seoDescription: "Cerrajero a domicilio en Leganés las 24 horas. Llegada habitual 15 a 25 minutos desde Getafe. Apertura sin romper desde 90 € IVA. Llama al 659 81 05 70."

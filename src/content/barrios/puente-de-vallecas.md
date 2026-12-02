@@ -1,5 +1,6 @@
 ---
 nombre: "Puente de Vallecas"
+indexable: true
 premium: true
 seoTitle: "Cerrajero urgente Puente de Vallecas 24h | Desde 90€"
 seoDescription: "Cerrajero a domicilio en Puente de Vallecas 24h. Llegada 25 a 35 min desde Getafe. Apertura sin romper desde 90 € IVA. Llama al 659 81 05 70."

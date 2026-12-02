@@ -37,14 +37,14 @@ async function expectNoFaqPageSchema(page: import('@playwright/test').Page) {
 
 test.describe('Noindex barrios smoke', () => {
   test('urgente noindex: robots, H1, sin FAQ schema, axe', async ({ page }) => {
-    await page.goto('/cerrajero-urgente-24h/alcorcon');
+    await page.goto('/cerrajero-urgente-24h/retiro');
     await acceptCookies(page);
 
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       'content',
       'noindex, nofollow'
     );
-    await expect(page.locator('h1')).toContainText(/Alcorcón/i);
+    await expect(page.locator('h1')).toContainText(/Retiro/i);
     await expect(page.getByLabel('Miga de pan')).toBeVisible();
     await expectNoFaqPageSchema(page);
     await expectNoSeriousAxe(page);
@@ -89,7 +89,7 @@ test.describe('Noindex barrios smoke', () => {
     expect(res.ok()).toBeTruthy();
     const xml = await res.text();
     expect(xml).toContain('/cerrajero-urgente-24h/getafe');
-    expect(xml).not.toContain('/cerrajero-urgente-24h/alcorcon');
+    expect(xml).not.toContain('/cerrajero-urgente-24h/retiro');
     expect(xml).not.toContain('/duplicado-llaves-coche/usera');
     expect(xml).not.toContain('/puertas-antiokupas/retiro');
   });

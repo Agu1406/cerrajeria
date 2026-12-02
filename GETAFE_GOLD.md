@@ -103,7 +103,22 @@ Antes de poner `indexable: true` (sí/no + evidencia; no «casi»):
 | D2a Gate | Hecho | `indexable` en schemas; `isBarrioIndexable`; plantillas ×3 + sitemap; 10 prioritarios migrados |
 | D2b Prosa batch | Hecho (8 urgentes) | Alcorcón, Usera, Latina, Villa de Vallecas, Arganzuela, Coslada, Rivas-Vaciamadrid, Torrejón |
 | D2c Smoke | `npm run test:e2e:index-gate` | Contacto sin Maps; Alcorcón indexable; Retiro noindex; sitemap |
-| D3+ resto urgentes | Pendiente | Misma checklist |
+| D3.1 Alcorcón oro | Hecho (2026-12-02) | `premium: true`, `barrios-premium/alcorcon.ts`, Commons×2 WebP; smoke `test:e2e:alcorcon` |
+| D3.2–D3.8 | Pendiente | Usera → Torrejón (cola oro uno a uno) |
+
+### D3.1 Alcorcón — checklist A–E (2026-12-02)
+
+URL: `/cerrajero-urgente-24h/alcorcon`.
+
+| Área | Estado | Evidencia |
+|------|--------|-----------|
+| A visual | Cumple | `BarrioPremium*`; fotos Ayuntamiento + Estación Central (CC0 Zarateman); smoke hero/sticky |
+| B prosa | Cumple | MD 2A + módulo `leadExtra` / FAQs locales (A-5, CP, barrios) |
+| C SEO | Cumple | `indexable` + `premium`; meta skill; FAQ visible↔schema |
+| D legal/a11y | Cumple | axe en `test:e2e:alcorcon`; sin CTA Maps |
+| E datos | Cumple | precio/tel desde `data.ts`; crédito Commons en UI |
+
+Comando: `npm run test:e2e:alcorcon`.
 | Dv1/Dv2 verticales | Pendiente | Intro única por slug |
 | Ds servicios thin | Pendiente | Consolidar o prosa |
 | Dr deploy / PSI / GEO | Pendiente | A mano; sin cifras inventadas |

@@ -8,6 +8,7 @@ import { pintoPremium } from './pinto';
 import { mostolesPremium } from './mostoles';
 import { carabanchelPremium } from './carabanchel';
 import { puenteDeVallecasPremium } from './puente-de-vallecas';
+import { alcorconPremium } from './alcorcon';
 import type { BarrioPremiumLocal } from './types';
 
 export type { BarrioPremiumLocal, PremiumFoto, PremiumCasoReal } from './types';
@@ -25,6 +26,7 @@ const registry: Record<string, BarrioPremiumLocal> = {
   [mostolesPremium.slug]: mostolesPremium,
   [carabanchelPremium.slug]: carabanchelPremium,
   [puenteDeVallecasPremium.slug]: puenteDeVallecasPremium,
+  [alcorconPremium.slug]: alcorconPremium,
 };
 
 /** Devuelve el módulo premium del slug o `undefined` si aún no existe. */

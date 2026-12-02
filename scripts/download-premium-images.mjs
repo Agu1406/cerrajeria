@@ -32,6 +32,8 @@ const FILES = [
   { local: 'Carabanchel-plaza-estoril.jpg', commonsFile: 'Madrid_-_Carabanchel,_Abrantes,_Plaza_de_Estoril_2.jpg' },
   { local: 'Puente-de-vallecas-estacion.jpg', commonsFile: 'Estación_de_Puente_de_Vallecas.JPG' },
   { local: 'Puente-de-vallecas-vista.jpg', commonsFile: 'Puente_de_Vallecas_1.jpg' },
+  { local: 'Alcorcon-ayuntamiento.jpg', commonsFile: 'Alcorcón_-_Ayuntamiento_5.jpg' },
+  { local: 'Alcorcon-estacion-central.jpg', commonsFile: 'Alcorcón_-_Estación_Central_2.jpg' },
 ];
 
 function sleep(ms) {

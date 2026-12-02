@@ -12,6 +12,11 @@ export const villaDeVallecasPremium = buildSurPremium({
   barrioNombres: ['Casco Histórico', 'Santa Eugenia', 'Ensanche de Vallecas'],
   barrioNota: (nombre) =>
     `En ${nombre} atiendo portales y viviendas con el mismo protocolo. El precio queda cerrado antes de actuar.`,
+  barrioFotoKeys: {
+    'casco-historico': 'hero',
+    'santa-eugenia': 'servicios',
+    'ensanche-de-vallecas': 'ensanche',
+  },
   nearby: [
     { slug: 'puente-de-vallecas', nombre: 'Puente de Vallecas' },
     { slug: 'usera', nombre: 'Usera' },
@@ -51,6 +56,14 @@ export const villaDeVallecasPremium = buildSurPremium({
       autor: 'Tiia Monto',
       licencia: 'CC BY-SA 4.0',
       commonsUrl: 'https://commons.wikimedia.org/wiki/File:Madrid_-_Santa_Eugenia.jpg',
+    }),
+    ensanche: withVariants({
+      path: '/images/Villa-de-vallecas-ensanche.jpg',
+      alt: 'Vista del Ensanche de Vallecas y Santa Eugenia, Madrid',
+      autor: 'Asqueladd',
+      licencia: 'CC BY-SA 3.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:(Ensanche_de_Vallecas)_Ensanche_de_Vallecas_y_Santa_Eugenia_(cropped).JPG',
     }),
   },
   heroFotoKey: 'hero',

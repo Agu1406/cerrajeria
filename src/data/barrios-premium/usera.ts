@@ -20,6 +20,15 @@ export const useraPremium = buildSurPremium({
   ],
   barrioNota: (nombre) =>
     `En ${nombre} atiendo portales y viviendas con el mismo protocolo. El precio queda cerrado antes de actuar.`,
+  barrioFotoKeys: {
+    orcasitas: 'orcasitas',
+    orcasur: 'orcasur',
+    'san-fermin': 'sanFermin',
+    almendrales: 'almendrales',
+    moscardo: 'moscardo',
+    zofio: 'zofio',
+    pradolongo: 'pradolongo',
+  },
   nearby: [
     { slug: 'villaverde', nombre: 'Villaverde' },
     { slug: 'carabanchel', nombre: 'Carabanchel' },
@@ -59,6 +68,58 @@ export const useraPremium = buildSurPremium({
       licencia: 'CC BY-SA 4.0',
       commonsUrl:
         'https://commons.wikimedia.org/wiki/File:Vista_de_Usera_desde_la_Atalaya_del_Parque_Lineal_del_Manzanares_(3_de_enero_de_2015,_Madrid).jpg',
+    }),
+    orcasitas: withVariants({
+      path: '/images/Usera-orcasitas.jpg',
+      alt: 'Mercado de Orcasitas, Usera, Madrid',
+      autor: 'Mentxuwiki',
+      licencia: 'CC BY-SA 4.0',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Mercado_de_Orcasitas_3.jpg',
+    }),
+    orcasur: withVariants({
+      path: '/images/Usera-orcasur.jpg',
+      alt: 'Avenida de Andalucía en Orcasur, Usera, Madrid',
+      autor: 'Zarateman',
+      licencia: 'CC0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Madrid_-_Avenida_de_Andaluc%C3%ADa_(Orcasur,_Usera)_1.jpg',
+    }),
+    sanFermin: withVariants({
+      path: '/images/Usera-san-fermin.jpg',
+      alt: 'Barrio de San Fermín, Usera, Madrid',
+      autor: 'Zarateman',
+      licencia: 'CC0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Madrid_-_Barrio_de_San_Ferm%C3%ADn_(Usera)_1.jpg',
+    }),
+    almendrales: withVariants({
+      path: '/images/Usera-almendrales.jpg',
+      alt: 'Barrio de Almendrales, Usera, Madrid',
+      autor: 'Draceane',
+      licencia: 'CC BY-SA 4.0',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Almendrales_4.jpg',
+    }),
+    moscardo: withVariants({
+      path: '/images/Usera-moscardo.jpg',
+      alt: 'Barrio de Moscardó, Usera, Madrid',
+      autor: 'Malopez 21',
+      licencia: 'CC BY-SA 4.0',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Moscard%C3%B3_(Madrid).JPG',
+    }),
+    zofio: withVariants({
+      path: '/images/Usera-zofio.jpg',
+      alt: 'Barrio de Zofío, Usera, Madrid',
+      autor: 'Malopez 21',
+      licencia: 'CC BY-SA 4.0',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:El_Zof%C3%ADo.JPG',
+    }),
+    pradolongo: withVariants({
+      path: '/images/Usera-pradolongo.jpg',
+      alt: 'Viviendas en Pradolongo, Usera, Madrid',
+      autor: 'xGaztelu',
+      licencia: 'CC BY-SA 3.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Pradolongo_II_housing_(Madrid)_01.jpg',
     }),
   },
   heroFotoKey: 'hero',

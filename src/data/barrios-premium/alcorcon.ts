@@ -18,6 +18,13 @@ export const alcorconPremium = buildSurPremium({
   ],
   barrioNota: (nombre) =>
     `En ${nombre} atiendo portales y viviendas con el mismo protocolo. El precio queda cerrado antes de actuar.`,
+  barrioFotoKeys: {
+    casco: 'hero',
+    'san-jose-de-valderas': 'valderas',
+    'parque-lisboa': 'parqueLisboa',
+    'parque-oeste': 'servicios',
+    ondarreta: 'urjc',
+  },
   nearby: [
     { slug: 'mostoles', nombre: 'Móstoles' },
     { slug: 'leganes', nombre: 'Leganés' },
@@ -57,6 +64,30 @@ export const alcorconPremium = buildSurPremium({
       licencia: 'CC0',
       commonsUrl:
         'https://commons.wikimedia.org/wiki/File:Alcorc%C3%B3n_-_Estaci%C3%B3n_Central_2.jpg',
+    }),
+    valderas: withVariants({
+      path: '/images/Alcorcon-valderas-estacion.jpg',
+      alt: 'Estación de Cercanías San José de Valderas, Alcorcón',
+      autor: 'Zarateman',
+      licencia: 'CC BY-SA 3.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Alcorc%C3%B3n_-_Estaci%C3%B3n_de_Cercan%C3%ADas_San_Jos%C3%A9_de_Valderas.jpg',
+    }),
+    parqueLisboa: withVariants({
+      path: '/images/Alcorcon-parque-lisboa.jpg',
+      alt: 'Estación de Parque Lisboa, Alcorcón',
+      autor: 'Malopez 21',
+      licencia: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_de_Parque_Lisboa.JPG',
+    }),
+    urjc: withVariants({
+      path: '/images/Alcorcon-urjc.jpg',
+      alt: 'Campus de la Universidad Rey Juan Carlos en Alcorcón',
+      autor: 'Academicoinnovador',
+      licencia: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Universidad_Rey_Juan_Carlos,_Campus_Alcorcon.jpg',
     }),
   },
   heroFotoKey: 'hero',

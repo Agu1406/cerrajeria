@@ -12,6 +12,13 @@ export const cosladaPremium = buildSurPremium({
   barrioNombres: ['Casco', 'Ciudad 70', 'Valleaguado', 'El Puerto', 'La Esperanza'],
   barrioNota: (nombre) =>
     `En ${nombre} atiendo portales y viviendas con el mismo protocolo. El precio queda cerrado antes de actuar.`,
+  barrioFotoKeys: {
+    casco: 'hero',
+    'ciudad-70': 'ciudad70',
+    valleaguado: 'mujer',
+    'el-puerto': 'servicios',
+    // La Esperanza: sin File: distinto usable
+  },
   nearby: [
     { slug: 'torrejon-de-ardoz', nombre: 'Torrejón de Ardoz' },
     { slug: 'rivas-vaciamadrid', nombre: 'Rivas-Vaciamadrid' },
@@ -52,6 +59,21 @@ export const cosladaPremium = buildSurPremium({
       licencia: 'CC BY-SA 4.0',
       commonsUrl:
         'https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_de_Coslada.JPG',
+    }),
+    ciudad70: withVariants({
+      path: '/images/Coslada-ciudad-70.jpg',
+      alt: 'Calle residencial en Coslada, Madrid',
+      autor: 'Zarateman',
+      licencia: 'CC BY-SA 4.0',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Coslada_23.jpg',
+    }),
+    mujer: withVariants({
+      path: '/images/Coslada-mujer.jpg',
+      alt: 'Escultura La Mujer de Coslada, Madrid',
+      autor: 'Benjamín Núñez González',
+      licencia: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:La_Mujer_de_Coslada,_panor%C3%A1mica,_Coslada,_Madrid,_2015.jpg',
     }),
   },
   heroFotoKey: 'hero',

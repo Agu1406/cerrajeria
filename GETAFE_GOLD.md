@@ -109,7 +109,9 @@ Antes de poner `indexable: true` (sí/no + evidencia; no «casi»):
 | D3.4 Villa de Vallecas oro | Hecho (2026-12-02) | `premium: true`, `barrios-premium/villa-de-vallecas.ts`; smoke `test:e2e:villa-de-vallecas` |
 | D3.5 Arganzuela oro | Hecho (2026-12-02) | `premium: true`, `barrios-premium/arganzuela.ts`; smoke `test:e2e:arganzuela` |
 | D3.6 Coslada oro | Hecho (2026-12-02) | `premium: true`, `barrios-premium/coslada.ts`; smoke `test:e2e:coslada` |
-| D3.7–D3.8 | Pendiente | Rivas → Torrejón |
+| Drf densificado D3.1–D3.6 | Hecho (2026-12-02) | 5–7 Commons distintos/URL + `barrioFotoKeys`; sin gemelos; pausa anti-429 |
+| D3.7 Rivas-Vaciamadrid oro | Hecho (2026-12-02) | multi-foto 5 Commons + zonas; smoke `test:e2e:rivas` |
+| D3.8 | Pendiente | Torrejón (mañana) |
 
 ### D3.1 Alcorcón — checklist A–E (2026-12-02)
 
@@ -117,7 +119,7 @@ URL: `/cerrajero-urgente-24h/alcorcon`.
 
 | Área | Estado | Evidencia |
 |------|--------|-----------|
-| A visual | Cumple | `BarrioPremium*`; fotos Ayuntamiento + Estación Central (CC0 Zarateman); smoke hero/sticky |
+| A visual | Cumple | Drf: 5 Commons distintos + `fotoKey` por zona (Casco/Valderas/Lisboa/Oeste/URJC) |
 | B prosa | Cumple | MD 2A + módulo `leadExtra` / FAQs locales (A-5, CP, barrios) |
 | C SEO | Cumple | `indexable` + `premium`; meta skill; FAQ visible↔schema |
 | D legal/a11y | Cumple | axe en `test:e2e:alcorcon`; sin CTA Maps |
@@ -131,7 +133,7 @@ URL: `/cerrajero-urgente-24h/usera`.
 
 | Área | Estado | Evidencia |
 |------|--------|-----------|
-| A visual | Cumple | `BarrioPremium*`; Junta Municipal (CC BY-SA 3.0) + vista Parque Lineal (CC BY-SA 4.0) |
+| A visual | Cumple | Drf: hero/servicios + 7 zonas (Orcasitas→Pradolongo) con File: distintos |
 | B prosa | Cumple | MD 2A + módulo barrios Usera / FAQs M-40 |
 | C SEO | Cumple | `indexable` + `premium`; meta skill; FAQ visible↔schema |
 | D legal/a11y | Cumple | axe en `test:e2e:usera`; crédito Commons; sin CTA Maps |
@@ -145,7 +147,7 @@ URL: `/cerrajero-urgente-24h/latina`.
 
 | Área | Estado | Evidencia |
 |------|--------|-----------|
-| A visual | Cumple | `BarrioPremium*`; Junta Municipal (CC BY-SA 3.0) + vista distrito (CC BY-SA) |
+| A visual | Cumple | Drf: hero/servicios + 7 barrios (Cármenes→Águilas) File: distintos |
 | B prosa | Cumple | MD 2A + módulo barrios Latina / FAQs Aluche-Campamento |
 | C SEO | Cumple | `indexable` + `premium`; meta skill; FAQ visible↔schema |
 | D legal/a11y | Cumple | axe en `test:e2e:latina`; crédito Commons; sin CTA Maps |
@@ -159,7 +161,7 @@ URL: `/cerrajero-urgente-24h/villa-de-vallecas`.
 
 | Área | Estado | Evidencia |
 |------|--------|-----------|
-| A visual | Cumple | `BarrioPremium*`; Casco Histórico (CC0) + estación Santa Eugenia (CC BY-SA 4.0) |
+| A visual | Cumple | Drf: Casco + Santa Eugenia + Ensanche (3 zonas / 3 File:) |
 | B prosa | Cumple | MD 2A + módulo Casco/Santa Eugenia/Ensanche / FAQ A-3 |
 | C SEO | Cumple | `indexable` + `premium`; meta skill; FAQ visible↔schema |
 | D legal/a11y | Cumple | axe en `test:e2e:villa-de-vallecas`; crédito Commons |
@@ -173,7 +175,7 @@ URL: `/cerrajero-urgente-24h/arganzuela`.
 
 | Área | Estado | Evidencia |
 |------|--------|-----------|
-| A visual | Cumple | `BarrioPremium*`; Delicias (CC BY-SA 3.0) + Yeserías/Acacias (CC BY-SA 3.0) |
+| A visual | Cumple | Drf: Delicias, Acacias, Atocha, Legazpi, Matadero/Imperial (5 File:) |
 | B prosa | Cumple | MD 2A + módulo Imperial–Legazpi / FAQ Atocha |
 | C SEO | Cumple | `indexable` + `premium`; meta skill; FAQ visible↔schema |
 | D legal/a11y | Cumple | axe en `test:e2e:arganzuela`; crédito Commons |
@@ -187,13 +189,27 @@ URL: `/cerrajero-urgente-24h/coslada`.
 
 | Área | Estado | Evidencia |
 |------|--------|-----------|
-| A visual | Cumple | `BarrioPremium*`; Ayuntamiento (CC0 Zarateman) + Estación (CC BY-SA 4.0 Malopez 21) |
+| A visual | Cumple | Drf: Ayuntamiento, estación, calle, Mujer de Coslada (4 File: distintos; Esperanza sin foto) |
 | B prosa | Cumple | MD 2A + módulo Casco/Ciudad 70/Valleaguado / FAQ A-2 |
 | C SEO | Cumple | `indexable` + `premium`; meta skill; FAQ visible↔schema |
 | D legal/a11y | Cumple | axe en `test:e2e:coslada`; crédito Commons |
 | E datos | Cumple | precio/tel desde `data.ts` |
 
 Comando: `npm run test:e2e:coslada`.
+
+### D3.7 Rivas-Vaciamadrid — checklist A–E (2026-12-02)
+
+URL: `/cerrajero-urgente-24h/rivas-vaciamadrid`.
+
+| Área | Estado | Evidencia |
+|------|--------|-----------|
+| A visual | Cumple | 5 Commons (ayuntamiento, estación, Futura, mirador, calle) + `fotoKey` zonas |
+| B prosa | Cumple | MD 2A + módulo casco/Futura/Urbanizaciones / FAQ A-3 |
+| C SEO | Cumple | `indexable` + `premium`; meta skill; FAQ visible↔schema |
+| D legal/a11y | Cumple | axe en `test:e2e:rivas`; crédito Commons |
+| E datos | Cumple | precio/tel desde `data.ts` |
+
+Comando: `npm run test:e2e:rivas`.
 
 | Dv1/Dv2 verticales | Pendiente | Intro única por slug |
 | Ds servicios thin | Pendiente | Consolidar o prosa |

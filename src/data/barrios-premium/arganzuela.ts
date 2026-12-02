@@ -11,6 +11,13 @@ export const arganzuelaPremium = buildSurPremium({
   barrioNombres: ['Imperial', 'Acacias', 'Delicias', 'Atocha', 'Legazpi'],
   barrioNota: (nombre) =>
     `En ${nombre} atiendo portales, viviendas y locales con el mismo protocolo. El precio queda cerrado antes de actuar.`,
+  barrioFotoKeys: {
+    imperial: 'matadero',
+    acacias: 'servicios',
+    delicias: 'hero',
+    atocha: 'atocha',
+    legazpi: 'legazpi',
+  },
   nearby: [
     { slug: 'usera', nombre: 'Usera' },
     { slug: 'centro', nombre: 'Centro' },
@@ -50,6 +57,30 @@ export const arganzuelaPremium = buildSurPremium({
       autor: 'Edescas',
       licencia: 'CC BY-SA 3.0',
       commonsUrl: 'https://commons.wikimedia.org/wiki/File:Yeser%C3%ADas.jpg',
+    }),
+    atocha: withVariants({
+      path: '/images/Arganzuela-atocha.jpg',
+      alt: 'Estación de Atocha, Madrid',
+      autor: 'Zarateman',
+      licencia: 'CC0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Madrid_-_Estaci%C3%B3n_de_Atocha_01.jpg',
+    }),
+    legazpi: withVariants({
+      path: '/images/Arganzuela-legazpi.jpg',
+      alt: 'Estación de Legazpi, Arganzuela, Madrid',
+      autor: 'Malopez 21',
+      licencia: 'CC BY-SA 4.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_de_Legazpi.JPG',
+    }),
+    matadero: withVariants({
+      path: '/images/Arganzuela-matadero.jpg',
+      alt: 'Matadero de Arganzuela, Madrid',
+      autor: 'Zarateman',
+      licencia: 'CC0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Madrid_-_Matadero_de_Arganzuela_1.JPG',
     }),
   },
   heroFotoKey: 'hero',

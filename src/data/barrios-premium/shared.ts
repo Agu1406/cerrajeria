@@ -33,13 +33,20 @@ export function slugifyBarrioId(nombre: string): string {
 
 export function barriosFromNombres(
   nombres: readonly string[],
-  notaFactory: (nombre: string) => string
+  notaFactory: (nombre: string) => string,
+  /** Claves de `fotos` por id de zona (`slugifyBarrioId`) o por nombre exacto. */
+  fotoKeys?: Readonly<Partial<Record<string, string>>>
 ): BarrioPremiumLocal['barrios'] {
-  return nombres.map((nombre) => ({
-    id: slugifyBarrioId(nombre),
-    nombre,
-    nota: notaFactory(nombre),
-  }));
+  return nombres.map((nombre) => {
+    const id = slugifyBarrioId(nombre);
+    const fotoKey = fotoKeys?.[id] ?? fotoKeys?.[nombre];
+    return {
+      id,
+      nombre,
+      nota: notaFactory(nombre),
+      ...(fotoKey ? { fotoKey } : {}),
+    };
+  });
 }
 
 export function nearbyFromZona(
@@ -182,6 +189,8 @@ export type SurPremiumInput = {
   codigosPostales: readonly string[];
   barrioNombres: readonly string[];
   barrioNota: (nombre: string) => string;
+  /** Clave en `fotos` por id de zona (`slugifyBarrioId`) o nombre exacto. */
+  barrioFotoKeys?: Readonly<Partial<Record<string, string>>>;
   nearby: PremiumNearbyLink[];
   faqsExtra: BarrioPremiumLocal['faqsExtra'];
   fotos: Record<string, PremiumFoto>;
@@ -205,7 +214,11 @@ export function buildSurPremium(input: SurPremiumInput): BarrioPremiumLocal {
     idSeccionBarrios: `barrios-${input.slug}`,
     serviciosIntro: input.serviciosIntro,
     fotos: input.fotos,
-    barrios: barriosFromNombres(input.barrioNombres, input.barrioNota),
+    barrios: barriosFromNombres(
+      input.barrioNombres,
+      input.barrioNota,
+      input.barrioFotoKeys
+    ),
     codigosPostales: input.codigosPostales,
     credenciales: premiumCredenciales(input.nombre),
     precioHechos: premiumPrecioHechos(),

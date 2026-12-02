@@ -107,7 +107,8 @@ Antes de poner `indexable: true` (sí/no + evidencia; no «casi»):
 | D3.2 Usera oro | Hecho (2026-12-02) | `premium: true`, `barrios-premium/usera.ts`, Commons×2 WebP; smoke `test:e2e:usera` |
 | D3.3 Latina oro | Hecho (2026-12-02) | `premium: true`, `barrios-premium/latina.ts`, Commons×2 WebP; smoke `test:e2e:latina` |
 | D3.4 Villa de Vallecas oro | Hecho (2026-12-02) | `premium: true`, `barrios-premium/villa-de-vallecas.ts`; smoke `test:e2e:villa-de-vallecas` |
-| D3.5–D3.8 | Pendiente | Arganzuela → Torrejón |
+| D3.5 Arganzuela oro | Hecho (2026-12-02) | `premium: true`, `barrios-premium/arganzuela.ts`; smoke `test:e2e:arganzuela` |
+| D3.6–D3.8 | Pendiente | Coslada → Torrejón |
 
 ### D3.1 Alcorcón — checklist A–E (2026-12-02)
 
@@ -164,6 +165,20 @@ URL: `/cerrajero-urgente-24h/villa-de-vallecas`.
 | E datos | Cumple | precio/tel desde `data.ts` |
 
 Comando: `npm run test:e2e:villa-de-vallecas`.
+
+### D3.5 Arganzuela — checklist A–E (2026-12-02)
+
+URL: `/cerrajero-urgente-24h/arganzuela`.
+
+| Área | Estado | Evidencia |
+|------|--------|-----------|
+| A visual | Cumple | `BarrioPremium*`; Delicias (CC BY-SA 3.0) + Yeserías/Acacias (CC BY-SA 3.0) |
+| B prosa | Cumple | MD 2A + módulo Imperial–Legazpi / FAQ Atocha |
+| C SEO | Cumple | `indexable` + `premium`; meta skill; FAQ visible↔schema |
+| D legal/a11y | Cumple | axe en `test:e2e:arganzuela`; crédito Commons |
+| E datos | Cumple | precio/tel desde `data.ts` |
+
+Comando: `npm run test:e2e:arganzuela`.
 
 | Dv1/Dv2 verticales | Pendiente | Intro única por slug |
 | Ds servicios thin | Pendiente | Consolidar o prosa |

@@ -47,6 +47,8 @@ const FILES = [
     commonsFile: 'Madrid_-_Distrito_de_Villa_de_Vallecas,_Casco_Histórico_de_Vallecas_1.jpg',
   },
   { local: 'Villa-de-vallecas-santa-eugenia.jpg', commonsFile: 'Madrid_-_Santa_Eugenia.jpg' },
+  { local: 'Arganzuela-delicias.jpg', commonsFile: 'Paseo de las Delicias (Madrid) 01.jpg' },
+  { local: 'Arganzuela-yeserias-acacias.jpg', commonsFile: 'Yeserías.jpg' },
 ];
 
 function sleep(ms) {

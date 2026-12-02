@@ -1,12 +1,12 @@
 ---
-nombre: Rivas-Vaciamadrid
+nombre: "Rivas-Vaciamadrid"
+indexable: true
 intro: >
-  En Rivas-Vaciamadrid instalamos y reforzamos puertas antiokupas en el casco, Rivas Futura, Covibar y
-  las zonas residenciales. Municipio en crecimiento; la A-3 facilita el acceso desde Madrid.
-  Refuerzo de cerraduras, instalación de puertas de seguridad y asesoramiento.
+  En Rivas-Vaciamadrid instalo y refuerzo puertas antiokupas en el casco, Rivas Futura, Rivas
+  Urbanizaciones, el entorno del Parque Lineal y Covibar. Hay muchos portales nuevos y viviendas en
+  crecimiento. Refuerzo cerraduras, monto puertas de seguridad y te oriento sin intermediarios.
 llegadaTexto: >
-  A Rivas-Vaciamadrid llegamos en general en 25 a 40 minutos desde la confirmación. La A-3 y la M-50
-  pueden retrasar un poco en hora punta; de madrugada el trayecto suele ser más ágil.
-  Te indicamos opciones y precios por teléfono antes del desplazamiento.
-actualizado: 2026-03-03
+  A Rivas-Vaciamadrid suelo llegar en 25 a 40 minutos desde la confirmación. La A-3 y la M-50 pueden
+  retrasar un poco en hora punta. Te indico opciones y precios por teléfono antes de salir.
+actualizado: 2026-12-02
 ---

@@ -1,12 +1,12 @@
 ---
-nombre: Usera
+nombre: "Usera"
+indexable: true
 intro: >
-  En Usera instalamos y reforzamos puertas antiokupas en Orcasitas, Orcasur, San Fermín, Almendrales,
-  Moscardó, Zofío y Pradolongo. Zona con mucho bloque residencial; portales y comunidades con cerraduras
-  antiguas; refuerzo de cerraduras, instalación de puertas de seguridad y asesoramiento.
+  En Usera instalo y refuerzo puertas antiokupas en Orcasitas, Orcasur, San Fermín, Almendrales,
+  Moscardó, Zofío y Pradolongo. Hay mucho bloque residencial y portales con cerraduras antiguas.
+  Refuerzo cerraduras, monto puertas de seguridad y te asesoro sin intermediarios.
 llegadaTexto: >
-  A Usera solemos llegar en 15 a 30 minutos desde que confirmamos el aviso. La M-40 y el acceso por
-  Villaverde o Carabanchel influyen en el tiempo; en horario nocturno el trayecto suele acortarse.
-  Te indicamos opciones y precios por teléfono antes del desplazamiento.
-actualizado: 2026-03-03
+  A Usera suelo llegar en 15 a 30 minutos desde la confirmación. La M-40 y el acceso por Villaverde o
+  Carabanchel influyen en el tiempo. Te indico opciones y precios por teléfono antes de salir.
+actualizado: 2026-12-02
 ---

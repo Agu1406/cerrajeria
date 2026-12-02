@@ -1,12 +1,12 @@
 ---
-nombre: Torrejón de Ardoz
+nombre: "Torrejón de Ardoz"
+indexable: true
 intro: >
-  En Torrejón de Ardoz damos servicio de duplicado de llaves de coche y mandos en el corredor del
-  Henares. Casco y zonas residenciales; la A-2 y la M-206 marcan el acceso desde Madrid. Nos
-  desplazamos con equipos para la mayoría de marcas y te asesoramos sin compromiso.
+  En Torrejón de Ardoz hago duplicados de llaves de coche y mandos en el casco, Soto del Henares, El
+  Juncal y Las Veredillas. Atiendo el corredor del Henares con equipos para la mayoría de marcas.
+  Te asesoro sin compromiso antes de la cita.
 llegadaTexto: >
-  A Torrejón de Ardoz llegamos normalmente en 30 a 45 minutos desde que confirmamos el aviso. El tráfico
-  desde Madrid y la A-2 pueden alargar en hora punta; te avisamos por teléfono si hay retraso.
-  Presupuesto orientativo antes de salir.
-actualizado: 2026-03-03
+  A Torrejón de Ardoz suelo llegar en 30 a 45 minutos desde que confirmamos el aviso. La A-2 y la
+  M-206 pueden alargar en hora punta. Te doy presupuesto orientativo por teléfono antes de salir.
+actualizado: 2026-12-02
 ---

@@ -1,12 +1,12 @@
 ---
-nombre: Latina
+nombre: "Latina"
+indexable: true
 intro: >
-  En el distrito Latina damos servicio de duplicado de llaves de coche y mandos en Los Cármenes,
-  Puerta del Ángel, Lucero, Aluche, Campamento, Cuatro Vientos y Las Águilas. Mezcla de bloques y
-  edificios recientes; nos coordinamos para aparcamiento o garaje. Llave de reserva o sustitución.
+  En Latina hago duplicados de llaves de coche y mandos en Los Cármenes, Puerta del Ángel, Lucero,
+  Aluche, Campamento, Cuatro Vientos y Las Águilas. Coordinamos el punto de encuentro en calle o
+  garaje. Llave de reserva o sustitución para la mayoría de marcas.
 llegadaTexto: >
-  Hasta Latina el tiempo de llegada habitual es de 15 a 30 minutos desde que confirmamos. Carabanchel,
-  Aluche y las zonas hacia Cuatro Vientos pueden variar según el tráfico; de noche el desplazamiento
-  suele ser más corto. Presupuesto orientativo por teléfono.
-actualizado: 2026-03-03
+  Hasta Latina suelo llegar en 15 a 30 minutos desde que confirmamos. El acceso hacia Aluche o
+  Cuatro Vientos puede alargar en hora punta. Te doy presupuesto orientativo por teléfono.
+actualizado: 2026-12-02
 ---

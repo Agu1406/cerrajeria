@@ -111,7 +111,8 @@ Antes de poner `indexable: true` (sí/no + evidencia; no «casi»):
 | D3.6 Coslada oro | Hecho (2026-12-02) | `premium: true`, `barrios-premium/coslada.ts`; smoke `test:e2e:coslada` |
 | Drf densificado D3.1–D3.6 | Hecho (2026-12-02) | 5–7 Commons distintos/URL + `barrioFotoKeys`; sin gemelos; pausa anti-429 |
 | D3.7 Rivas-Vaciamadrid oro | Hecho (2026-12-02) | multi-foto 5 Commons + zonas; smoke `test:e2e:rivas` |
-| D3.8 | Pendiente | Torrejón (mañana) |
+| D3.8 Torrejón de Ardoz oro | Hecho (2026-12-02) | multi-foto 6 Commons + zonas; smoke `test:e2e:torrejon` |
+| Dv1 verticales D3 | Hecho (2026-12-02) | 8×2 MD `indexable` + prosa 2A; index-gate antiokupas Alcorcón / Retiro |
 
 ### D3.1 Alcorcón — checklist A–E (2026-12-02)
 
@@ -211,7 +212,22 @@ URL: `/cerrajero-urgente-24h/rivas-vaciamadrid`.
 
 Comando: `npm run test:e2e:rivas`.
 
-| Dv1/Dv2 verticales | Pendiente | Intro única por slug |
+### D3.8 Torrejón de Ardoz — checklist A–E (2026-12-02)
+
+URL: `/cerrajero-urgente-24h/torrejon-de-ardoz`.
+
+| Área | Estado | Evidencia |
+|------|--------|-----------|
+| A visual | Cumple | 6 Commons (ayuntamiento, estación, casco, Soto, Veredillas, calle) + `fotoKey` zonas |
+| B prosa | Cumple | MD 2A + módulo Casco/Soto/Juncal/Veredillas / FAQ A-2 |
+| C SEO | Cumple | `indexable` + `premium`; meta skill; FAQ visible↔schema |
+| D legal/a11y | Cumple | axe en `test:e2e:torrejon`; crédito Commons |
+| E datos | Cumple | precio/tel desde `data.ts` |
+
+Comando: `npm run test:e2e:torrejon`.
+
+| Dv1 verticales D3.1–D3.8 | Hecho (2026-12-02) | 16 URLs antiokupas+duplicado indexables |
+| Dv2 | Pendiente | Más barrios si GSC lo pide |
 | Ds servicios thin | Pendiente | Consolidar o prosa |
 | Dr deploy / PSI / GEO | Pendiente | A mano; sin cifras inventadas |
 

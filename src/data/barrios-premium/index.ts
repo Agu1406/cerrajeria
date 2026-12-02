@@ -15,6 +15,7 @@ import { villaDeVallecasPremium } from './villa-de-vallecas';
 import { arganzuelaPremium } from './arganzuela';
 import { cosladaPremium } from './coslada';
 import { rivasVaciamadridPremium } from './rivas-vaciamadrid';
+import { torrejonDeArdozPremium } from './torrejon-de-ardoz';
 import type { BarrioPremiumLocal } from './types';
 
 export type { BarrioPremiumLocal, PremiumFoto, PremiumCasoReal } from './types';
@@ -39,6 +40,7 @@ const registry: Record<string, BarrioPremiumLocal> = {
   [arganzuelaPremium.slug]: arganzuelaPremium,
   [cosladaPremium.slug]: cosladaPremium,
   [rivasVaciamadridPremium.slug]: rivasVaciamadridPremium,
+  [torrejonDeArdozPremium.slug]: torrejonDeArdozPremium,
 };
 
 /** Devuelve el módulo premium del slug o `undefined` si aún no existe. */

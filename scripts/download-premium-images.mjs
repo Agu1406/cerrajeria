@@ -85,6 +85,12 @@ const FILES = [
   { local: 'Rivas-futura.jpg', commonsFile: 'Rivas Futura.jpg' },
   { local: 'Rivas-mirador.jpg', commonsFile: 'Rivas-Vaciamadrid - Mirador del Parque Lineal.JPG' },
   { local: 'Rivas-calle.jpg', commonsFile: 'Rivas-Vaciamadrid 04.JPG' },
+  { local: 'Torrejon-ayuntamiento.jpg', commonsFile: 'Torrejón de Ardoz - Ayuntamiento 2.JPG' },
+  { local: 'Torrejon-estacion.jpg', commonsFile: 'Torrejón de Ardoz - Estación de Cercanías.jpg' },
+  { local: 'Torrejon-casco.jpg', commonsFile: 'Torrejón de Ardoz 01.jpg' },
+  { local: 'Torrejon-soto.jpg', commonsFile: 'Estacionsotohenares.jpg' },
+  { local: 'Torrejon-veredillas.jpg', commonsFile: 'Arco Veredillas.webp' },
+  { local: 'Torrejon-calle.jpg', commonsFile: 'Torrejón de Ardoz 09.jpg' },
 ];
 
 function sleep(ms) {

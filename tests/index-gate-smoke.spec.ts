@@ -64,14 +64,47 @@ test.describe('Index gate Fase D', () => {
     await expect(page.locator('h1')).toContainText(/Retiro/i);
   });
 
-  test('sitemap: Alcorcón sí, Retiro no; sin Maps en footer implícito vía contacto', async ({
-    request,
+  test('vertical Dv1 indexable: antiokupas Alcorcón sin noindex + FAQ schema', async ({
+    page,
   }) => {
+    await page.goto('/puertas-antiokupas/alcorcon');
+    await acceptCookies(page);
+
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.locator('h1')).toContainText(/Alcorcón/i);
+
+    const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const hasFaq = scripts.some((raw) => {
+      try {
+        return (JSON.parse(raw) as { '@type'?: string })['@type'] === 'FAQPage';
+      } catch {
+        return /"@type"\s*:\s*"FAQPage"/.test(raw);
+      }
+    });
+    expect(hasFaq).toBe(true);
+    await expectNoSeriousAxe(page);
+  });
+
+  test('vertical noindex control: antiokupas Retiro sigue noindex', async ({ page }) => {
+    await page.goto('/puertas-antiokupas/retiro');
+    await acceptCookies(page);
+
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      'noindex, nofollow'
+    );
+    await expect(page.locator('h1')).toContainText(/Retiro/i);
+  });
+
+  test('sitemap: Alcorcón sí, Retiro no; verticales Dv1 sí', async ({ request }) => {
     const res = await request.get('/sitemap.xml');
     expect(res.ok()).toBeTruthy();
     const xml = await res.text();
     expect(xml).toContain('/cerrajero-urgente-24h/alcorcon');
     expect(xml).toContain('/cerrajero-urgente-24h/getafe');
     expect(xml).not.toContain('/cerrajero-urgente-24h/retiro');
+    expect(xml).toContain('/puertas-antiokupas/alcorcon');
+    expect(xml).toContain('/duplicado-llaves-coche/torrejon-de-ardoz');
+    expect(xml).not.toContain('/puertas-antiokupas/retiro');
   });
 });

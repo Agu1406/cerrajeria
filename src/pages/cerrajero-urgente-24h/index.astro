@@ -1,37 +1,168 @@
 ﻿---
 import Layout from '../../components/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
 import BarrioLink from '../../components/BarrioLink.astro';
 import { siteConfig } from '../../config/site';
 import { getCollection } from 'astro:content';
-import { sortBarriosByPriority } from '../../seo/priority-barrios';
+import { sortBarriosByPriority, isSurBarrioIndexable, PRIORITY_BARRIO_SLUGS } from '../../seo/priority-barrios';
 
-const title = `Cerrajero 24h sur Madrid · desde ${siteConfig.precioAperturaDesde} | ${siteConfig.nombreComercial}`;
-const description = `Cerrajero urgente 24h en Getafe, Villaverde, Valdemoro, Fuenlabrada, Parla y Madrid capital. Apertura desde ${siteConfig.precioAperturaDesde} IVA incl. Llama: ${siteConfig.telefono}.`;
+const precio = siteConfig.precioAperturaDesde;
+const title = 'Cerrajero urgente 24h Madrid sur | Zonas y precios';
+const description = `Cerrajero urgente 24 horas en Getafe y el sur de Madrid. Apertura sin romper desde ${precio} con IVA incluido. Elige tu zona y llama al ${siteConfig.telefono}.`;
 
-const barrios = sortBarriosByPriority(await getCollection('barrios'));
+const allBarrios = sortBarriosByPriority(await getCollection('barrios'));
+const prioritarios = allBarrios.filter((b) => isSurBarrioIndexable(b.slug));
+const resto = allBarrios.filter((b) => !isSurBarrioIndexable(b.slug));
+
+const breadcrumb = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Cerrajero 24h', path: '/cerrajero-urgente-24h' },
+];
+
+const faqItems = [
+  {
+    q: '¿Desde dónde salís hacia el sur de Madrid?',
+    a: `Desde la base en Getafe (Calle Progreso 2). En el municipio la llegada habitual es de 10 a 20 minutos. En Villaverde, Fuenlabrada, Parla o Leganés suele situarse entre 15 y 30 minutos, según el tráfico.`,
+  },
+  {
+    q: '¿Cuánto cuesta una apertura urgente?',
+    a: siteConfig.urgenciaPreciosFaqEs,
+  },
+  {
+    q: '¿Atendéis también de noche y en festivos?',
+    a: 'Sí. El servicio de cerrajería urgente está disponible las 24 horas todos los días del año, incluidos fines de semana y festivos.',
+  },
+  {
+    q: '¿Todas las páginas de barrio están pensadas para Google?',
+    a: `Priorizamos las zonas con más demanda real: ${PRIORITY_BARRIO_SLUGS.length} landings del sur y distritos cercanos están preparadas para indexarse. El resto de fichas existen para cobertura y enlace interno, con indexación más conservadora.`,
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 3);
 ---
 
-<Layout {title} {description}>
+<Layout {title} {description} breadcrumb={breadcrumb}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
   <section class="space-y-6">
+    <Breadcrumb items={breadcrumb} />
     <h1 class="font-extrabold tracking-tight">
-      Cerrajero urgente 24h por barrios y zonas en {siteConfig.ciudadPrincipal}
+      Cerrajero urgente 24h por barrios y zonas en Madrid
     </h1>
     <p class="text-cream">
-      Servicio de cerrajería urgente con base en <strong>Getafe</strong>: priorizamos el sur de Madrid
-      (Villaverde, Valdemoro, Fuenlabrada, Parla, Leganés…) y atendemos también los <strong>21 distritos de Madrid capital</strong>.
-      Cada zona tiene su página con precio orientativo y teléfono de urgencias: <a href={siteConfig.telefonoHref} class="text-gold-ink hover:underline">{siteConfig.telefono}</a>.
+      Somos cerrajeros de urgencia con base en Getafe. Priorizamos el sur de Madrid y también
+      atendemos los 21 distritos de la capital. La apertura sin romper parte desde {precio} con IVA
+      incluido, con precio cerrado antes de actuar.
+    </p>
+    <p class="text-cream">
+      Elige tu zona para ver tiempos de llegada, servicios y el teléfono de urgencias. Si estás en
+      Getafe, la llegada habitual es de 10 a 20 minutos desde Calle Progreso 2. En el resto del sur
+      el margen suele situarse entre 15 y 35 minutos, según el tráfico.
+    </p>
+    <p class="text-cream">
+      Para urgencias llama al{' '}
+      <a href={siteConfig.telefonoHref} class="font-semibold text-gold-ink underline">
+        {siteConfig.telefono}
+      </a>
+      . Si quieres el detalle de aperturas, cerraduras o bombines, consulta también{' '}
+      <a href="/servicios" class="text-gold-ink underline">servicios de cerrajería</a>
+      {' '}o vuelve al{' '}
+      <a href="/" class="text-gold-ink underline">inicio</a>.
     </p>
 
-    <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {barrios.map((entry) => (
-        <li>
-          <BarrioLink
-            href={`/cerrajero-urgente-24h/${entry.slug}`}
-            title={entry.data.nombre}
-            subtitle={`Cerrajero urgente 24h en ${entry.data.nombre}`}
-          />
-        </li>
-      ))}
-    </ul>
+    <div class="flex flex-wrap items-center gap-3">
+      <a href={siteConfig.telefonoHref} class="btn-call">
+        Llamar ahora · {siteConfig.telefono}
+      </a>
+      <a href="/cerrajero-urgente-24h/getafe" class="btn-quiet">
+        Base en Getafe
+      </a>
+    </div>
+
+    <section class="space-y-3 pt-2">
+      <h2 class="font-semibold tracking-tight">Zonas prioritarias del sur</h2>
+      <p class="text-cream-muted">
+        Estas fichas concentran la demanda real y están preparadas para indexarse. Empieza por la
+        tuya o por la base en Getafe.
+      </p>
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {prioritarios.map((entry) => (
+          <li>
+            <BarrioLink
+              href={`/cerrajero-urgente-24h/${entry.slug}`}
+              title={entry.data.nombre}
+              subtitle={
+                entry.slug === 'getafe'
+                  ? 'Base operativa · 10 a 20 minutos'
+                  : `Cerrajero urgente en ${entry.data.nombre}`
+              }
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {resto.length > 0 && (
+      <section class="space-y-3 pt-4">
+        <h2 class="font-semibold tracking-tight">Más barrios y distritos</h2>
+        <p class="text-cream-muted">
+          Cobertura en el resto de la Comunidad. Estas páginas existen para orientar la llamada;
+          la indexación es más conservadora fuera del sur prioritario.
+        </p>
+        <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {resto.map((entry) => (
+            <li>
+              <BarrioLink
+                href={`/cerrajero-urgente-24h/${entry.slug}`}
+                title={entry.data.nombre}
+                subtitle={`Cerrajero urgente en ${entry.data.nombre}`}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="space-y-3 pt-4">
+      <h2 class="font-semibold tracking-tight">Preguntas frecuentes</h2>
+      <div class="space-y-3 text-cream">
+        {faqItems.map((item) => (
+          <div class="space-y-1">
+            <h3 class="font-semibold">{item.q}</h3>
+            <p>{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {latestPosts.length > 0 && (
+      <section class="space-y-3 pt-4">
+        <h2 class="font-semibold tracking-tight">Últimas entradas del blog</h2>
+        <ul class="space-y-2">
+          {latestPosts.map((post) => (
+            <li>
+              <a href={`/blog/${post.slug}`} class="text-cream hover:text-gold-ink hover:underline">
+                {post.data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <a href="/blog" class="text-gold-ink hover:underline">Ver todo el blog</a>
+        </p>
+      </section>
+    )}
   </section>
 </Layout>

@@ -12,7 +12,8 @@
     "optimize:premium": "node scripts/download-premium-images.mjs",
     "test:e2e": "playwright test",
     "test:e2e:getafe": "playwright test tests/getafe-smoke.spec.ts",
-    "test:e2e:premium": "playwright test tests/getafe-smoke.spec.ts tests/villaverde-smoke.spec.ts"
+    "test:e2e:premium": "playwright test tests/getafe-smoke.spec.ts tests/villaverde-smoke.spec.ts",
+    "test:e2e:hubs": "playwright test tests/hubs-smoke.spec.ts"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",

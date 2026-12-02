@@ -74,8 +74,8 @@ export const siteData = {
     'Garantía por escrito',
     'Trato directo con Erickson',
   ] as const,
-  titleHome: `Cerrajero Madrid 24h · desde ${PRECIO_APERTURA_DESDE.replace(/\s/g, '')} | Llama ya`,
-  descriptionHome: `Cerrajero urgente en Madrid y sur (Getafe, Villaverde, Valdemoro…). Apertura sin romper desde ${PRECIO_APERTURA_DESDE} IVA incl. 24h. ☎ 659 81 05 70.`,
+  titleHome: `Cerrajero urgente Madrid 24h | Base en Getafe desde ${PRECIO_APERTURA_DESDE.replace(/\s/g, '')}`,
+  descriptionHome: `Cerrajero urgente en Madrid y el sur, con base en Getafe. Apertura sin romper desde ${PRECIO_APERTURA_DESDE} con IVA incluido. Atiende Erickson las 24 horas. Llama al 659 81 05 70.`,
   direccion: {
     calle: 'Calle Progreso 2, Puerta 2, Oficina 825',
     localidad: 'Getafe',

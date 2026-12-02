@@ -58,16 +58,19 @@ export const homeCopyEn: HomeCopy = {
   areasIntroHtml:
     'We work across the city of Madrid and surrounding municipalities. Below are some of the areas we visit most often. Area pages are in Spanish; you can still call or WhatsApp in English.',
   barrioLinkSuffix: '24h locksmith',
+  baseAreaSuffix: 'Base · 10 to 20 min',
   areasSeeAll: 'Full area list',
   areaLinksHreflang: 'es',
   stats: {
     arrivalLabel: 'Typical arrival',
+    arrivalValue: '20 to 40 min',
     arrivalSub: 'Within the Community of Madrid, depending on traffic and distance.',
     availLabel: 'Availability',
+    availValue: '24/7',
     availSub: 'Nights, weekends and public holidays, all year.',
     priceLabel: 'Non-destructive entry',
     priceValue: `From ${precioEn}`,
-    priceSub: 'VAT incl. · Any time & zone · usual materials included',
+    priceSub: 'VAT included, any time and zone, with the usual materials for the job.',
     ratingLabel: 'Customer rating',
     ratingSubFallback: 'Based on real customer feedback.',
     ratingSubCount: '{count} Google reviews',
@@ -110,19 +113,24 @@ export const homeCopyEn: HomeCopy = {
     {
       q: 'How long do you take to arrive?',
       aHtml:
-        'Usually between 20 and 40 minutes within the Community of Madrid, depending on the area.',
+        'It depends on the area, but usually between 20 and 40 minutes within the Community of Madrid.',
     },
     {
       q: 'Do you always break the lock?',
       aHtml:
-        'No. We try to open without damage and only replace the lock when necessary or if you prefer a new one.',
+        'No. We prioritise non-destructive entry. We only replace the lock when strictly necessary or if you ask us to.',
     },
     {
-      q: 'Nights and bank holidays?',
-      aHtml: 'Yes, 24/7, every day of the year.',
+      q: 'Do you work nights and public holidays?',
+      aHtml: 'Yes. We offer a 24/7 service every day of the year.',
     },
     {
-      q: 'How much does an emergency opening cost?',
+      q: 'Can you change the lock and the cylinder?',
+      aHtml:
+        'Yes. We can fit a full lock or replace only the cylinder. We give a clear price before starting once we see the door.',
+    },
+    {
+      q: 'How much does an emergency door opening cost?',
       aHtml: siteConfig.urgenciaPreciosFaqEn,
     },
   ],

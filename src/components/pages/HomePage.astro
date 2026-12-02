@@ -115,59 +115,6 @@ const workPairs = MEDIA.workPairs
     </figure>
   </section>
 
-  <ul class="mt-8 grid gap-2 text-cream sm:grid-cols-2">
-    {copy.bullets.map((line) => (
-      <li>{line}</li>
-    ))}
-  </ul>
-
-  <dl class="mt-10 grid gap-6 sm:grid-cols-2">
-    <div>
-      <dt class="flex items-center gap-2 text-cream-muted">
-        <Icon name={HOME_STATS_ICONS.arrival} size={18} class="shrink-0 text-gold-ink" />
-        {copy.stats.arrivalLabel}
-      </dt>
-      <dd>
-        <p class="font-display font-bold tracking-tight text-cream">20–30 min</p>
-        <p class="mt-1 text-cream-muted">{copy.stats.arrivalSub}</p>
-      </dd>
-    </div>
-    <div>
-      <dt class="flex items-center gap-2 text-cream-muted">
-        <Icon name={HOME_STATS_ICONS.availability} size={18} class="shrink-0 text-gold-ink" />
-        {copy.stats.availLabel}
-      </dt>
-      <dd>
-        <p class="font-display font-bold tracking-tight text-cream">24/7</p>
-        <p class="mt-1 text-cream-muted">{copy.stats.availSub}</p>
-      </dd>
-    </div>
-    <div>
-      <dt class="flex items-center gap-2 text-cream-muted">
-        <Icon name={HOME_STATS_ICONS.price} size={18} class="shrink-0 text-gold-ink" />
-        {copy.stats.priceLabel}
-      </dt>
-      <dd>
-        <p class="font-display font-bold tracking-tight text-cream">{copy.stats.priceValue}</p>
-        <p class="mt-1 text-cream-muted">{copy.stats.priceSub}</p>
-      </dd>
-    </div>
-    {showReseñas && reseñas ? (
-      <div>
-        <dt class="flex items-center gap-2 text-cream-muted">
-          <Icon name={HOME_STATS_ICONS.rating} size={18} class="shrink-0 text-gold-ink" />
-          {copy.stats.ratingLabel}
-        </dt>
-        <dd>
-          <p class="font-display font-bold tracking-tight text-cream">
-            {reseñas.valoracionMedia} de 5
-          </p>
-          <p class="mt-1 text-cream-muted">{ratingSub}</p>
-        </dd>
-      </div>
-    ) : null}
-  </dl>
-
   {showReseñas && reseñas && (
     <section class="section-cream reveal -mx-4 mt-10 space-y-6 px-4 py-10">
       <div class="space-y-2">
@@ -295,9 +242,11 @@ const workPairs = MEDIA.workPairs
               {...(copy.areaLinksHreflang ? { hreflang: copy.areaLinksHreflang } : {})}
               class="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--line)] py-3 text-cream"
             >
-              <span class="font-semibold">{esBase ? 'Cerrajero urgente Getafe' : entry.data.nombre}</span>
+              <span class="font-semibold">
+                {esBase && copy.locale === 'es' ? 'Cerrajero urgente Getafe' : entry.data.nombre}
+              </span>
               <span class="shrink-0 font-medium text-gold-ink">
-                {esBase ? 'Base · 10-20 min' : copy.barrioLinkSuffix}
+                {esBase ? copy.baseAreaSuffix : copy.barrioLinkSuffix}
                 <span aria-hidden="true"> →</span>
               </span>
             </a>
@@ -329,15 +278,68 @@ const workPairs = MEDIA.workPairs
     </ul>
   </section>
 
+  <ul class="mt-12 grid gap-2 text-cream sm:grid-cols-2">
+    {copy.bullets.map((line) => (
+      <li>{line}</li>
+    ))}
+  </ul>
+
+  <dl class="mt-10 grid gap-6 sm:grid-cols-2">
+    <div>
+      <dt class="flex items-center gap-2 text-cream-muted">
+        <Icon name={HOME_STATS_ICONS.arrival} size={18} class="shrink-0 text-gold-ink" />
+        {copy.stats.arrivalLabel}
+      </dt>
+      <dd>
+        <p class="font-display font-bold tracking-tight text-cream">{copy.stats.arrivalValue}</p>
+        <p class="mt-1 text-cream-muted">{copy.stats.arrivalSub}</p>
+      </dd>
+    </div>
+    <div>
+      <dt class="flex items-center gap-2 text-cream-muted">
+        <Icon name={HOME_STATS_ICONS.availability} size={18} class="shrink-0 text-gold-ink" />
+        {copy.stats.availLabel}
+      </dt>
+      <dd>
+        <p class="font-display font-bold tracking-tight text-cream">{copy.stats.availValue}</p>
+        <p class="mt-1 text-cream-muted">{copy.stats.availSub}</p>
+      </dd>
+    </div>
+    <div>
+      <dt class="flex items-center gap-2 text-cream-muted">
+        <Icon name={HOME_STATS_ICONS.price} size={18} class="shrink-0 text-gold-ink" />
+        {copy.stats.priceLabel}
+      </dt>
+      <dd>
+        <p class="font-display font-bold tracking-tight text-cream">{copy.stats.priceValue}</p>
+        <p class="mt-1 text-cream-muted">{copy.stats.priceSub}</p>
+      </dd>
+    </div>
+    {showReseñas && reseñas ? (
+      <div>
+        <dt class="flex items-center gap-2 text-cream-muted">
+          <Icon name={HOME_STATS_ICONS.rating} size={18} class="shrink-0 text-gold-ink" />
+          {copy.stats.ratingLabel}
+        </dt>
+        <dd>
+          <p class="font-display font-bold tracking-tight text-cream">
+            {reseñas.valoracionMedia} de 5
+          </p>
+          <p class="mt-1 text-cream-muted">{ratingSub}</p>
+        </dd>
+      </div>
+    ) : null}
+  </dl>
+
   <section class="reveal mt-12 space-y-3 text-cream">
     <h2 class="font-semibold tracking-tight">
       {copy.faqSectionTitle}
     </h2>
     <div class="faq-list">
-      {copy.faqInline.map((item) => (
+      {copy.faqItems.map((item) => (
         <details class="faq-item">
-          <summary>{item.q}</summary>
-          <div class="faq-a" set:html={item.aHtml} />
+          <summary>{item.question}</summary>
+          <div class="faq-a">{item.answer}</div>
         </details>
       ))}
     </div>

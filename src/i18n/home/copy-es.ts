@@ -17,53 +17,56 @@ export const homeCopyEs: HomeCopy = {
     {
       question: '¿Cuánto tardáis en llegar?',
       answer:
-        'Depende de la zona, pero normalmente entre 20 y 40 minutos dentro de la Comunidad de Madrid.',
+        'Depende de la zona, pero normalmente entre 20 y 40 minutos dentro de la Comunidad de Madrid. En Getafe la llegada habitual es de 10 a 20 minutos desde la base.',
     },
     {
       question: '¿Rompéis siempre la cerradura?',
       answer:
-        'No. La prioridad es abrir sin daños; solo se sustituye la cerradura cuando es estrictamente necesario o el cliente lo prefiere.',
+        'No. La prioridad es abrir sin daños. Solo se sustituye la cerradura cuando es estrictamente necesario o el cliente lo prefiere.',
     },
     {
       question: '¿Trabajáis noches y festivos?',
-      answer: 'Sí, ofrecemos servicio 24/7 todos los días del año.',
+      answer: 'Sí. Ofrecemos servicio las 24 horas todos los días del año.',
     },
     {
       question: '¿Hacéis cambio de cerradura y cambio de bombín o cilindro?',
       answer:
-        'Sí. Montamos cerradura entera o solo sustituimos el bombín (cilindro) según lo que necesites. Te damos precio cerrado antes de empezar cuando veamos la puerta.',
+        'Sí. Montamos la cerradura entera o solo sustituimos el bombín según lo que necesites. Te damos un precio cerrado antes de empezar cuando veamos la puerta.',
     },
     {
-      question: '¿Cuánto cuesta abrir una puerta con urgencia?',
+      question: '¿Cuánto cuesta una apertura urgente?',
       answer: siteConfig.urgenciaPreciosFaqEs,
     },
   ],
-  heroTitle: 'Cerrajero urgente 24h · Madrid y sur (Getafe, Villaverde…)',
-  heroIntroHtml: `Somos <strong class="text-cream font-semibold">cerrajeros en Madrid</strong> con base en Getafe. <strong class="text-cream font-semibold">Erickson</strong> te atiende las 24 horas: <strong class="text-cream font-semibold">apertura de puertas</strong> sin daños desde ${siteConfig.precioAperturaDesde} IVA incl., <strong class="text-cream font-semibold">cambio de cerradura</strong> y asistencia en Villaverde, Valdemoro, Fuenlabrada, Parla y toda la Comunidad. Sin centralitas: llamas y hablas con el cerrajero.`,
+  heroTitle: 'Cerrajero urgente 24h en Madrid y el sur',
+  heroIntroHtml: `Somos <strong class="text-cream font-semibold">cerrajeros en Madrid</strong> con base en Getafe. <strong class="text-cream font-semibold">Erickson</strong> te atiende las 24 horas. Hacemos <strong class="text-cream font-semibold">apertura de puertas</strong> sin daños desde ${siteConfig.precioAperturaDesde} con IVA incluido, <strong class="text-cream font-semibold">cambio de cerradura</strong> y asistencia en Villaverde, Valdemoro, Fuenlabrada, Parla y toda la Comunidad. Sin centralitas: llamas y hablas con el cerrajero.`,
   ctaCall: 'Llamar ahora',
   ctaWhatsApp: 'WhatsApp',
-  ctaSub: 'Atención inmediata · 24 horas · Todos los días del año',
+  ctaSub: 'Atención inmediata las 24 horas, todos los días del año.',
   bullets: [
-    `Apertura sin romper desde ${siteConfig.precioAperturaDesde} IVA incl. (forzar solo si hace falta; muchos casos hasta ~200 € IVA incl.)`,
-    'Apertura de puertas blindadas y acorazadas',
-    'Cambio de cerradura, bombín o cilindro (cerradura rota o llaves perdidas)',
-    'Apertura de vehículos sin daños',
-    'Arreglo de ventanas oscilobatientes y osciloparalelas',
+    `Apertura sin romper desde ${siteConfig.precioAperturaDesde} con IVA incluido. Si hay que forzar, lo acordamos antes. En muchos de esos casos el importe ronda hasta unos 200 € con IVA.`,
+    'Apertura de puertas blindadas y acorazadas.',
+    'Cambio de cerradura, bombín o cilindro tras rotura o llaves perdidas.',
+    'Apertura de vehículos sin daños.',
+    'Arreglo de ventanas oscilobatientes y osciloparalelas.',
   ],
   areasTitle: 'Barrios y zonas de cobertura',
   areasIntroHtml:
-    'Base operativa en <a href="/cerrajero-urgente-24h/getafe" class="text-gold-ink underline decoration-gold/60 hover:decoration-gold">Getafe</a>. También sur de Madrid y 21 distritos de la capital.',
+    'Nuestra base está en <a href="/cerrajero-urgente-24h/getafe" class="text-gold-ink underline decoration-gold/60 hover:decoration-gold">Getafe</a>. También atendemos Villaverde, Valdemoro, Fuenlabrada, Parla, Leganés y los 21 distritos de Madrid capital.',
   barrioLinkSuffix: 'Ver cerrajero 24h',
+  baseAreaSuffix: 'Base · 10 a 20 min',
   areasSeeAll: 'Ver más zonas',
   areaLinksHreflang: null,
   stats: {
     arrivalLabel: 'Llegada media',
+    arrivalValue: '20 a 40 min',
     arrivalSub: 'Dentro de la Comunidad de Madrid, según el tráfico y la zona.',
     availLabel: 'Disponibilidad',
+    availValue: '24/7',
     availSub: 'Trabajamos noches, fines de semana y festivos todo el año.',
     priceLabel: 'Apertura sin romper',
     priceValue: `Desde ${siteConfig.precioAperturaDesde}`,
-    priceSub: 'IVA incl. · Cualquier hora y zona · Material del servicio incluido',
+    priceSub: 'Con IVA incluido, a cualquier hora y en cualquier zona. El material habitual del servicio va incluido.',
     ratingLabel: 'Clientes satisfechos',
     ratingSubFallback: 'Valoración media basada en reseñas reales de clientes.',
     ratingSubCount: '{count} reseñas en Google',
@@ -81,7 +84,7 @@ export const homeCopyEs: HomeCopy = {
   },
   heroImageAlt: 'Cerrajero 24 horas abriendo una puerta blindada en un portal de Madrid',
   why: {
-    title: 'Por qué elegir {brand}: cerrajeros urgentes 24 horas',
+    title: 'Por qué elegir {brand} para urgencias 24 horas',
     leadHtml:
       'Sabemos que cuando buscas un cerrajero no tienes tiempo que perder. Nuestro objetivo es claro: llegar rápido, abrir tu puerta sin daños siempre que sea posible y explicarte el precio antes de empezar el trabajo.',
     cards: [
@@ -91,7 +94,7 @@ export const homeCopyEs: HomeCopy = {
       },
       {
         title: 'Transparencia en los precios',
-        body: `Apertura sin romper desde ${siteConfig.precioAperturaDesde} IVA incl.; si hay que forzar, te lo decimos antes y acordamos precio (muchas intervenciones hasta unos 200 € IVA incl.).`,
+        body: `La apertura sin romper parte desde ${siteConfig.precioAperturaDesde} con IVA incluido. Si hay que forzar, te lo decimos antes y acordamos el precio. En muchas de esas intervenciones el importe ronda hasta unos 200 € con IVA.`,
       },
       {
         title: 'Cobertura real en Madrid',
@@ -104,16 +107,21 @@ export const homeCopyEs: HomeCopy = {
     {
       q: '¿Cuánto tardáis en llegar?',
       aHtml:
-        'Depende de la zona, pero normalmente entre 20 y 40 minutos dentro de la Comunidad de Madrid.',
+        'Depende de la zona, pero normalmente entre 20 y 40 minutos dentro de la Comunidad de Madrid. En Getafe la llegada habitual es de 10 a 20 minutos desde la base.',
     },
     {
       q: '¿Rompéis siempre la cerradura?',
       aHtml:
-        'No. La prioridad es abrir sin daños; solo se sustituye la cerradura cuando es estrictamente necesario o el cliente lo prefiere.',
+        'No. La prioridad es abrir sin daños. Solo se sustituye la cerradura cuando es estrictamente necesario o el cliente lo prefiere.',
     },
     {
       q: '¿Trabajáis noches y festivos?',
-      aHtml: 'Sí, ofrecemos servicio 24/7 todos los días del año.',
+      aHtml: 'Sí. Ofrecemos servicio las 24 horas todos los días del año.',
+    },
+    {
+      q: '¿Hacéis cambio de cerradura y cambio de bombín o cilindro?',
+      aHtml:
+        'Sí. Montamos la cerradura entera o solo sustituimos el bombín según lo que necesites. Te damos un precio cerrado antes de empezar cuando veamos la puerta.',
     },
     {
       q: '¿Cuánto cuesta una apertura urgente?',

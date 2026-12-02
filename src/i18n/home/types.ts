@@ -31,8 +31,10 @@ export type HomeCopy = {
 
   stats: {
     arrivalLabel: string;
+    arrivalValue: string;
     arrivalSub: string;
     availLabel: string;
+    availValue: string;
     availSub: string;
     priceLabel: string;
     priceValue: string;
@@ -41,6 +43,8 @@ export type HomeCopy = {
     ratingSubFallback: string;
     ratingSubCount: string;
   };
+  /** Sufijo del enlace a la base operativa en la lista de zonas. */
+  baseAreaSuffix: string;
 
   reviews: {
     title: string;

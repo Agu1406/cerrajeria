@@ -106,7 +106,8 @@ Antes de poner `indexable: true` (sí/no + evidencia; no «casi»):
 | D3.1 Alcorcón oro | Hecho (2026-12-02) | `premium: true`, `barrios-premium/alcorcon.ts`, Commons×2 WebP; smoke `test:e2e:alcorcon` |
 | D3.2 Usera oro | Hecho (2026-12-02) | `premium: true`, `barrios-premium/usera.ts`, Commons×2 WebP; smoke `test:e2e:usera` |
 | D3.3 Latina oro | Hecho (2026-12-02) | `premium: true`, `barrios-premium/latina.ts`, Commons×2 WebP; smoke `test:e2e:latina` |
-| D3.4–D3.8 | Pendiente | Villa de Vallecas → Torrejón |
+| D3.4 Villa de Vallecas oro | Hecho (2026-12-02) | `premium: true`, `barrios-premium/villa-de-vallecas.ts`; smoke `test:e2e:villa-de-vallecas` |
+| D3.5–D3.8 | Pendiente | Arganzuela → Torrejón |
 
 ### D3.1 Alcorcón — checklist A–E (2026-12-02)
 
@@ -149,6 +150,20 @@ URL: `/cerrajero-urgente-24h/latina`.
 | E datos | Cumple | precio/tel desde `data.ts` |
 
 Comando: `npm run test:e2e:latina`.
+
+### D3.4 Villa de Vallecas — checklist A–E (2026-12-02)
+
+URL: `/cerrajero-urgente-24h/villa-de-vallecas`.
+
+| Área | Estado | Evidencia |
+|------|--------|-----------|
+| A visual | Cumple | `BarrioPremium*`; Casco Histórico (CC0) + estación Santa Eugenia (CC BY-SA 4.0) |
+| B prosa | Cumple | MD 2A + módulo Casco/Santa Eugenia/Ensanche / FAQ A-3 |
+| C SEO | Cumple | `indexable` + `premium`; meta skill; FAQ visible↔schema |
+| D legal/a11y | Cumple | axe en `test:e2e:villa-de-vallecas`; crédito Commons |
+| E datos | Cumple | precio/tel desde `data.ts` |
+
+Comando: `npm run test:e2e:villa-de-vallecas`.
 
 | Dv1/Dv2 verticales | Pendiente | Intro única por slug |
 | Ds servicios thin | Pendiente | Consolidar o prosa |

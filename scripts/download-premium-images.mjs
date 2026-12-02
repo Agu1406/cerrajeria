@@ -42,6 +42,11 @@ const FILES = [
   },
   { local: 'Latina-junta-municipal.jpg', commonsFile: 'Junta Municipal de Latina (Madrid) 02.jpg' },
   { local: 'Latina-vista-distrito.jpg', commonsFile: 'Vista Latina Marid.JPG' },
+  {
+    local: 'Villa-de-vallecas-casco.jpg',
+    commonsFile: 'Madrid_-_Distrito_de_Villa_de_Vallecas,_Casco_Histórico_de_Vallecas_1.jpg',
+  },
+  { local: 'Villa-de-vallecas-santa-eugenia.jpg', commonsFile: 'Madrid_-_Santa_Eugenia.jpg' },
 ];
 
 function sleep(ms) {

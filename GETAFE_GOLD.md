@@ -105,7 +105,8 @@ Antes de poner `indexable: true` (sí/no + evidencia; no «casi»):
 | D2c Smoke | `npm run test:e2e:index-gate` | Contacto sin Maps; Alcorcón indexable; Retiro noindex; sitemap |
 | D3.1 Alcorcón oro | Hecho (2026-12-02) | `premium: true`, `barrios-premium/alcorcon.ts`, Commons×2 WebP; smoke `test:e2e:alcorcon` |
 | D3.2 Usera oro | Hecho (2026-12-02) | `premium: true`, `barrios-premium/usera.ts`, Commons×2 WebP; smoke `test:e2e:usera` |
-| D3.3–D3.8 | Pendiente | Latina → Torrejón (cola oro uno a uno) |
+| D3.3 Latina oro | Hecho (2026-12-02) | `premium: true`, `barrios-premium/latina.ts`, Commons×2 WebP; smoke `test:e2e:latina` |
+| D3.4–D3.8 | Pendiente | Villa de Vallecas → Torrejón |
 
 ### D3.1 Alcorcón — checklist A–E (2026-12-02)
 
@@ -134,6 +135,20 @@ URL: `/cerrajero-urgente-24h/usera`.
 | E datos | Cumple | precio/tel desde `data.ts` |
 
 Comando: `npm run test:e2e:usera`.
+
+### D3.3 Latina — checklist A–E (2026-12-02)
+
+URL: `/cerrajero-urgente-24h/latina`.
+
+| Área | Estado | Evidencia |
+|------|--------|-----------|
+| A visual | Cumple | `BarrioPremium*`; Junta Municipal (CC BY-SA 3.0) + vista distrito (CC BY-SA) |
+| B prosa | Cumple | MD 2A + módulo barrios Latina / FAQs Aluche-Campamento |
+| C SEO | Cumple | `indexable` + `premium`; meta skill; FAQ visible↔schema |
+| D legal/a11y | Cumple | axe en `test:e2e:latina`; crédito Commons; sin CTA Maps |
+| E datos | Cumple | precio/tel desde `data.ts` |
+
+Comando: `npm run test:e2e:latina`.
 
 | Dv1/Dv2 verticales | Pendiente | Intro única por slug |
 | Ds servicios thin | Pendiente | Consolidar o prosa |

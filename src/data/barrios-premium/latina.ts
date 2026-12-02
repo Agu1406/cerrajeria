@@ -1,0 +1,66 @@
+import { buildSurPremium, withVariants } from './shared';
+
+export const latinaPremium = buildSurPremium({
+  slug: 'latina',
+  nombre: 'Latina',
+  llegadaCorta: '15 a 30 minutos',
+  leadExtra:
+    'Atiendo Los Cármenes, Puerta del Ángel, Lucero, Aluche, Campamento, Cuatro Vientos y Las Águilas.',
+  serviciosIntro:
+    'En Latina abrimos sin daños cuando es posible, cambiamos cerraduras y atendemos urgencias las 24 horas.',
+  codigosPostales: ['28011', '28024', '28044', '28047'],
+  barrioNombres: [
+    'Los Cármenes',
+    'Puerta del Ángel',
+    'Lucero',
+    'Aluche',
+    'Campamento',
+    'Cuatro Vientos',
+    'Las Águilas',
+  ],
+  barrioNota: (nombre) =>
+    `En ${nombre} atiendo portales y viviendas con el mismo protocolo. El precio queda cerrado antes de actuar.`,
+  nearby: [
+    { slug: 'carabanchel', nombre: 'Carabanchel' },
+    { slug: 'usera', nombre: 'Usera' },
+    { slug: 'alcorcon', nombre: 'Alcorcón' },
+    { slug: 'getafe', nombre: 'Getafe' },
+  ],
+  faqsExtra: [
+    {
+      q: '¿Atendéis en todos los barrios de Latina?',
+      a: 'Sí. Cubro Los Cármenes, Puerta del Ángel, Lucero, Aluche, Campamento, Cuatro Vientos, Las Águilas y el resto del distrito. La llegada habitual es de 15 a 30 minutos desde la base en Getafe.',
+    },
+    {
+      q: '¿Qué códigos postales de Latina cubrís?',
+      a: 'Trabajo en códigos como 28011, 28024, 28044 y 28047, y en cualquier dirección del distrito. El servicio urgente está disponible las 24 horas.',
+    },
+    {
+      q: '¿El tráfico hacia Aluche o Campamento retrasa mucho?',
+      a: 'En hora punta el acceso por Carabanchel o hacia Cuatro Vientos puede alargar el trayecto. Te aviso por teléfono si el tráfico puede retrasarnos antes de salir.',
+    },
+    {
+      q: '¿Qué formas de pago aceptáis?',
+      a: 'Acepto efectivo, tarjeta y Bizum. Emito factura con IVA en todos los trabajos y entrego garantía por escrito.',
+    },
+  ],
+  fotos: {
+    hero: withVariants({
+      path: '/images/Latina-junta-municipal.jpg',
+      alt: 'Junta Municipal del distrito de Latina, Madrid',
+      autor: 'Luis García (Zaqarbal)',
+      licencia: 'CC BY-SA 3.0',
+      commonsUrl:
+        'https://commons.wikimedia.org/wiki/File:Junta_Municipal_de_Latina_(Madrid)_02.jpg',
+    }),
+    servicios: withVariants({
+      path: '/images/Latina-vista-distrito.jpg',
+      alt: 'Vista del distrito de Latina desde la cuesta de la Vega, Madrid',
+      autor: 'Crates',
+      licencia: 'CC BY-SA',
+      commonsUrl: 'https://commons.wikimedia.org/wiki/File:Vista_Latina_Marid.JPG',
+    }),
+  },
+  heroFotoKey: 'hero',
+  serviciosFotoKey: 'servicios',
+});

@@ -40,6 +40,8 @@ const FILES = [
     commonsFile:
       'Vista de Usera desde la Atalaya del Parque Lineal del Manzanares (3 de enero de 2015, Madrid).jpg',
   },
+  { local: 'Latina-junta-municipal.jpg', commonsFile: 'Junta Municipal de Latina (Madrid) 02.jpg' },
+  { local: 'Latina-vista-distrito.jpg', commonsFile: 'Vista Latina Marid.JPG' },
 ];
 
 function sleep(ms) {

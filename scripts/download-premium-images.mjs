@@ -34,6 +34,12 @@ const FILES = [
   { local: 'Puente-de-vallecas-vista.jpg', commonsFile: 'Puente_de_Vallecas_1.jpg' },
   { local: 'Alcorcon-ayuntamiento.jpg', commonsFile: 'Alcorcón_-_Ayuntamiento_5.jpg' },
   { local: 'Alcorcon-estacion-central.jpg', commonsFile: 'Alcorcón_-_Estación_Central_2.jpg' },
+  { local: 'Usera-junta-municipal.jpg', commonsFile: 'J.M.D. Usera (Madrid) 01.jpg' },
+  {
+    local: 'Usera-vista-parque-lineal.jpg',
+    commonsFile:
+      'Vista de Usera desde la Atalaya del Parque Lineal del Manzanares (3 de enero de 2015, Madrid).jpg',
+  },
 ];
 
 function sleep(ms) {

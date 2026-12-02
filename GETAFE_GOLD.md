@@ -228,7 +228,7 @@ Comando: `npm run test:e2e:torrejon`.
 
 | Dv1 verticales D3.1–D3.8 | Hecho (2026-12-02) | 16 URLs antiokupas+duplicado indexables |
 | Dv2 | Pendiente | Más barrios si GSC lo pide |
-| Ds servicios thin | Pendiente | Consolidar o prosa |
+| Ds servicios thin | Hecho (2026-12-02) | 6 fichas thin → core (SEO+H2+FAQ); `test:e2e:servicios` |
 | Dr deploy / PSI / GEO | Pendiente | A mano; sin cifras inventadas |
 
 ---

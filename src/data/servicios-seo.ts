@@ -11,7 +11,17 @@ export type ServicioPageSeo = {
   faqs: ServicioFaqItem[];
 };
 
-const CORE_SLUGS = ['apertura-puertas', 'cambio-cerradura', 'bombines-seguridad'] as const;
+const CORE_SLUGS = [
+  'apertura-puertas',
+  'cambio-cerradura',
+  'bombines-seguridad',
+  'apertura-vehiculos',
+  'instalacion-cerradura',
+  'duplicado-llaves-domicilio',
+  'ventanas-oscilobatientes',
+  'ventanas-osciloparalelas',
+  'ajuste-puertas',
+] as const;
 export type ServicioCoreSlug = (typeof CORE_SLUGS)[number];
 
 export function isServicioCoreSlug(slug: string): slug is ServicioCoreSlug {
@@ -116,6 +126,144 @@ export function getServicioCoreSeo(
           {
             q: '¿Si la puerta no abre, qué hacéis primero?',
             a: 'Primero la apertura de la puerta y, si conviene, el cambio de bombín o de cerradura completa. El orden y el precio se acuerdan antes de actuar.',
+          },
+        ],
+      };
+    case 'apertura-vehiculos':
+      return {
+        title: 'Apertura de vehículos en Madrid | Sin romper',
+        description: `Apertura de coches sin romper cerradura ni cristales en Madrid y el sur. Urgencias 24h desde Getafe. Precio cerrado antes. Llama al ${telefono}.`,
+        faqs: [
+          {
+            q: '¿Abrís el coche sin romper cristales ni cerradura?',
+            a: 'Priorizamos apertura no destructiva siempre que el modelo lo permita. Si el caso exige otra técnica, te lo explicamos antes de actuar y acordamos el precio.',
+          },
+          {
+            q: '¿Atendéis llaves dentro del coche a cualquier hora?',
+            a: 'Sí. El servicio urgente está disponible las 24 horas en Madrid y la Comunidad, con base en Getafe.',
+          },
+          {
+            q: '¿Cuánto cuesta una apertura de vehículo?',
+            a: 'El presupuesto se cierra por teléfono o en el sitio antes de empezar. Depende del modelo y del acceso. No hay tarifa oculta una vez acordado el trabajo.',
+          },
+          {
+            q: '¿También duplicáis llaves de coche?',
+            a: 'El duplicado de llaves de coche y mandos tiene su propia página de servicio. Si además necesitas una copia de reserva, te orientamos tras abrir o en una cita aparte.',
+          },
+        ],
+      };
+    case 'instalacion-cerradura':
+      return {
+        title: 'Instalación de cerradura en Madrid | Entrada y portal',
+        description: `Instalación de cerraduras y cerrojos de seguridad en puertas de entrada en Madrid y el sur. Presupuesto en visita. Base en Getafe. Llama al ${telefono}.`,
+        faqs: [
+          {
+            q: '¿Cuándo hace falta instalar una cerradura nueva?',
+            a: 'Cuando montas una puerta nueva, cambias el tipo de cerradura o quieres un cerrojo adicional de seguridad. En la visita medimos y te proponemos el modelo adecuado.',
+          },
+          {
+            q: '¿Es lo mismo que un cambio de cerradura?',
+            a: 'El cambio suele sustituir una cerradura o bombín ya existente. La instalación cubre montaje nuevo o refuerzo con cerrojo. Si no estás seguro, llámanos y te decimos qué encaja.',
+          },
+          {
+            q: '¿El precio incluye IVA y factura?',
+            a: 'Sí. Acordamos el presupuesto antes de montar, incluye IVA y dejamos factura y garantía por escrito.',
+          },
+          {
+            q: '¿Montáis bombines de alta seguridad en la misma visita?',
+            a: 'Si el trabajo lo pide y hay stock, sí. También podemos limitar la visita a la instalación de la cerradura o el cerrojo y dejar el upgrade de bombín para después.',
+          },
+        ],
+      };
+    case 'duplicado-llaves-domicilio':
+      return {
+        title: 'Duplicado de llaves a domicilio Madrid | Vivienda',
+        description: `Copia de llaves de vivienda, portal o negocio a domicilio en Madrid y el sur. Nos desplazamos con la máquina. Base en Getafe. Llama al ${telefono}.`,
+        faqs: [
+          {
+            q: '¿Os desplazáis a domicilio con la máquina de duplicar?',
+            a: 'Sí. Acudimos a tu vivienda, local o comunidad con el equipo para copiar llaves de casa, portal o negocio cuando el tipo de llave lo permite.',
+          },
+          {
+            q: '¿Hacéis también llaves de coche?',
+            a: 'El duplicado de llaves de coche y mandos es otro servicio, con su propia página. Aquí cubrimos llaves de vivienda, portal y negocio.',
+          },
+          {
+            q: '¿Cuántas copias puedo pedir?',
+            a: 'Las que necesites, según el tipo de llave y el material disponible. Te confirmamos precio por unidad antes de cortar.',
+          },
+          {
+            q: '¿Qué pasa si la llave es patentada o de alta seguridad?',
+            a: 'Algunas llaves exigen tarjeta o autorización del fabricante. Lo comprobamos en la visita y te decimos si podemos duplicar en el sitio o qué alternativa hay.',
+          },
+        ],
+      };
+    case 'ventanas-oscilobatientes':
+      return {
+        title: 'Arreglo ventanas oscilobatientes Madrid | Ajuste',
+        description: `Reparación y ajuste de ventanas oscilobatientes que no cierran o se descolgaron. Madrid y el sur, con base en Getafe. Llama al ${telefono}.`,
+        faqs: [
+          {
+            q: '¿Qué fallos arregláis en oscilobatientes?',
+            a: 'Ventanas que no cierran del todo, se descolgaron, fallan en basculación o tienen herrajes flojos. Valoramos el marco y el mecanismo en la visita.',
+          },
+          {
+            q: '¿Trabajáis aluminio y PVC?',
+            a: 'Sí, en la mayoría de carpinterías de aluminio y PVC con sistema oscilobatiente. Si el perfil es especial, te lo decimos antes de presupuestar.',
+          },
+          {
+            q: '¿Es lo mismo que una osciloparalela?',
+            a: 'No. La oscilobatiente bascula y abate. La osciloparalela desliza y bascula con otro herraje. Si no sabes cuál tienes, descríbenos el movimiento o envíanos una foto.',
+          },
+          {
+            q: '¿Cuándo conviene llamar al cerrajero y no al cristalero?',
+            a: 'Cuando el problema es de cierre, herraje o ajuste de hoja, no de cristal roto. Si hace falta cristalería, te lo indicamos.',
+          },
+        ],
+      };
+    case 'ventanas-osciloparalelas':
+      return {
+        title: 'Arreglo ventanas osciloparalelas Madrid | Herrajes',
+        description: `Reparación de herrajes y mecanismos en ventanas osciloparalelas de aluminio y PVC. Madrid y el sur. Base en Getafe. Llama al ${telefono}.`,
+        faqs: [
+          {
+            q: '¿Qué es una ventana osciloparalela?',
+            a: 'Es un sistema que desliza en paralelo al marco y también bascula para ventilación. Los herrajes son distintos a los de una oscilobatiente clásica.',
+          },
+          {
+            q: '¿Qué reparáis en este tipo de ventana?',
+            a: 'Herrajes, carros, cierres y ajustes cuando la hoja no desliza, no bascula o no cierra bien. Presupuesto en la visita según el mecanismo.',
+          },
+          {
+            q: '¿Sirve para vivienda y local?',
+            a: 'Sí, en ventanas y puertas-ventana de aluminio o PVC con ese sistema. Confirmamos compatibilidad al ver el perfil.',
+          },
+          {
+            q: '¿Atendéis urgencias si la ventana no cierra de noche?',
+            a: 'Puedes llamarnos las 24 horas. Valoramos si es un arreglo de herraje o si conviene otra medida provisional hasta la reparación completa.',
+          },
+        ],
+      };
+    case 'ajuste-puertas':
+      return {
+        title: 'Ajuste y reparación de puertas Madrid | Roce',
+        description: `Ajuste de puertas que rozan, cambian de posición o no cierran bien en Madrid y el sur. Visita con presupuesto claro. Llama al ${telefono}.`,
+        faqs: [
+          {
+            q: '¿Cuándo hace falta un ajuste y no un cambio de cerradura?',
+            a: 'Si la hoja roza el marco, se ha bajado o no encaja el pestillo pero la cerradura funciona, suele bastar un ajuste de bisagras o de posición. Si el bombín o la cerradura fallan, conviene otro servicio.',
+          },
+          {
+            q: '¿Trabajáis puertas de madera, metal y blindadas?',
+            a: 'Valoramos el tipo de puerta en la visita. Muchas de madera y metal se pueden reajustar. En blindadas o acorazadas el margen depende del herraje y del marco.',
+          },
+          {
+            q: '¿El presupuesto se cierra antes?',
+            a: 'Sí. Te explicamos qué hay que tocar y el precio antes de actuar. Factura con IVA y garantía por escrito del trabajo realizado.',
+          },
+          {
+            q: '¿Si tras el ajuste sigue fallando el cierre?',
+            a: 'Entonces revisamos cerradura o bombín. Podemos pasar a un cambio de cerradura o a una instalación de cerrojo si hace falta, con un nuevo acuerdo de precio.',
           },
         ],
       };

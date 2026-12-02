@@ -29,6 +29,12 @@ const { servicio } = Astro.props as Props;
 const isCambioCerradura = servicio.slug === 'cambio-cerradura';
 const isAperturaPuertas = servicio.slug === 'apertura-puertas';
 const isBombines = servicio.slug === 'bombines-seguridad';
+const isAperturaVehiculos = servicio.slug === 'apertura-vehiculos';
+const isInstalacionCerradura = servicio.slug === 'instalacion-cerradura';
+const isDuplicadoDomicilio = servicio.slug === 'duplicado-llaves-domicilio';
+const isOscilobatientes = servicio.slug === 'ventanas-oscilobatientes';
+const isOsciloparalelas = servicio.slug === 'ventanas-osciloparalelas';
+const isAjustePuertas = servicio.slug === 'ajuste-puertas';
 const isCore = isServicioCoreSlug(servicio.slug);
 const precio = siteConfig.precioAperturaDesde;
 
@@ -165,6 +171,111 @@ const relatedPosts = blogNeedle
           {' '}y luego el cambio. También{' '}
           <a href={`${basePath}/cambio-cerradura`} class="text-gold-ink underline">cambio de cerradura completa</a>
           {' '}cuando hace falta.
+        </p>
+      </section>
+    )}
+
+    {isAperturaVehiculos && (
+      <section class="space-y-3 text-cream">
+        <h2 class="font-semibold tracking-tight text-cream">
+          Apertura de coches sin romper cristales
+        </h2>
+        <p>
+          Abrimos vehículos cuando las llaves quedan dentro o el cierre no responde, priorizando técnicas que no dañen cerradura ni cristales. Te damos precio orientativo al llamar y lo confirmamos en el sitio antes de empezar.
+        </p>
+        <p>
+          Atendemos urgencias las 24 horas en Madrid y el sur, con base en Getafe. El tiempo de llegada depende del tráfico y de la zona. Si tras abrir quieres una llave de reserva, el{' '}
+          <a href="/duplicado-llaves-coche" class="text-gold-ink underline">duplicado de llaves de coche</a>
+          {' '}es el servicio adecuado. Para viviendas, mira{' '}
+          <a href={`${basePath}/apertura-puertas`} class="text-gold-ink underline">apertura de puertas</a>.
+        </p>
+      </section>
+    )}
+
+    {isInstalacionCerradura && (
+      <section class="space-y-3 text-cream">
+        <h2 class="font-semibold tracking-tight text-cream">
+          Montaje de cerraduras y cerrojos en la entrada
+        </h2>
+        <p>
+          Instalamos cerraduras nuevas y cerrojos de refuerzo en puertas de entrada de vivienda, local o portal. Medimos en la visita, te proponemos el modelo y cerramos el precio antes de taladrar o montar.
+        </p>
+        <p>
+          No es lo mismo que un{' '}
+          <a href={`${basePath}/cambio-cerradura`} class="text-gold-ink underline">cambio de cerradura</a>
+          {' '}sobre un juego ya instalado. Si además quieres un cilindro antibumping, combinamos con{' '}
+          <a href={`${basePath}/bombines-seguridad`} class="text-gold-ink underline">bombines de alta seguridad</a>
+          {' '}cuando hay stock.
+        </p>
+      </section>
+    )}
+
+    {isDuplicadoDomicilio && (
+      <section class="space-y-3 text-cream">
+        <h2 class="font-semibold tracking-tight text-cream">
+          Copia de llaves de casa, portal o negocio
+        </h2>
+        <p>
+          Nos desplazamos a domicilio con la máquina para duplicar llaves de vivienda, portal o negocio cuando el tipo de llave lo permite. Confirmamos precio por unidad antes de cortar y te dejamos las copias en el mismo sitio.
+        </p>
+        <p>
+          Las llaves de coche y mandos van por otro canal. Usa el hub de{' '}
+          <a href="/duplicado-llaves-coche" class="text-gold-ink underline">duplicado de llaves de coche</a>
+          {' '}si ese es tu caso. Si has perdido el control de la puerta, puede convenir un{' '}
+          <a href={`${basePath}/cambio-cerradura`} class="text-gold-ink underline">cambio de cerradura</a>
+          {' '}además de las copias.
+        </p>
+      </section>
+    )}
+
+    {isOscilobatientes && (
+      <section class="space-y-3 text-cream">
+        <h2 class="font-semibold tracking-tight text-cream">
+          Ajuste de oscilobatientes que no cierran
+        </h2>
+        <p>
+          Reparamos y ajustamos ventanas oscilobatientes que basculan mal, no cierran del todo o se han descolgado. Revisamos herrajes y hoja en aluminio y PVC, con presupuesto claro en la visita.
+        </p>
+        <p>
+          Si tu ventana desliza en paralelo al marco, es otro sistema. En ese caso mira el{' '}
+          <a href={`${basePath}/ventanas-osciloparalelas`} class="text-gold-ink underline">arreglo de ventanas osciloparalelas</a>
+          . Para puertas de entrada que rozan, el servicio es{' '}
+          <a href={`${basePath}/ajuste-puertas`} class="text-gold-ink underline">ajuste de puertas</a>.
+        </p>
+      </section>
+    )}
+
+    {isOsciloparalelas && (
+      <section class="space-y-3 text-cream">
+        <h2 class="font-semibold tracking-tight text-cream">
+          Herrajes de ventanas osciloparalelas
+        </h2>
+        <p>
+          Las osciloparalelas deslizan y basculan con un herraje distinto al oscilobatiente. Reparamos carros, cierres y ajustes cuando la hoja no corre, no bascula o no sella bien en aluminio y PVC.
+        </p>
+        <p>
+          Si tu ventana solo abate y bascula sin deslizar, ve al{' '}
+          <a href={`${basePath}/ventanas-oscilobatientes`} class="text-gold-ink underline">arreglo de oscilobatientes</a>
+          . Si el problema es una puerta de paso o de entrada, mira{' '}
+          <a href={`${basePath}/ajuste-puertas`} class="text-gold-ink underline">ajuste y reparación de puertas</a>.
+        </p>
+      </section>
+    )}
+
+    {isAjustePuertas && (
+      <section class="space-y-3 text-cream">
+        <h2 class="font-semibold tracking-tight text-cream">
+          Puertas que rozan o no encajan el pestillo
+        </h2>
+        <p>
+          Ajustamos puertas que rozan el marco, se han bajado o no cierran con suavidad. En la visita vemos bisagras, holguras y el encaje del pestillo, y te proponemos el arreglo con precio acordado antes de actuar.
+        </p>
+        <p>
+          Si el fallo es del bombín o de la cerradura, pasamos a{' '}
+          <a href={`${basePath}/cambio-cerradura`} class="text-gold-ink underline">cambio de cerradura</a>
+          {' '}o a{' '}
+          <a href={`${basePath}/instalacion-cerradura`} class="text-gold-ink underline">instalación de cerradura</a>
+          . Las ventanas tienen sus propias fichas de oscilobatientes y osciloparalelas.
         </p>
       </section>
     )}

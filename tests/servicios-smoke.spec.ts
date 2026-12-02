@@ -55,4 +55,26 @@ test.describe('Servicios smoke', () => {
 
     await expectNoSeriousAxe(page);
   });
+
+  test('ficha promovida Ds apertura-vehiculos: FAQ, sin noindex, axe', async ({ page }) => {
+    await page.goto('/servicios/apertura-vehiculos');
+    await acceptCookies(page);
+
+    await expect(page.locator('h1')).toContainText(/Apertura de vehículos/i);
+    await expect(page.getByRole('heading', { name: 'Apertura de coches sin romper cristales' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Preguntas frecuentes' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /duplicado de llaves de coche/i }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /Getafe/i }).first()).toBeVisible();
+
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+
+    const faqHeadings = page.locator('h2:has-text("Preguntas frecuentes") ~ div h3');
+    await expect(faqHeadings).toHaveCount(4);
+
+    const faqLd = page.locator('script[type="application/ld+json"]');
+    const ldTexts = await faqLd.allTextContents();
+    expect(ldTexts.some((t) => t.includes('FAQPage'))).toBeTruthy();
+
+    await expectNoSeriousAxe(page);
+  });
 });

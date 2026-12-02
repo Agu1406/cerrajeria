@@ -3,12 +3,13 @@ import { siteConfig } from '../../config/site';
 
 /** Misma cifra que `precioAperturaDesde`, formato EN (€90). */
 const precioEn = `€${siteConfig.precioAperturaDesde.replace(/\s*€\s*/g, '')}`;
+const tel = siteConfig.telefono;
 
 export const homeCopyEn: HomeCopy = {
   locale: 'en',
   seo: {
-    title: 'Emergency locksmith Madrid 24h | Lockouts, doors & locks',
-    description: `Emergency locksmiths Madrid 24/7: non-destructive entry from ${precioEn} VAT incl. (any time, anywhere in the region). If forcing is needed, price agreed first; many jobs up to ~€200 VAT incl.`,
+    title: 'Emergency locksmith Madrid 24h | Base in Getafe',
+    description: `Emergency locksmith in Madrid and the south, based in Getafe. Non-destructive entry from ${precioEn} including VAT. Erickson answers 24/7. Call ${tel}.`,
   },
   breadcrumbHome: 'Home',
   dateLocale: 'en-GB',
@@ -20,7 +21,7 @@ export const homeCopyEn: HomeCopy = {
     {
       question: 'How long do you take to arrive?',
       answer:
-        'It depends on the area, but usually between 20 and 40 minutes within the Community of Madrid.',
+        'It depends on the area, but usually between 20 and 40 minutes within the Community of Madrid. In Getafe the usual arrival is 10 to 20 minutes from our base.',
     },
     {
       question: 'Do you always break the lock?',
@@ -41,22 +42,21 @@ export const homeCopyEn: HomeCopy = {
       answer: siteConfig.urgenciaPreciosFaqEn,
     },
   ],
-  heroTitle: 'Locksmiths in Madrid · 24h emergency service',
-  heroIntroHtml:
-    'We are <strong class="text-cream font-semibold">emergency locksmiths in Madrid</strong> available around the clock: <strong class="text-cream font-semibold">non-destructive door opening</strong> whenever possible, <strong class="text-cream font-semibold">lock and cylinder replacement</strong>, and fast help across the <strong class="text-cream font-semibold">Community of Madrid</strong>. Call us and a qualified locksmith will be on the way.',
+  heroTitle: 'Emergency locksmith 24h in Madrid and the south',
+  heroIntroHtml: `We are <strong class="text-cream font-semibold">locksmiths in Madrid</strong> based in Getafe. <strong class="text-cream font-semibold">Erickson</strong> answers around the clock. We do <strong class="text-cream font-semibold">non-destructive door opening</strong> from ${precioEn} including VAT, <strong class="text-cream font-semibold">lock replacement</strong>, and help in Villaverde, Valdemoro, Fuenlabrada, Parla and the whole Community. No call centres: you speak with the locksmith.`,
   ctaCall: 'Call now',
   ctaWhatsApp: 'WhatsApp',
-  ctaSub: 'Immediate response · 24 hours · Every day of the year',
+  ctaSub: 'Immediate help, 24 hours, every day of the year.',
   bullets: [
-    `Non-destructive entry from ${precioEn} VAT incl. (forcing only if needed; many jobs up to ~€200 VAT incl.)`,
-    'Armoured and security door opening',
-    'Lock, cylinder or barrel change (broken lock or lost keys)',
-    'Vehicle opening without unnecessary damage',
-    'Tilt-and-turn and parallel-tilt window repairs',
+    `Non-destructive entry from ${precioEn} including VAT. If forcing is needed, we agree the price first. Many of those jobs are up to around €200 including VAT.`,
+    'Armoured and security door opening.',
+    'Lock, cylinder or barrel change after breakage or lost keys.',
+    'Vehicle opening without unnecessary damage.',
+    'Tilt-and-turn and parallel-tilt window repairs.',
   ],
   areasTitle: 'Areas we cover',
   areasIntroHtml:
-    'We work across the city of Madrid and surrounding municipalities. Below are some of the areas we visit most often. Area pages are in Spanish; you can still call or WhatsApp in English.',
+    'Our base is in <a href="/cerrajero-urgente-24h/getafe" hreflang="es" class="text-gold-ink underline decoration-gold/60 hover:decoration-gold">Getafe</a>. We also cover Villaverde, Valdemoro, Fuenlabrada, Parla, Leganés and Madrid city. Area pages are in Spanish; you can still call or WhatsApp in English.',
   barrioLinkSuffix: '24h locksmith',
   baseAreaSuffix: 'Base · 10 to 20 min',
   areasSeeAll: 'Full area list',
@@ -75,6 +75,7 @@ export const homeCopyEn: HomeCopy = {
     ratingSubFallback: 'Based on real customer feedback.',
     ratingSubCount: '{count} Google reviews',
   },
+  ratingOutOf5: 'out of 5',
   reviews: {
     title: 'What our customers say',
     noteHtml:
@@ -95,16 +96,16 @@ export const homeCopyEn: HomeCopy = {
       'When you need a locksmith, you rarely have time to spare. We focus on arriving fast, opening without damage when it is safe to do so, and explaining the price before we start work.',
     cards: [
       {
-        title: 'Clear pricing',
-        body: `Non-destructive entry from ${precioEn} VAT incl.; if forcing is needed, we agree the price first (many jobs up to around €200 VAT incl.).`,
+        title: 'Direct contact with Erickson',
+        body: 'No call centres: when you call, you speak with the locksmith. An indicative price by phone and confirmation on site before we act.',
       },
       {
-        title: 'Training and tools',
-        body: 'Up-to-date methods and specialist tools to reduce damage and waiting time.',
+        title: 'Clear pricing',
+        body: `Non-destructive entry starts from ${precioEn} including VAT. If forcing is needed, we tell you first and agree the price. Many of those jobs are up to around €200 including VAT.`,
       },
       {
         title: 'Real coverage in Madrid',
-        body: 'We travel across the Community of Madrid, including areas such as Getafe, Las Rozas, Pinto and Leganés.',
+        body: 'We travel across the Community of Madrid, with a base in Getafe and priority for Villaverde, Valdemoro, Fuenlabrada and Parla.',
       },
     ],
   },
@@ -113,7 +114,7 @@ export const homeCopyEn: HomeCopy = {
     {
       q: 'How long do you take to arrive?',
       aHtml:
-        'It depends on the area, but usually between 20 and 40 minutes within the Community of Madrid.',
+        'It depends on the area, but usually between 20 and 40 minutes within the Community of Madrid. In Getafe the usual arrival is 10 to 20 minutes from our base.',
     },
     {
       q: 'Do you always break the lock?',
@@ -139,7 +140,7 @@ export const homeCopyEn: HomeCopy = {
     introHtml:
       'These are some of the jobs we carry out most often. Full service descriptions are on our Spanish site; we provide the same work for English-speaking customers.',
     footerHtml:
-      '<a href="/servicios" hreflang="es" class="text-gold-ink underline decoration-gold/60 hover:decoration-gold">Full list of locksmith services (Spanish)</a>',
+      '<a href="/servicios" hreflang="es" class="text-gold-ink underline">Full list of locksmith services (Spanish)</a>',
     linkSuffix: 'View service',
   },
   works: {
@@ -163,7 +164,7 @@ export const homeCopyEn: HomeCopy = {
   zonesSection: {
     title: 'Areas in Madrid where we work',
     bodyHtml:
-      'We cover the <strong>21 districts of Madrid</strong> (Centro, Salamanca, Chamberí, Retiro, Chamartín, Tetuán, Latina, Carabanchel, Usera, Vallecas, Moratalaz, Ciudad Lineal, Hortaleza, Villaverde, Vicálvaro, San Blas-Canillejas, Barajas, and more) and <strong>municipalities</strong> such as Getafe, Leganés, Móstoles, Fuenlabrada, Alcalá de Henares, Las Rozas and Pinto. Each area has a dedicated page with local information.',
+      'We cover the <strong>21 districts of Madrid</strong> and southern municipalities such as Getafe, Leganés, Móstoles, Fuenlabrada and Parla. Each area has a dedicated page in Spanish with local information.',
     linkText: 'Browse all areas (Spanish)',
     linkHref: '/cerrajero-urgente-24h',
   },

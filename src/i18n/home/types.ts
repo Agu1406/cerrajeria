@@ -45,6 +45,8 @@ export type HomeCopy = {
   };
   /** Sufijo del enlace a la base operativa en la lista de zonas. */
   baseAreaSuffix: string;
+  /** Texto tras la nota media, p. ej. "de 5" / "out of 5". */
+  ratingOutOf5: string;
 
   reviews: {
     title: string;

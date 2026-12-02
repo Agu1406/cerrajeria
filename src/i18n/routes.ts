@@ -4,6 +4,9 @@ import { DEFAULT_LOCALE, LOCALES, LOCALE_TO_HREFLANG } from './config';
 /**
  * Tabla de rutas equivalentes por idioma. Al añadir una página traducida,
  * declara aquí el pathname por locale (vacío en un idioma = esa versión no existe).
+ *
+ * Thin EN a propósito: solo existe la home (`/en`). Servicios, barrios, blog y
+ * legales viven en español; la home EN enlaza con hreflang="es" hacia esas URLs.
  */
 export const ROUTES = {
   home: {

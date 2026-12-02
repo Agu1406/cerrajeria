@@ -123,6 +123,6 @@ Fuente: `.cursor/skills/seo-geo-aeo/prompts.md`.
 5. Verticales prioritarias duplicado/antiokupas — **lote 4 hecho (2026-12-02):** hubs + plantillas barrio (meta skill, FAQ 4 Q visible↔schema, sort prioritarios, underline), prosa 2A sin en-dash en 9×2 MD (Getafe ya hecho). Smoke: `npm run test:e2e:verticales`.
 6. Blog (Getafe/sur); legales/contacto/derechos (prosa/a11y, sin bandas premium) — **lote 5 hecho (2026-12-02):** hub/plantilla blog (meta, breadcrumb, CTA), 3 posts Getafe + Carabanchel, legales underline + meta, crumb contacto/derechos. Smoke: `npm run test:e2e:blog-legal`.
 7. Barrios noindex: compliance ligera; noindex intacto — **lote 6 hecho (2026-12-02):** helpers meta skill, underline urgente genérico, en-dash→«a» en 99 MD noindex, FAQ schema sigue OFF. Smoke: `npm run test:e2e:noindex`.
-8. `/en` al final — pendiente.
+8. `/en` al final — **lote 7 hecho (2026-12-02):** home EN al nivel hub ES (prosa Getafe/Erickson, meta skill, FAQ 5 Q, enlace Getafe hreflang). Thin site: solo `/en`; resto en ES. Smoke: `npm run test:e2e:en`.
 
-Cada URL: esta checklist en sí/no + evidencia. No «casi».
+**Fase C virus:** cerrada (ítems 1–8). Cada URL: checklist en sí/no + evidencia. No «casi».

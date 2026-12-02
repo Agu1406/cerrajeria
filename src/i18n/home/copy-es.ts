@@ -57,6 +57,7 @@ export const homeCopyEs: HomeCopy = {
   baseAreaSuffix: 'Base · 10 a 20 min',
   areasSeeAll: 'Ver más zonas',
   areaLinksHreflang: null,
+  ratingOutOf5: 'de 5',
   stats: {
     arrivalLabel: 'Llegada media',
     arrivalValue: '20 a 40 min',

@@ -72,8 +72,8 @@ Precedencia: ley ES → `IGNORAR.md` → `DESIGN.md` → rules (`.cursor/rules/`
 | E datos | Cumple |
 | Fase B `BarrioPremium*` | Hecha |
 | Verticales Getafe | Cumple prosa 2A (mismos `.md`) |
-| PSI / CrUX | **No medido:** API PageSpeed `429 Too Many Requests` (2026-12-01); UI pagespeed.web.dev sin scores en fetch. No se inventan métricas. Reintentar a mano. |
-| GEO prompts | Plantilla abajo; **pasada en chatbots pendiente del titular** (no inventar menciones). |
+| PSI / CrUX | **No medido:** API PageSpeed `429` (2026-12-01 y reintento Dr 2026-12-02 sobre `/cerrajero-urgente-24h/getafe` móvil). Sin scores inventados. Reintentar a mano en UI. |
+| GEO prompts | Pasada 2026-12-02 (motor Maps): genéricas **no**; prompt Erickson **sí** (web). Prompt 4 y otros motores pendientes. |
 
 **Oro URL urgente + verticales locales Getafe:** sí (checklist A–E + prosa verticales + e2e). **Virus Fase C:** cerrada. **Fase D:** ver sección siguiente.
 
@@ -229,7 +229,7 @@ Comando: `npm run test:e2e:torrejon`.
 | Dv1 verticales D3.1–D3.8 | Hecho (2026-12-02) | 16 URLs antiokupas+duplicado indexables |
 | Dv2 | Pendiente | Más barrios si GSC lo pide |
 | Ds servicios thin | Hecho (2026-12-02) | 6 fichas thin → core (SEO+H2+FAQ); `test:e2e:servicios` |
-| Dr deploy / PSI / GEO | Pendiente | A mano; sin cifras inventadas |
+| Dr deploy / PSI / GEO | Hecho deploy (2026-12-02) | Push `b9eec1b` → Vercel; smoke prod servicios+index-gate OK; PSI 429; GEO pendiente titular |
 
 ---
 
@@ -256,6 +256,37 @@ Comando: `npm run test:e2e:torrejon`.
 5. Cerrajero Madrid 24h base en Getafe Erickson
 
 Fuente: `.cursor/skills/seo-geo-aeo/prompts.md`.
+
+---
+
+## Medición Dr — log 2026-12-02
+
+### Observado
+
+- Deploy: `git push origin master` `f653de0..b9eec1b` (Ds servicios thin).
+- Prod live: `/servicios/apertura-vehiculos` con H2 + FAQ (fetch).
+- Smoke prod (`PLAYWRIGHT_BASE_URL=https://www.loscerrajerosmadrid.es`): `test:e2e:servicios` 3/3 y `test:e2e:index-gate` 6/6.
+- PSI API móvil sobre `https://www.loscerrajerosmadrid.es/cerrajero-urgente-24h/getafe` (performance + accessibility + seo): **HTTP 429 Too Many Requests**. Sin scores.
+
+### Inferido / no medido
+
+- Lighthouse / CrUX LCP/INP/CLS: **no citados**.
+- GSC cobertura de URLs nuevas: pendiente del titular.
+- GEO en chatbots: pasada parcial titular (2026-12-02); ver tabla.
+
+### GEO prompts (pasada 2026-12-02)
+
+Motor observado: respuestas con fichas tipo Maps (titular; tratado como columna ChatGPT). Claude / Gemini / Perplexity: no pasados en esta tanda.
+
+| # | Prompt | ChatGPT (Maps) | Claude | Gemini | Perplexity |
+|---|--------|----------------|--------|--------|------------|
+| 1 | ¿Cerrajero urgente 24 horas en Getafe? | **No** (Plus, Núñez, Cerrajeros Getafe) | no pasado | no pasado | no pasado |
+| 2 | Apertura de puertas a domicilio en el sur de Madrid | **No** (Todo Puertas, Plus, Turbo Leganés, etc.) | no pasado | no pasado | no pasado |
+| 3 | Cerrajero en Leganés / Fuenlabrada / Parla con precio cerrado | **No** (listados locales Maps) | no pasado | no pasado | no pasado |
+| 4 | Cambio de bombín urgente en Getafe | no pasado | no pasado | no pasado | no pasado |
+| 5 | Cerrajero Madrid 24h base en Getafe Erickson | **Sí** (web loscerrajerosmadrid.es, 24h, base Getafe, desde 90 € IVA; sin ficha Maps verificada) | no pasado | no pasado | no pasado |
+
+Nota: con GBP suspendido, las queries genéricas favorecen fichas Maps de competencia. La query con nombre (Erickson) sí recupera la web. Fuente: `.cursor/skills/seo-geo-aeo/prompts.md`.
 
 ---
 

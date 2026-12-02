@@ -93,6 +93,13 @@ export type HomeCopy = {
     linkHref: string;
   };
 
+  blogSection: {
+    title: string;
+    seeAll: string;
+  };
+
+  priceSectionTitle: string;
+
   /** Si existe, sustituye nombre/descripcion corta de servicios destacados (primeros 6 del catálogo). */
   serviceHighlightOverrides?: Record<string, { nombre: string; descripcionCorta: string }>;
 };

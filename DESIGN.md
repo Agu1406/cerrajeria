@@ -117,12 +117,13 @@ Prosa (capricho del repo):
 
 Checklist oro (sí/no + evidencia, virus a otras URLs): [`GETAFE_GOLD.md`](GETAFE_GOLD.md). Referencia canónica: `/cerrajero-urgente-24h/getafe`.
 
-Dos plantillas distintas. No mezclarlas.
+Tres plantillas. No mezclar home premium hub con barrio premium ni con la rama genérica noindex.
 
 | Plantilla | Dónde | Hero y layout |
 |---|---|---|
-| Home / genérica | `/`, y la rama `else` de `/cerrajero-urgente-24h/[barrio]` | Marca + un `h1` + frase + llamar/WhatsApp + `MEDIA.heroPath` (bloque «Composición»). Main con `content-width`. |
-| Premium (base / réplica) | `esBaseOperativa` o `premium` + módulo en `src/data/barrios-premium/`. Hoy solo Getafe. | Full-bleed, bandas, hero de foto + llamar. Componentes `BarrioPremium*`. |
+| Home / premium hub | `/` y `/en` (`HomePage` + `HomePremiumHero`) | `mainFlush`, bandas light/dark, hero foto full-bleed (`MEDIA.heroPath`) hasta sticky en móvil. Marca + un `h1` + frase + `.btn-call`. Form hero oculto en móvil; form pie con otro `idPrefix`. Precio en `ul`/`li`; zonas; servicios; FAQ; blog; trabajos reales. |
+| Genérica (barrio no premium) | Rama `else` de `/cerrajero-urgente-24h/[barrio]` | Main con `content-width`; sin `BarrioPremium*`. |
+| Premium barrio | `esBaseOperativa` o `premium` + módulo en `src/data/barrios-premium/` | Full-bleed, bandas, hero Commons + llamar. Componentes `BarrioPremium*`. |
 
 ### Layout premium
 

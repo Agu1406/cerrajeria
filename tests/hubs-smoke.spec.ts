@@ -13,12 +13,13 @@ async function acceptCookies(page: import('@playwright/test').Page) {
 }
 
 test.describe('Hubs smoke', () => {
-  test('home: H1, FAQ visible alineada y axe', async ({ page }) => {
+  test('home: H1 premium, FAQ visible alineada y axe', async ({ page }) => {
     await page.goto('/');
     await acceptCookies(page);
 
-    const h1 = page.locator('h1');
+    const h1 = page.locator('.barrio-premium-hero-copy h1');
     await expect(h1).toContainText(/Cerrajero urgente/i);
+    await expect(page.locator('.barrio-premium-page')).toBeVisible();
 
     const faqSummary = page.locator('.faq-item summary');
     await expect(faqSummary).toHaveCount(5);

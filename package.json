@@ -22,6 +22,7 @@
     "test:e2e:rivas": "playwright test tests/rivas-vaciamadrid-smoke.spec.ts",
     "test:e2e:torrejon": "playwright test tests/torrejon-de-ardoz-smoke.spec.ts",
     "test:e2e:hubs": "playwright test tests/hubs-smoke.spec.ts",
+    "test:e2e:home": "playwright test tests/home-premium-smoke.spec.ts",
     "test:e2e:servicios": "playwright test tests/servicios-smoke.spec.ts",
     "test:e2e:verticales": "playwright test tests/verticales-smoke.spec.ts",
     "test:e2e:blog-legal": "playwright test tests/blog-legal-smoke.spec.ts",

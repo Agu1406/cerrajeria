@@ -230,6 +230,7 @@ Comando: `npm run test:e2e:torrejon`.
 | Dv2 | Pendiente | Más barrios si GSC lo pide |
 | Ds servicios thin | Hecho (2026-12-02) | 6 fichas thin → core (SEO+H2+FAQ); `test:e2e:servicios` |
 | Dr deploy / PSI / GEO | Hecho deploy (2026-12-02) | Push `b9eec1b` → Vercel; smoke prod servicios+index-gate OK; PSI 429; GEO pendiente titular |
+| Home premium hub | Hecho (2026-12-02) | `/` + `/en`: mainFlush + `HomePremiumHero`; blog; precio `ul`; `test:e2e:home` |
 
 ---
 

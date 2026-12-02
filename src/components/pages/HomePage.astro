@@ -2,14 +2,15 @@
 import Layout from '../Layout.astro';
 import ContactForm from '../ContactForm.astro';
 import Icon from '../Icon.astro';
+import HomePremiumHero from '../HomePremiumHero.astro';
 import { MEDIA, siteConfig } from '../../config/site';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Locale } from '../../i18n/config';
 import { getHreflangAlternatesForRoute, pathForRoute } from '../../i18n/routes';
 import { HOME_FEATURED_BARRIO_SLUGS } from '../../i18n/home/constants';
 import { buildHomeFaqSchema } from '../../i18n/home/schema';
-import { getHomeCopy, getHomeFeaturedServicios, HOME_STATS_ICONS } from '../../i18n/home/index';
-import { WHATSAPP_PREFILL } from '../../i18n/ui';
+import { getHomeCopy, getHomeFeaturedServicios } from '../../i18n/home/index';
+
 interface Props {
   locale: Locale;
 }
@@ -18,9 +19,6 @@ const { locale } = Astro.props;
 
 const copy = getHomeCopy(locale);
 const brand = siteConfig.nombreComercial;
-const whatsappHref = WHATSAPP_PREFILL[locale]
-  ? `${siteConfig.whatsappUrl}?text=${encodeURIComponent(WHATSAPP_PREFILL[locale])}`
-  : siteConfig.whatsappUrl;
 const whyTitle = copy.why.title.replace(/\{brand\}/g, brand);
 const servicesTitle = copy.servicesSection.title.replace(/\{brand\}/g, brand);
 
@@ -28,6 +26,10 @@ const allBarrios = await getCollection('barrios');
 const barriosDestacados: CollectionEntry<'barrios'>[] = HOME_FEATURED_BARRIO_SLUGS.map((slug) =>
   allBarrios.find((b) => b.slug === slug)
 ).filter((e): e is CollectionEntry<'barrios'> => Boolean(e));
+
+const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 3);
 
 const reseñas = siteConfig.reseñas;
 const showReseñas = reseñas && reseñas.totalResenas > 0;
@@ -37,6 +39,7 @@ const featuredServicios = getHomeFeaturedServicios(copy);
 
 const homePath = pathForRoute('home', locale);
 const hreflangAlternates = getHreflangAlternatesForRoute(siteConfig.baseUrl, 'home');
+const breadcrumb = [{ name: copy.breadcrumbHome, path: homePath }];
 
 const ratingAria =
   showReseñas && reseñas
@@ -55,6 +58,13 @@ const workPairs = MEDIA.workPairs
     return { ...pair, ...item };
   })
   .filter((p): p is (typeof MEDIA.workPairs)[number] & (typeof copy.works.items)[string] => Boolean(p));
+
+const priceFacts = [
+  `${copy.stats.priceLabel}: ${copy.stats.priceValue}. ${copy.stats.priceSub}`,
+  `${copy.stats.arrivalLabel}: ${copy.stats.arrivalValue}. ${copy.stats.arrivalSub}`,
+  `${copy.stats.availLabel}: ${copy.stats.availValue}. ${copy.stats.availSub}`,
+  ...copy.bullets,
+];
 ---
 
 <Layout
@@ -62,325 +72,292 @@ const workPairs = MEDIA.workPairs
   title={copy.seo.title}
   description={copy.seo.description}
   hreflangAlternates={hreflangAlternates}
-  breadcrumb={[{ name: copy.breadcrumbHome, path: homePath }]}
+  breadcrumb={breadcrumb}
+  mainFlush={true}
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
-  <section class="home-hero -mx-4 grid lg:mx-0 lg:min-h-[min(70vh,42rem)] lg:grid-cols-2 lg:items-stretch lg:gap-8">
-    <div class="order-2 flex flex-col justify-center gap-5 px-4 py-8 lg:order-1 lg:px-0 lg:py-6">
-      <p class="brand-lockup font-display font-bold tracking-tight text-cream">
-        {brand}
-      </p>
-      <h1 class="font-display font-bold tracking-tight text-cream">
-        {copy.heroTitle}
-      </h1>
-      <span class="hero-rule" data-hero-rule aria-hidden="true"></span>
-      <p class="text-cream" set:html={copy.heroIntroHtml} />
-      <div class="flex flex-wrap items-center gap-3">
-        <a href={siteConfig.telefonoHref} class="btn-call">
+  <div class="barrio-premium-page">
+    <HomePremiumHero
+      locale={copy.locale}
+      brand={brand}
+      h1={copy.heroTitle}
+      phrase={copy.ctaSub}
+      ctaCall={copy.ctaCall}
+      heroAlt={copy.heroImageAlt}
+      breadcrumb={breadcrumb}
+      formTitle={copy.contactForm.title}
+      formSubtitle={copy.contactForm.subtitle}
+    />
+
+    <section class="section-light barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4">
+        <h2 class="font-semibold tracking-tight">{copy.block24h.title}</h2>
+        <p class="text-cream" set:html={copy.block24h.bodyHtml} />
+        <p class="text-cream" set:html={copy.heroIntroHtml} />
+        <figure class="overflow-hidden">
+          <img
+            src="/images/apertura-puerta-blindada.webp"
+            alt={workPhotoAlt}
+            class="h-full w-full object-cover"
+            width="1200"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
           {copy.ctaCall} · {siteConfig.telefono}
         </a>
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-quiet"
-        >
-          {copy.ctaWhatsApp}
-        </a>
-        <p class="w-full text-cream sm:w-auto">
-          {copy.ctaSub}
-        </p>
       </div>
-    </div>
-    <figure class="home-hero-media order-1 relative min-h-[16rem] overflow-hidden lg:order-2 lg:min-h-full">
-      <picture>
-        <source media="(max-width: 768px)" srcset="/images/cerrajero-24h-madrid-hero-662w.webp" type="image/webp" />
-        <source
-          srcset={`${MEDIA.heroPath} 1536w`}
-          type="image/webp"
-          sizes="(max-width: 1023px) 100vw, min(520px, 45vw)"
-        />
-        <img
-          src={MEDIA.heroPath}
-          alt={copy.heroImageAlt}
-          class="h-full w-full object-cover lg:absolute lg:inset-0"
-          width="1200"
-          height="800"
-          fetchpriority="high"
-          sizes="(max-width: 1023px) 100vw, min(520px, 45vw)"
-        />
-      </picture>
-      <div class="hero-scrim pointer-events-none absolute inset-x-0 bottom-0 h-1/2 lg:hidden" aria-hidden="true"></div>
-    </figure>
-  </section>
+    </section>
 
-  {showReseñas && reseñas && (
-    <section class="section-cream reveal -mx-4 mt-10 space-y-6 px-4 py-10">
-      <div class="space-y-2">
-        <h2 class="font-semibold tracking-tight">
-          {copy.reviews.title}
-        </h2>
-        {copy.reviews.noteHtml ? (
-          <p class="text-cream-muted">{copy.reviews.noteHtml}</p>
-        ) : null}
-        <p class="flex flex-wrap items-baseline gap-x-3 gap-y-1" aria-label={ratingAria}>
-          <span class="font-display font-bold tracking-tight text-cream">
-            {reseñas.valoracionMedia} {copy.ratingOutOf5}
-          </span>
-          <span class="text-cream-muted">{ratingSub}</span>
-          {siteConfig.googleMapsUrl && (
-            <a
-              href={siteConfig.googleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-medium text-gold-ink hover:underline"
-            >
-              {copy.reviews.seeAllGoogle}
-            </a>
-          )}
+    <section class="section-dark barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4">
+        <h2 class="font-semibold tracking-tight">{copy.priceSectionTitle}</h2>
+        <ul class="space-y-3 text-cream">
+          {priceFacts.map((line) => (
+            <li>{line}</li>
+          ))}
+        </ul>
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          {copy.ctaCall} · {siteConfig.telefono}
+        </a>
+      </div>
+    </section>
+
+    {workPairs.length > 0 && (
+      <section class="section-light barrio-premium-fullbleed">
+        <div class="barrio-premium-fullbleed-inner space-y-4">
+          <h2 class="font-semibold tracking-tight">{copy.works.title}</h2>
+          <p class="text-cream-muted">{copy.works.intro}</p>
+          <ul class="grid gap-8 sm:grid-cols-2">
+            {workPairs.map((job) => (
+              <li class="space-y-3">
+                <p class="font-semibold text-cream">{job.caption}</p>
+                <div class="grid grid-cols-2 gap-2">
+                  <figure class="space-y-1">
+                    <img
+                      src={job.beforePath}
+                      alt={job.beforeAlt}
+                      class="aspect-[4/3] w-full bg-[var(--ink-soft)] object-cover object-center"
+                      width="600"
+                      height="450"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption class="font-medium text-cream-muted">{copy.works.beforeLabel}</figcaption>
+                  </figure>
+                  <figure class="space-y-1">
+                    <img
+                      src={job.afterPath}
+                      alt={job.afterAlt}
+                      class="aspect-[4/3] w-full bg-[var(--ink-soft)] object-cover object-center"
+                      width="600"
+                      height="450"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption class="font-medium text-cream-muted">{copy.works.afterLabel}</figcaption>
+                  </figure>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <section class="section-dark barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4">
+        <h2 class="font-semibold tracking-tight">{copy.zonesSection.title}</h2>
+        <p class="text-cream" set:html={copy.zonesSection.bodyHtml} />
+        <h3 class="font-semibold tracking-tight">{copy.areasTitle}</h3>
+        <ul class="grid max-w-xl">
+          {barriosDestacados.map((entry) => {
+            const esBase = entry.slug === siteConfig.baseBarrioSlug;
+            return (
+              <li>
+                <a
+                  href={`/cerrajero-urgente-24h/${entry.slug}`}
+                  {...(copy.areaLinksHreflang ? { hreflang: copy.areaLinksHreflang } : {})}
+                  class="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--line)] py-3 text-cream"
+                >
+                  <span class="font-semibold">
+                    {esBase && copy.locale === 'es' ? 'Cerrajero urgente Getafe' : entry.data.nombre}
+                  </span>
+                  <span class="shrink-0 font-medium">
+                    {esBase ? copy.baseAreaSuffix : copy.barrioLinkSuffix}
+                    <span aria-hidden="true"> →</span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        <p>
+          <a
+            href={copy.zonesSection.linkHref}
+            {...(copy.areaLinksHreflang ? { hreflang: copy.areaLinksHreflang } : {})}
+            class="inline-flex min-h-11 items-center font-medium underline"
+          >
+            {copy.zonesSection.linkText}
+          </a>
         </p>
       </div>
-      {reseñas.reseñas?.length > 0 && (
-        <ul class="grid gap-6 sm:grid-cols-2">
-          {reseñas.reseñas.slice(0, 4).map((r) => (
-            <li
-              class="quote-rule"
-              {...(copy.locale === 'en' ? { lang: 'es' } : {})}
-            >
-              <div class="mb-3 flex items-baseline justify-between gap-3">
-                <span class="font-medium text-cream">{r.autor}</span>
-                <span class="shrink-0 text-cream-muted">{r.valoracion} {copy.ratingOutOf5}</span>
-              </div>
-              <p class="text-cream leading-relaxed">"{r.texto}"</p>
-              <time datetime={r.fecha} class="mt-3 block text-cream-muted">
-                {new Date(r.fecha).toLocaleDateString(copy.dateLocale, {
-                  day: 'numeric',
-                  month: 'long',
-                  year: 'numeric',
-                })}
-              </time>
+    </section>
+
+    <section class="section-light barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4 text-cream">
+        <h2 class="font-semibold tracking-tight">{whyTitle}</h2>
+        <p set:html={copy.why.leadHtml} />
+        <ul class="mt-2">
+          {copy.why.cards.map((card) => (
+            <li class="border-b border-[var(--line)] py-4">
+              <h3 class="font-semibold text-cream">{card.title}</h3>
+              <p class="mt-1 text-cream-muted">{card.body}</p>
             </li>
           ))}
         </ul>
-      )}
-    </section>
-  )}
-
-  <section class="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center">
-    <div class="space-y-3 text-cream">
-      <h2 class="font-semibold tracking-tight">
-        {copy.block24h.title}
-      </h2>
-      <p set:html={copy.block24h.bodyHtml} />
-    </div>
-    <figure class="overflow-hidden">
-      <img
-        src="/images/apertura-puerta-blindada.webp"
-        alt={workPhotoAlt}
-        class="h-full w-full object-cover"
-        width="1200"
-        height="800"
-        loading="lazy"
-        decoding="async"
-      />
-    </figure>
-  </section>
-
-  {workPairs.length > 0 && (
-    <section class="reveal mt-12 space-y-4">
-      <h2 class="font-semibold tracking-tight">{copy.works.title}</h2>
-      <p class="text-cream-muted">{copy.works.intro}</p>
-      <ul class="grid gap-8 sm:grid-cols-2">
-        {workPairs.map((job) => (
-          <li class="space-y-3">
-            <p class="font-semibold text-cream">{job.caption}</p>
-            <div class="grid grid-cols-2 gap-2">
-              <figure class="space-y-1">
-                <img
-                  src={job.beforePath}
-                  alt={job.beforeAlt}
-                  class="aspect-[4/3] w-full bg-[var(--ink-soft)] object-cover object-center"
-                  width="600"
-                  height="450"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <figcaption class="font-medium text-cream-muted">{copy.works.beforeLabel}</figcaption>
-              </figure>
-              <figure class="space-y-1">
-                <img
-                  src={job.afterPath}
-                  alt={job.afterAlt}
-                  class="aspect-[4/3] w-full bg-[var(--ink-soft)] object-cover object-center"
-                  width="600"
-                  height="450"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <figcaption class="font-medium text-cream-muted">{copy.works.afterLabel}</figcaption>
-              </figure>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
-
-  <section class="reveal mt-12 space-y-4">
-    <h2 class="font-semibold tracking-tight">
-      {copy.areasTitle}
-    </h2>
-    <p class="text-cream-muted" set:html={copy.areasIntroHtml} />
-    <ul class="grid max-w-xl">
-      {barriosDestacados.map((entry) => {
-        const esBase = entry.slug === siteConfig.baseBarrioSlug;
-        return (
-          <li>
-            <a
-              href={`/cerrajero-urgente-24h/${entry.slug}`}
-              {...(copy.areaLinksHreflang ? { hreflang: copy.areaLinksHreflang } : {})}
-              class="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--line)] py-3 text-cream"
-            >
-              <span class="font-semibold">
-                {esBase && copy.locale === 'es' ? 'Cerrajero urgente Getafe' : entry.data.nombre}
-              </span>
-              <span class="shrink-0 font-medium text-gold-ink">
-                {esBase ? copy.baseAreaSuffix : copy.barrioLinkSuffix}
-                <span aria-hidden="true"> →</span>
-              </span>
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-    <a
-      href="/cerrajero-urgente-24h"
-      {...(copy.areaLinksHreflang ? { hreflang: copy.areaLinksHreflang } : {})}
-      class="inline-flex min-h-11 items-center font-medium text-gold-ink hover:underline"
-    >
-      {copy.areasSeeAll}
-    </a>
-  </section>
-
-  <section class="section-cream reveal -mx-4 mt-12 space-y-4 px-4 py-10 text-cream">
-    <h2 class="font-semibold tracking-tight">
-      {whyTitle}
-    </h2>
-    <p set:html={copy.why.leadHtml} />
-    <ul class="mt-2">
-      {copy.why.cards.map((card) => (
-        <li class="border-b border-[var(--line)] py-4">
-          <h3 class="font-semibold text-cream">{card.title}</h3>
-          <p class="mt-1 text-cream-muted">{card.body}</p>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <ul class="mt-12 grid gap-2 text-cream sm:grid-cols-2">
-    {copy.bullets.map((line) => (
-      <li>{line}</li>
-    ))}
-  </ul>
-
-  <dl class="mt-10 grid gap-6 sm:grid-cols-2">
-    <div>
-      <dt class="flex items-center gap-2 text-cream-muted">
-        <Icon name={HOME_STATS_ICONS.arrival} size={18} class="shrink-0 text-gold-ink" />
-        {copy.stats.arrivalLabel}
-      </dt>
-      <dd>
-        <p class="font-display font-bold tracking-tight text-cream">{copy.stats.arrivalValue}</p>
-        <p class="mt-1 text-cream-muted">{copy.stats.arrivalSub}</p>
-      </dd>
-    </div>
-    <div>
-      <dt class="flex items-center gap-2 text-cream-muted">
-        <Icon name={HOME_STATS_ICONS.availability} size={18} class="shrink-0 text-gold-ink" />
-        {copy.stats.availLabel}
-      </dt>
-      <dd>
-        <p class="font-display font-bold tracking-tight text-cream">{copy.stats.availValue}</p>
-        <p class="mt-1 text-cream-muted">{copy.stats.availSub}</p>
-      </dd>
-    </div>
-    <div>
-      <dt class="flex items-center gap-2 text-cream-muted">
-        <Icon name={HOME_STATS_ICONS.price} size={18} class="shrink-0 text-gold-ink" />
-        {copy.stats.priceLabel}
-      </dt>
-      <dd>
-        <p class="font-display font-bold tracking-tight text-cream">{copy.stats.priceValue}</p>
-        <p class="mt-1 text-cream-muted">{copy.stats.priceSub}</p>
-      </dd>
-    </div>
-    {showReseñas && reseñas ? (
-      <div>
-        <dt class="flex items-center gap-2 text-cream-muted">
-          <Icon name={HOME_STATS_ICONS.rating} size={18} class="shrink-0 text-gold-ink" />
-          {copy.stats.ratingLabel}
-        </dt>
-        <dd>
-          <p class="font-display font-bold tracking-tight text-cream">
-            {reseñas.valoracionMedia} {copy.ratingOutOf5}
-          </p>
-          <p class="mt-1 text-cream-muted">{ratingSub}</p>
-        </dd>
       </div>
-    ) : null}
-  </dl>
+    </section>
 
-  <section class="reveal mt-12 space-y-3 text-cream">
-    <h2 class="font-semibold tracking-tight">
-      {copy.faqSectionTitle}
-    </h2>
-    <div class="faq-list">
-      {copy.faqItems.map((item) => (
-        <details class="faq-item">
-          <summary>{item.question}</summary>
-          <div class="faq-a">{item.answer}</div>
-        </details>
-      ))}
-    </div>
-  </section>
+    <section class="section-dark barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-3 text-cream">
+        <h2 class="font-semibold tracking-tight">{servicesTitle}</h2>
+        <p class="text-cream-muted" set:html={copy.servicesSection.introHtml} />
+        <ul class="grid">
+          {featuredServicios.map((servicio) => (
+            <li>
+              <a
+                href={`/servicios/${servicio.slug}`}
+                {...(copy.locale === 'en' ? { hreflang: 'es' } : {})}
+                class="flex min-h-11 items-start justify-between gap-3 border-b border-[var(--line)] py-3"
+              >
+                <span class="min-w-0">
+                  <span class="flex items-center gap-2 font-semibold">
+                    <Icon name={servicio.icon} size={22} class="shrink-0 text-gold-ink" />
+                    {servicio.nombre}
+                  </span>
+                  <span class="mt-1 block text-cream-muted">{servicio.descripcionCorta}</span>
+                </span>
+                <span class="shrink-0 pt-0.5 font-medium">
+                  {copy.servicesSection.linkSuffix}
+                  <span aria-hidden="true"> →</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="text-cream-muted" set:html={copy.servicesSection.footerHtml} />
+      </div>
+    </section>
 
-  <section class="section-cream reveal -mx-4 mt-12 space-y-3 px-4 py-10 text-cream">
-    <h2 class="font-semibold tracking-tight">
-      {servicesTitle}
-    </h2>
-    <p class="text-cream-muted" set:html={copy.servicesSection.introHtml} />
-    <ul class="grid">
-      {featuredServicios.map((servicio) => (
-        <li>
-          <a
-            href={`/servicios/${servicio.slug}`}
-            {...(copy.locale === 'en' ? { hreflang: 'es' } : {})}
-            class="flex min-h-11 items-start justify-between gap-3 border-b border-[var(--line)] py-3 text-cream"
-          >
-            <span class="min-w-0">
-              <span class="flex items-center gap-2 font-semibold">
-                <Icon name={servicio.icon} size={22} class="shrink-0 text-gold-ink" />
-                {servicio.nombre}
+    {showReseñas && reseñas && (
+      <section class="section-light barrio-premium-fullbleed">
+        <div class="barrio-premium-fullbleed-inner space-y-6">
+          <div class="space-y-2">
+            <h2 class="font-semibold tracking-tight">{copy.reviews.title}</h2>
+            {copy.reviews.noteHtml ? (
+              <p class="text-cream-muted">{copy.reviews.noteHtml}</p>
+            ) : null}
+            <p class="flex flex-wrap items-baseline gap-x-3 gap-y-1" aria-label={ratingAria}>
+              <span class="font-display font-bold tracking-tight text-cream">
+                {reseñas.valoracionMedia} {copy.ratingOutOf5}
               </span>
-              <span class="mt-1 block text-cream-muted">{servicio.descripcionCorta}</span>
-            </span>
-            <span class="shrink-0 pt-0.5 font-medium text-gold-ink">
-              {copy.servicesSection.linkSuffix}
-              <span aria-hidden="true"> →</span>
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
-    <p class="text-cream-muted" set:html={copy.servicesSection.footerHtml} />
-  </section>
+              <span class="text-cream-muted">{ratingSub}</span>
+              {siteConfig.googleMapsUrl && (
+                <a
+                  href={siteConfig.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-medium text-gold-ink underline"
+                >
+                  {copy.reviews.seeAllGoogle}
+                </a>
+              )}
+            </p>
+          </div>
+          {reseñas.reseñas?.length > 0 && (
+            <ul class="grid gap-6 sm:grid-cols-2">
+              {reseñas.reseñas.slice(0, 4).map((r) => (
+                <li
+                  class="quote-rule"
+                  {...(copy.locale === 'en' ? { lang: 'es' } : {})}
+                >
+                  <div class="mb-3 flex items-baseline justify-between gap-3">
+                    <span class="font-medium text-cream">{r.autor}</span>
+                    <span class="shrink-0 text-cream-muted">{r.valoracion} {copy.ratingOutOf5}</span>
+                  </div>
+                  <p class="text-cream leading-relaxed">"{r.texto}"</p>
+                  <time datetime={r.fecha} class="mt-3 block text-cream-muted">
+                    {new Date(r.fecha).toLocaleDateString(copy.dateLocale, {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                    })}
+                  </time>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+    )}
 
-  <section class="reveal mt-12 max-w-xl">
-    <ContactForm
-      locale={copy.locale}
-      title={copy.contactForm.title}
-      subtitle={copy.contactForm.subtitle}
-    />
-  </section>
+    <section class="section-light barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-3 text-cream">
+        <h2 class="font-semibold tracking-tight">{copy.faqSectionTitle}</h2>
+        <div class="faq-list">
+          {copy.faqItems.map((item) => (
+            <details class="faq-item">
+              <summary>{item.question}</summary>
+              <div class="faq-a">{item.answer}</div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {latestPosts.length > 0 && (
+      <section class="section-dark barrio-premium-fullbleed">
+        <div class="barrio-premium-fullbleed-inner space-y-3">
+          <h2 class="font-semibold tracking-tight">{copy.blogSection.title}</h2>
+          <ul class="space-y-2">
+            {latestPosts.map((post) => (
+              <li>
+                <a
+                  href={`/blog/${post.slug}`}
+                  {...(copy.locale === 'en' ? { hreflang: 'es' } : {})}
+                  class="underline"
+                >
+                  {post.data.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p>
+            <a
+              href="/blog"
+              {...(copy.locale === 'en' ? { hreflang: 'es' } : {})}
+              class="underline"
+            >
+              {copy.blogSection.seeAll}
+            </a>
+          </p>
+        </div>
+      </section>
+    )}
+
+    <section class="section-light barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner max-w-xl">
+        <ContactForm
+          locale={copy.locale}
+          idPrefix="home-footer"
+          title={copy.contactForm.title}
+          subtitle={copy.contactForm.subtitle}
+        />
+      </div>
+    </section>
+  </div>
 </Layout>

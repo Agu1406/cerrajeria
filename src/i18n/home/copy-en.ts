@@ -164,10 +164,15 @@ export const homeCopyEn: HomeCopy = {
   zonesSection: {
     title: 'Areas in Madrid where we work',
     bodyHtml:
-      'We cover the <strong>21 districts of Madrid</strong> and southern municipalities such as Getafe, Leganés, Móstoles, Fuenlabrada and Parla. Each area has a dedicated page in Spanish with local information.',
+      'Our base is in <strong>Getafe</strong> (<a href="/cerrajero-urgente-24h/getafe" hreflang="es" class="text-gold-ink underline">emergency locksmith Getafe 24h</a>). We also cover Villaverde, Valdemoro, Fuenlabrada, Parla, Leganés and the <strong>21 districts of Madrid city</strong>. Area pages are in Spanish; you can still call in English.',
     linkText: 'Browse all areas (Spanish)',
     linkHref: '/cerrajero-urgente-24h',
   },
+  blogSection: {
+    title: 'Latest blog posts',
+    seeAll: 'See all posts (Spanish)',
+  },
+  priceSectionTitle: 'Price and clear facts',
   serviceHighlightOverrides: {
     'apertura-puertas': {
       nombre: 'Door opening',

@@ -158,8 +158,13 @@ export const homeCopyEs: HomeCopy = {
   zonesSection: {
     title: 'Zonas de Madrid donde trabajamos',
     bodyHtml:
-      'Nuestra base está en <strong>Getafe</strong> (<a href="/cerrajero-urgente-24h/getafe" class="text-gold-ink underline decoration-gold/60 hover:decoration-gold">cerrajero urgente Getafe 24h</a>). También atendemos Villaverde, Valdemoro, Fuenlabrada, Parla, Leganés y los <strong>21 distritos de Madrid capital</strong>. Cada zona tiene su página con precio orientativo y teléfono de urgencias.',
+      'Nuestra base está en <strong>Getafe</strong> (<a href="/cerrajero-urgente-24h/getafe" class="text-gold-ink underline">cerrajero urgente Getafe 24h</a>). También atendemos Villaverde, Valdemoro, Fuenlabrada, Parla, Leganés y los <strong>21 distritos de Madrid capital</strong>. Cada zona tiene su página con precio orientativo y teléfono de urgencias.',
     linkText: 'Ver listado completo de barrios y distritos',
     linkHref: '/cerrajero-urgente-24h',
   },
+  blogSection: {
+    title: 'Últimas entradas del blog',
+    seeAll: 'Ver todo el blog',
+  },
+  priceSectionTitle: 'Precio y hechos claros',
 };

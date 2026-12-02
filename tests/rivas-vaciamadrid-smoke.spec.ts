@@ -46,7 +46,8 @@ test.describe('Rivas-Vaciamadrid premium smoke', () => {
     expect(metrics!.stickyHeight).toBeGreaterThanOrEqual(96);
     expect(metrics!.stickyHeight).toBeLessThanOrEqual(120);
 
-    await expect(page.locator('.barrio-premium-figure')).toHaveCount(4);
+    // 1 figura servicios + 4 zonas con fotoKey
+    await expect(page.locator('.barrio-premium-figure')).toHaveCount(5);
   });
 
   test('axe sin violaciones críticas en Rivas-Vaciamadrid', async ({ page }) => {

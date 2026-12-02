@@ -13,7 +13,7 @@ comoTrabajamos: >
   decidas; muchos clientes eligen cambio de cerradura en caso de pérdida de llaves, y en puertas internas
   la reconfiguración para usar otras llaves, lo que reduce costes con la misma calidad.
 faqLlegada: >
-  Normalmente estamos en tu domicilio de Las Rozas en unos 30–40 minutos. Si el tráfico en la A-6 es
+  Normalmente estamos en tu domicilio de Las Rozas en unos 30 a 40 minutos. Si el tráfico en la A-6 es
   denso, te avisamos con un tiempo estimado realista. Puedes enviar la dirección exacta por WhatsApp
   para que ajustemos la ruta.
 faqPrecio: >

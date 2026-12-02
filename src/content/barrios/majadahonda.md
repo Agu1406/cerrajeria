@@ -5,13 +5,13 @@ introExtra: >
   Atendemos cerraduras, bombines y puertas blindadas; en muchas urbanizaciones la cerrajería es de gama
   media-alta. La A-6 y la M-503 marcan nuestras rutas de acceso.
 llegadaTexto: >
-  A Majadahonda llegamos normalmente en 25–40 minutos desde que confirmamos el aviso. La A-6 puede
+  A Majadahonda llegamos normalmente en 25 a 40 minutos desde que confirmamos el aviso. La A-6 puede
   alargar el trayecto en hora punta; por la noche el desplazamiento suele acortarse.
 comoTrabajamos: >
   Cuando recibimos una llamada desde Majadahonda hacemos una valoración previa por teléfono: soluciones
   y rango de precio. Al llegar revisamos la puerta o cerradura, confirmamos el presupuesto y solo empezamos cuando tú lo aceptas.
 faqLlegada: >
-  Llegamos a cualquier zona de Majadahonda en unos 25–40 minutos desde que se confirma el aviso. En
+  Llegamos a cualquier zona de Majadahonda en unos 25 a 40 minutos desde que se confirma el aviso. En
   hora punta puede alargarse; te avisamos por teléfono.
 faqPrecio: >
   Antes de desplazarnos te explicamos el precio orientativo. Al ver la puerta confirmamos el importe

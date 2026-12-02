@@ -6,7 +6,7 @@ introExtra: >
   desgastados y bloques más recientes con puertas blindadas; te proponemos la solución que mejor encaje
   con tu vivienda y tu presupuesto.
 llegadaTexto: >
-  A Arganda llegamos normalmente en 30–45 minutos desde que confirmamos el aviso. La A-3 (salida 22) y la
+  A Arganda llegamos normalmente en 30 a 45 minutos desde que confirmamos el aviso. La A-3 (salida 22) y la
   M-300 son el acceso habitual; en hora punta el tramo desde la M-50 puede retrasar; por la noche el
   desplazamiento suele ser más ágil.
 comoTrabajamos: >
@@ -14,7 +14,7 @@ comoTrabajamos: >
   y rango de precio. En la visita revisamos puerta y cerradura, te damos el presupuesto definitivo y solo
   empezamos cuando tú das el visto bueno. Sin cargos ocultos.
 faqLlegada: >
-  Llegamos a Arganda (centro, El Mirador, Valderrivas, polígonos) en unos 30–45 minutos desde que se
+  Llegamos a Arganda (centro, El Mirador, Valderrivas, polígonos) en unos 30 a 45 minutos desde que se
   confirma el aviso. Si el tráfico puede retrasarnos, te avisamos por teléfono.
 faqPrecio: >
   Precio orientativo por teléfono; importe final al ver la cerradura in situ. Solo trabajamos con tu

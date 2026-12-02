@@ -196,7 +196,7 @@ const noindex = !isSurBarrioIndexable(entry.slug);
 
     <p class="mt-2 text-cream">
       Apertura sin romper desde {siteConfig.precioAperturaDesde} IVA incl.{' '}
-      <a href={siteConfig.telefonoHref} class="font-semibold text-gold-ink hover:underline">
+      <a href={siteConfig.telefonoHref} class="font-semibold text-gold-ink underline">
         {siteConfig.telefono}
       </a>
     </p>
@@ -206,7 +206,7 @@ const noindex = !isSurBarrioIndexable(entry.slug);
         <span aria-label={`Valoración: ${reseñas.valoracionMedia} de 5`}>{reseñas.valoracionMedia} de 5</span>
         {' '}· {reseñas.totalResenas} reseñas en Google
         {siteConfig.googleMapsUrl && (
-          <a href={siteConfig.googleMapsUrl} target="_blank" rel="noopener noreferrer" class="text-gold-ink hover:underline">Ver reseñas</a>
+          <a href={siteConfig.googleMapsUrl} target="_blank" rel="noopener noreferrer" class="text-gold-ink underline">Ver reseñas</a>
         )}
       </p>
     )}
@@ -319,7 +319,7 @@ const noindex = !isSurBarrioIndexable(entry.slug);
             <li>
               <a
                 href={`${basePath}/${other.slug}`}
-                class="text-cream hover:text-gold-ink hover:underline"
+                class="text-cream hover:text-gold-ink underline"
               >
                 Cerrajero 24h en {other.data.nombre}
               </a>
@@ -327,7 +327,7 @@ const noindex = !isSurBarrioIndexable(entry.slug);
           ))}
         </ul>
         <p class="text-cream-muted">
-          <a href={basePath} class="text-gold-ink hover:underline">Ver todas las zonas</a>
+          <a href={basePath} class="text-gold-ink underline">Ver todas las zonas</a>
         </p>
       </section>
     )}
@@ -342,7 +342,7 @@ const noindex = !isSurBarrioIndexable(entry.slug);
             <li>
               <a
                 href={`/blog/${post.slug}`}
-                class="text-cream hover:text-gold-ink hover:underline"
+                class="text-cream hover:text-gold-ink underline"
               >
                 {post.data.title}
               </a>
@@ -353,7 +353,7 @@ const noindex = !isSurBarrioIndexable(entry.slug);
           ))}
         </ul>
         <p class="mt-3 text-cream-muted">
-          <a href="/blog" class="text-gold-ink hover:underline">Ver todo el blog</a>
+          <a href="/blog" class="text-gold-ink underline">Ver todo el blog</a>
         </p>
       </section>
     )}

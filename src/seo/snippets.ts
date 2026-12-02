@@ -3,19 +3,30 @@ import { siteConfig } from '../config/site';
 const PRECIO = siteConfig.precioAperturaDesde;
 const TEL = siteConfig.telefono;
 
-/** Título orientado a CTR para landings de cerrajero urgente por zona (<60 caracteres). */
+function clampMetaTitle(candidates: string[]): string {
+  for (const candidate of candidates) {
+    if (candidate.length <= 60) return candidate;
+  }
+  const last = candidates[candidates.length - 1] ?? 'Cerrajero urgente 24h Madrid';
+  return last.slice(0, 60);
+}
+
+/** Título orientado a CTR para landings de cerrajero urgente por zona (~50–60 caracteres). */
 export function buildBarrioUrgenteTitle(nombre: string, slug?: string): string {
   if (slug === 'getafe') {
-    return `Cerrajero urgente Getafe 24h | Desde ${PRECIO.replace(' ', '')}`;
+    return `Cerrajero urgente Getafe 24h | Desde ${PRECIO.replace(/\s/g, '')}`;
   }
-  const withPrecio = `Cerrajero ${nombre} 24h · desde ${PRECIO}`;
-  if (withPrecio.length <= 60) return withPrecio;
-  return `Cerrajero 24h ${nombre} | Urgente · ${PRECIO}`;
+  return clampMetaTitle([
+    `Cerrajero ${nombre} 24h | Desde ${PRECIO.replace(/\s/g, '')}`,
+    `Cerrajero 24h ${nombre} | Urgente`,
+    `Cerrajero urgente ${nombre} | 24h`,
+    `Cerrajero 24h ${nombre}`,
+  ]);
 }
 
 /**
- * Meta description con precio, tiempo de llegada y teléfono (<160 caracteres).
- * @param llegadaCorta — ej. "15–25 min" (sin "desde Getafe"). Si no se pasa, 15-40 min genérico.
+ * Meta description con precio, tiempo de llegada y teléfono (~140–160 caracteres).
+ * @param llegadaCorta — ej. "15 a 25 min" (sin "desde Getafe"). Si no se pasa, 15 a 40 min genérico.
  */
 export function buildBarrioUrgenteDescription(
   nombre: string,
@@ -23,8 +34,10 @@ export function buildBarrioUrgenteDescription(
   llegadaCorta?: string
 ): string {
   if (slug === 'getafe') {
-    return `Cerrajero urgente en Getafe 24h. Erickson, base en Getafe, 10-20 min. Desde ${PRECIO.replace(' ', '')} IVA incl. Precio cerrado. ☎ ${TEL}.`;
+    return `Cerrajero urgente en Getafe las 24 horas. Base en Calle Progreso, llegada habitual de 10 a 20 minutos. Apertura desde ${PRECIO} con IVA incluido. Llama al ${TEL}.`;
   }
-  const llegada = llegadaCorta?.trim() || '15-40 min';
-  return `Cerrajero urgente en ${nombre} 24h. Apertura sin romper desde ${PRECIO} IVA incl. Llegamos en ${llegada}. Llama: ${TEL}.`;
+  const llegada = llegadaCorta?.trim().replace(/–/g, ' a ') || '15 a 40 min';
+  const base = `Cerrajero urgente en ${nombre} las 24 horas. Apertura sin romper desde ${PRECIO} con IVA incluido. Llegamos en ${llegada}. Precio cerrado. Llama al ${TEL}.`;
+  if (base.length <= 160) return base;
+  return `Cerrajero urgente en ${nombre} 24h. Apertura sin romper desde ${PRECIO} con IVA incluido. Llegada ${llegada}. Llama al ${TEL}.`;
 }

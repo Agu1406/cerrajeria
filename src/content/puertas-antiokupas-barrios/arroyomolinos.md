@@ -6,7 +6,7 @@ intro: >
   instalación de puertas de seguridad en portales y en chalets vacíos o en alquiler, y asesoramiento
   para disuadir intrusiones.
 llegadaTexto: >
-  A Arroyomolinos llegamos por lo general en 30–45 minutos desde que confirmamos la cita. La A-5 (salida 22),
+  A Arroyomolinos llegamos por lo general en 30 a 45 minutos desde que confirmamos la cita. La A-5 (salida 22),
   la R-5 y la M-50 influyen en el tiempo; en horario nocturno el trayecto suele ser más fluido. Te indicamos
   opciones y precios por teléfono antes del desplazamiento.
 actualizado: 2026-03-10

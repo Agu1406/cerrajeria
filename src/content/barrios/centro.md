@@ -14,7 +14,7 @@ comoTrabajamos: >
   puerta y cerradura, te damos el presupuesto definitivo y solo actuamos con tu aprobación explícita.
 faqLlegada: >
   En condiciones normales estamos en Sol, Palacio, Embajadores, Cortes, Justicia o Universidad en
-  12–22 minutos desde que confirmas. En hora punta el tiempo puede aumentar ligeramente.
+  12 a 22 minutos desde que confirmas. En hora punta el tiempo puede aumentar ligeramente.
 faqPrecio: >
   Indicamos un precio orientativo por teléfono. Tras ver la puerta in situ fijamos el importe final;
   solo trabajamos con tu acuerdo y sin cargos sorpresa al finalizar.

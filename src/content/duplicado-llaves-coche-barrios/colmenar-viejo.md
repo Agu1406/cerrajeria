@@ -6,7 +6,7 @@ intro: >
   sustitución tras pérdida; trabajamos con equipos para la mayoría de marcas y modelos. En la sierra
   norte el coche es imprescindible; nos adaptamos a tu horario.
 llegadaTexto: >
-  A Colmenar Viejo llegamos por lo general en 30–45 minutos desde que confirmamos la cita. La M-607
+  A Colmenar Viejo llegamos por lo general en 30 a 45 minutos desde que confirmamos la cita. La M-607
   y el tráfico de la sierra norte marcan el tiempo; en invierno, con nieve o hielo, puede alargarse.
   Te damos un presupuesto orientativo por teléfono antes de desplazarnos.
 actualizado: 2026-03-10

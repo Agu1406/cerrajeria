@@ -61,10 +61,30 @@ export function getAntiokupasHubSeo(telefono: string): VerticalPageSeo {
   };
 }
 
+function clampMetaTitle(candidates: string[]): string {
+  for (const candidate of candidates) {
+    if (candidate.length <= 60) return candidate;
+  }
+  return (candidates[candidates.length - 1] ?? 'Duplicado llaves coche Madrid').slice(0, 60);
+}
+
 export function getDuplicadoBarrioSeo(nombre: string, telefono: string): VerticalPageSeo {
+  const title = clampMetaTitle([
+    `Duplicado llaves coche en ${nombre} | Chip y mandos`,
+    `Duplicado llaves coche ${nombre} | Madrid`,
+    `Llaves de coche en ${nombre} | Duplicado`,
+    `Llaves coche ${nombre} | Duplicado`,
+  ]);
+  let description = `Copia de llaves de coche y mandos en ${nombre} y alrededores. Reserva o sustitución, presupuesto claro antes de actuar. Base en Getafe. Llama al ${telefono}.`;
+  if (description.length < 140) {
+    description = `Copia de llaves de coche y mandos a distancia en ${nombre} y alrededores. Reserva o sustitución, con presupuesto claro antes de actuar. Base en Getafe. Llama al ${telefono}.`;
+  }
+  if (description.length > 160) {
+    description = `Copia de llaves de coche y mandos en ${nombre}. Reserva o sustitución, presupuesto claro. Llama al ${telefono}.`;
+  }
   return {
-    title: `Duplicado llaves coche en ${nombre} | Chip y mandos`,
-    description: `Copia de llaves de coche y mandos en ${nombre} y alrededores. Reserva o sustitución, presupuesto claro antes de actuar. Llama al ${telefono}.`,
+    title,
+    description,
     faqs: [
       {
         q: '¿Hacéis llaves de coche con chip?',
@@ -87,9 +107,22 @@ export function getDuplicadoBarrioSeo(nombre: string, telefono: string): Vertica
 }
 
 export function getAntiokupasBarrioSeo(nombre: string, telefono: string): VerticalPageSeo {
+  const title = clampMetaTitle([
+    `Puertas antiokupas en ${nombre} | Refuerzo`,
+    `Puertas antiokupas ${nombre} | Madrid`,
+    `Antiokupas en ${nombre} | Refuerzo`,
+    `Antiokupas ${nombre} | Puertas`,
+  ]);
+  let description = `Instalación y refuerzo de puertas antiokupas en ${nombre} y alrededores. Viviendas y locales vacíos, presupuesto sin compromiso. Base en Getafe. Llama al ${telefono}.`;
+  if (description.length < 140) {
+    description = `Instalación y refuerzo de puertas antiokupas en ${nombre} y alrededores. Viviendas y locales vacíos, con presupuesto sin compromiso. Base en Getafe. Llama al ${telefono}.`;
+  }
+  if (description.length > 160) {
+    description = `Refuerzo de puertas antiokupas en ${nombre}. Viviendas y locales vacíos, presupuesto claro. Llama al ${telefono}.`;
+  }
   return {
-    title: `Puertas antiokupas en ${nombre} | Refuerzo`,
-    description: `Instalación y refuerzo de puertas antiokupas en ${nombre}. Viviendas y locales vacíos, presupuesto sin compromiso. Llama al ${telefono}.`,
+    title,
+    description,
     faqs: [
       {
         q: '¿Qué incluye una puerta antiokupa?',

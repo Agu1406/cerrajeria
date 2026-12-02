@@ -5,13 +5,13 @@ introExtra: >
   cerraduras, bombines y puertas blindadas de todo tipo. Atendemos el casco, Rivas Futura, Covibar y
   las zonas residenciales; la A-3 facilita el acceso desde Madrid.
 llegadaTexto: >
-  A Rivas-Vaciamadrid llegamos en general en 25–40 minutos desde la confirmación. La A-3 y la M-50
+  A Rivas-Vaciamadrid llegamos en general en 25 a 40 minutos desde la confirmación. La A-3 y la M-50
   pueden retrasar un poco en hora punta; de madrugada el trayecto suele ser más ágil.
 comoTrabajamos: >
   Primero valoramos por teléfono: opciones y rango de precio. En el portal revisamos puerta y cerradura,
   te damos el presupuesto definitivo y solo actuamos cuando tú lo apruebas.
 faqLlegada: >
-  Llegamos a cualquier zona de Rivas-Vaciamadrid en unos 25–40 minutos desde que se confirma el aviso.
+  Llegamos a cualquier zona de Rivas-Vaciamadrid en unos 25 a 40 minutos desde que se confirma el aviso.
   En hora punta puede alargarse; te avisamos por teléfono.
 faqPrecio: >
   Te damos un precio orientativo por teléfono. Al ver la cerradura in situ fijamos el importe final;

@@ -5,13 +5,13 @@ introExtra: >
   con cerraduras antiguas, bombines y puertas de todo tipo. Atendemos el casco y las zonas residenciales;
   la proximidad a Madrid permite tiempos de llegada contenidos.
 llegadaTexto: >
-  A Coslada llegamos normalmente en 20–35 minutos desde que confirmamos el aviso. La A-2 y la M-40
+  A Coslada llegamos normalmente en 20 a 35 minutos desde que confirmamos el aviso. La A-2 y la M-40
   pueden variar con el tráfico; en horario nocturno el tiempo suele reducirse.
 comoTrabajamos: >
   Al recibir tu llamada hacemos una valoración: soluciones posibles y rango de precio. En el lugar
   inspeccionamos puerta y cerradura, confirmamos el presupuesto contigo y solo empezamos con tu visto bueno.
 faqLlegada: >
-  Cubrimos todo Coslada en unos 20–35 minutos desde la confirmación. En hora punta puede alargarse
+  Cubrimos todo Coslada en unos 20 a 35 minutos desde la confirmación. En hora punta puede alargarse
   ligeramente; te avisamos por teléfono.
 faqPrecio: >
   Orientación de precio por teléfono; importe final cuando vemos la cerradura. Actuamos solo si estás

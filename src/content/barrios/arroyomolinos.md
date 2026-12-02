@@ -6,7 +6,7 @@ introExtra: >
   bombines modernos, pero también cerraduras estándar en viviendas de primera compra; revisamos cada
   caso y te proponemos apertura sin daños o cambio de cerradura según convenga.
 llegadaTexto: >
-  A Arroyomolinos llegamos por lo general en 30–45 minutos desde que confirmamos el aviso. La A-5 (salida
+  A Arroyomolinos llegamos por lo general en 30 a 45 minutos desde que confirmamos el aviso. La A-5 (salida
   22), la R-5 y la M-50 marcan el acceso; en hora punta el tramo final puede congestionarse; de madrugada
   el trayecto suele ser más fluido.
 comoTrabajamos: >
@@ -14,7 +14,7 @@ comoTrabajamos: >
   rango de precio. En la vivienda comprobamos la cerradura, confirmamos el presupuesto y solo comenzamos
   con tu aprobación. En adosados y urbanizaciones explicamos opciones para no dañar marcos ni acabados.
 faqLlegada: >
-  Tiempo medio de llegada a Arroyomolinos (casco, Castilleras, Zentinela, etc.): 30–45 minutos desde que
+  Tiempo medio de llegada a Arroyomolinos (casco, Castilleras, Zentinela, etc.): 30 a 45 minutos desde que
   se confirma el aviso. Si el tráfico puede retrasarnos, te avisamos por teléfono.
 faqPrecio: >
   Precio orientativo por teléfono; importe final al ver la cerradura. No hay cargos ocultos; trabajamos

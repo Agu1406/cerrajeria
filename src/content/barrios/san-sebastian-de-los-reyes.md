@@ -6,7 +6,7 @@ introExtra: >
   desgastados, y bloques y locales con puertas blindadas y sistemas modernos; te asesoramos según el
   tipo de puerta y tu prioridad (apertura rápida, refuerzo, cambio de bombín).
 llegadaTexto: >
-  A San Sebastián de los Reyes llegamos normalmente en 25–40 minutos desde que confirmamos el aviso. La A-1
+  A San Sebastián de los Reyes llegamos normalmente en 25 a 40 minutos desde que confirmamos el aviso. La A-1
   (salida 18) y la M-40 son el acceso habitual; por la noche el trayecto suele ser más rápido; en hora
   punta el tramo norte de la M-40 puede retrasar algo.
 comoTrabajamos: >
@@ -14,7 +14,7 @@ comoTrabajamos: >
   y rango de precio. En el lugar revisamos puerta y cerradura, confirmamos el presupuesto y solo empezamos
   cuando tú lo aceptas. En locales y oficinas coordinamos horarios si hace falta.
 faqLlegada: >
-  Llegamos a San Sebastián de los Reyes (casco, Dehesa Vieja, urbanizaciones, polígonos) en unos 25–40
+  Llegamos a San Sebastián de los Reyes (casco, Dehesa Vieja, urbanizaciones, polígonos) en unos 25 a 40
   minutos desde que se confirma el aviso. Si el tráfico puede retrasarnos, te avisamos por teléfono.
 faqPrecio: >
   Precio orientativo por teléfono; importe final al ver la cerradura. Si conviene cambiar bombín o

@@ -5,7 +5,7 @@ introExtra: >
   España y Castilla. Intervenimos en portales, comunidades y viviendas con cerraduras, bombines y
   puertas blindadas de todo tipo; también en edificios corporativos y locales del distrito.
 llegadaTexto: >
-  Hasta Chamartín el desplazamiento suele ser de 15–25 minutos desde que confirmamos. La zona de
+  Hasta Chamartín el desplazamiento suele ser de 15 a 25 minutos desde que confirmamos. La zona de
   Chamartín estación y Paseo de la Castellana puede retrasar un poco en hora punta; de madrugada
   llegamos antes.
 comoTrabajamos: >
@@ -13,7 +13,7 @@ comoTrabajamos: >
   confirmamos el presupuesto contigo y solo empezamos el trabajo cuando das el visto bueno.
 faqLlegada: >
   Llegamos a El Viso, Prosperidad, Ciudad Jardín, Hispanoamérica, Nueva España, Castilla y resto de
-  Chamartín en unos 15–25 minutos desde la confirmación; en horas punta puede ser algo más.
+  Chamartín en unos 15 a 25 minutos desde la confirmación; en horas punta puede ser algo más.
 faqPrecio: >
   Precio orientativo por teléfono; importe final confirmado en persona. Solo trabajamos si estás de
   acuerdo; no hay sorpresas en la factura al terminar.

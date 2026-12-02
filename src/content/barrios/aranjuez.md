@@ -14,7 +14,7 @@ comoTrabajamos: >
   cerradura y rango de precio aproximado. En el lugar revisamos, te damos el presupuesto definitivo y solo
   actuamos cuando tú lo aceptas. En edificios históricos priorizamos técnicas que respeten marcos y acabados.
 faqLlegada: >
-  Nuestro tiempo medio a Aranjuez (casco, La Montaña, Nuevo Aranjuez o urbanizaciones) es de 35–55 minutos
+  Nuestro tiempo medio a Aranjuez (casco, La Montaña, Nuevo Aranjuez o urbanizaciones) es de 35 a 55 minutos
   desde que se confirma el aviso. En hora punta o temporada alta puede alargarse; te avisamos por teléfono.
 faqPrecio: >
   Te indicamos un precio orientativo por teléfono y, al llegar, fijamos el importe final tras ver la cerradura.

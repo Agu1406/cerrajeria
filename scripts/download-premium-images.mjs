@@ -49,6 +49,8 @@ const FILES = [
   { local: 'Villa-de-vallecas-santa-eugenia.jpg', commonsFile: 'Madrid_-_Santa_Eugenia.jpg' },
   { local: 'Arganzuela-delicias.jpg', commonsFile: 'Paseo de las Delicias (Madrid) 01.jpg' },
   { local: 'Arganzuela-yeserias-acacias.jpg', commonsFile: 'Yeserías.jpg' },
+  { local: 'Coslada-ayuntamiento.jpg', commonsFile: 'Coslada - Ayuntamiento 3.jpg' },
+  { local: 'Coslada-estacion.jpg', commonsFile: 'Estación de Coslada.JPG' },
 ];
 
 function sleep(ms) {

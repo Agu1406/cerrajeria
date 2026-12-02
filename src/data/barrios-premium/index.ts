@@ -13,6 +13,7 @@ import { useraPremium } from './usera';
 import { latinaPremium } from './latina';
 import { villaDeVallecasPremium } from './villa-de-vallecas';
 import { arganzuelaPremium } from './arganzuela';
+import { cosladaPremium } from './coslada';
 import type { BarrioPremiumLocal } from './types';
 
 export type { BarrioPremiumLocal, PremiumFoto, PremiumCasoReal } from './types';
@@ -35,6 +36,7 @@ const registry: Record<string, BarrioPremiumLocal> = {
   [latinaPremium.slug]: latinaPremium,
   [villaDeVallecasPremium.slug]: villaDeVallecasPremium,
   [arganzuelaPremium.slug]: arganzuelaPremium,
+  [cosladaPremium.slug]: cosladaPremium,
 };
 
 /** Devuelve el módulo premium del slug o `undefined` si aún no existe. */

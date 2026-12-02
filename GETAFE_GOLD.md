@@ -108,7 +108,8 @@ Antes de poner `indexable: true` (sí/no + evidencia; no «casi»):
 | D3.3 Latina oro | Hecho (2026-12-02) | `premium: true`, `barrios-premium/latina.ts`, Commons×2 WebP; smoke `test:e2e:latina` |
 | D3.4 Villa de Vallecas oro | Hecho (2026-12-02) | `premium: true`, `barrios-premium/villa-de-vallecas.ts`; smoke `test:e2e:villa-de-vallecas` |
 | D3.5 Arganzuela oro | Hecho (2026-12-02) | `premium: true`, `barrios-premium/arganzuela.ts`; smoke `test:e2e:arganzuela` |
-| D3.6–D3.8 | Pendiente | Coslada → Torrejón |
+| D3.6 Coslada oro | Hecho (2026-12-02) | `premium: true`, `barrios-premium/coslada.ts`; smoke `test:e2e:coslada` |
+| D3.7–D3.8 | Pendiente | Rivas → Torrejón |
 
 ### D3.1 Alcorcón — checklist A–E (2026-12-02)
 
@@ -179,6 +180,20 @@ URL: `/cerrajero-urgente-24h/arganzuela`.
 | E datos | Cumple | precio/tel desde `data.ts` |
 
 Comando: `npm run test:e2e:arganzuela`.
+
+### D3.6 Coslada — checklist A–E (2026-12-02)
+
+URL: `/cerrajero-urgente-24h/coslada`.
+
+| Área | Estado | Evidencia |
+|------|--------|-----------|
+| A visual | Cumple | `BarrioPremium*`; Ayuntamiento (CC0 Zarateman) + Estación (CC BY-SA 4.0 Malopez 21) |
+| B prosa | Cumple | MD 2A + módulo Casco/Ciudad 70/Valleaguado / FAQ A-2 |
+| C SEO | Cumple | `indexable` + `premium`; meta skill; FAQ visible↔schema |
+| D legal/a11y | Cumple | axe en `test:e2e:coslada`; crédito Commons |
+| E datos | Cumple | precio/tel desde `data.ts` |
+
+Comando: `npm run test:e2e:coslada`.
 
 | Dv1/Dv2 verticales | Pendiente | Intro única por slug |
 | Ds servicios thin | Pendiente | Consolidar o prosa |

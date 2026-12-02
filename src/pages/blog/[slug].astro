@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../components/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
 import { siteConfig } from '../../config/site';
 import { getCollection } from 'astro:content';
 
@@ -17,10 +18,17 @@ const data = entry.data;
 const hasUpdatedDate =
   data.actualizado ? data.actualizado.getTime() !== data.pubDate.getTime() : false;
 
-const title = `${data.title} | ${siteConfig.nombreComercial}`;
+/** Title SEO = frontmatter (sin concatenar marca; el post controla el rango skill). */
+const title = data.title;
 const description = data.description;
 const ogImage = data.image ? `${siteConfig.baseUrl}${data.image}` : `${siteConfig.baseUrl}/images/cerrajero-24h-madrid-hero.webp`;
 const noindex = entry.slug === 'medir-visitas-web-google-tag-manager-ga4';
+
+const breadcrumb = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Blog', path: '/blog' },
+  { name: data.title, path: `/blog/${entry.slug}` },
+];
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -35,10 +43,11 @@ const articleSchema = {
 };
 ---
 
-<Layout {title} {description} ogImage={ogImage} {noindex}>
+<Layout {title} {description} ogImage={ogImage} breadcrumb={breadcrumb} {noindex}>
   {!noindex && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
   <article class="mx-auto max-w-3xl">
     <header class="mb-10 space-y-4">
+      <Breadcrumb items={breadcrumb} />
       <div class="text-cream-muted">
         <p>
           Publicado:{' '}
@@ -86,8 +95,16 @@ const articleSchema = {
       <Content />
     </div>
 
-    <footer class="mt-12 border-t border-[var(--line)] pt-6 text-cream-muted">
-      <a href="/blog" class="inline-flex items-center gap-1 text-gold-ink hover:underline">← Volver al blog</a>
+    <footer class="mt-12 space-y-3 border-t border-[var(--line)] pt-6 text-cream">
+      <p>
+        ¿Urgencia ahora?{' '}
+        <a href="/cerrajero-urgente-24h/getafe" class="text-gold-ink underline">Cerrajero en Getafe 24h</a>
+        {' '}·{' '}
+        <a href="/servicios" class="text-gold-ink underline">Servicios</a>
+        {' '}·{' '}
+        <a href={siteConfig.telefonoHref} class="text-gold-ink underline">{siteConfig.telefono}</a>
+      </p>
+      <a href="/blog" class="inline-flex items-center gap-1 text-gold-ink underline">Volver al blog</a>
     </footer>
   </article>
 </Layout>

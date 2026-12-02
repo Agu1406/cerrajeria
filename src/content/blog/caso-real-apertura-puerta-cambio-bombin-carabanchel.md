@@ -1,8 +1,8 @@
 ---
-title: "Caso real: apertura de puerta y cambio de bombín en Carabanchel"
-description: "Un cerrajero anterior no pudo abrir la puerta y dejó el bombín roto. Abrimos la vivienda, sustituimos bombín y escudo. Precio del servicio con mano de obra y material incluidos."
+title: "Apertura y cambio de bombín en Carabanchel"
+description: "Un cerrajero anterior dejó el bombín roto en Carabanchel. Abrimos la vivienda y sustituimos bombín y escudo por 240 € con IVA incluido."
 pubDate: 2026-03-07
-actualizado: 2026-03-07
+actualizado: 2026-12-02
 image: "/images/servicio-urgente-cerrajero-carabanchel-antes.webp"
 ---
 

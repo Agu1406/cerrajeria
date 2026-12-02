@@ -15,7 +15,8 @@
     "test:e2e:premium": "playwright test tests/getafe-smoke.spec.ts tests/villaverde-smoke.spec.ts",
     "test:e2e:hubs": "playwright test tests/hubs-smoke.spec.ts",
     "test:e2e:servicios": "playwright test tests/servicios-smoke.spec.ts",
-    "test:e2e:verticales": "playwright test tests/verticales-smoke.spec.ts"
+    "test:e2e:verticales": "playwright test tests/verticales-smoke.spec.ts",
+    "test:e2e:blog-legal": "playwright test tests/blog-legal-smoke.spec.ts"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",

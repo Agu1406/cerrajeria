@@ -1,11 +1,16 @@
 ﻿---
 import Layout from '../components/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { siteConfig } from '../config/site';
 
-const title = `Contacto | ${siteConfig.nombreComercial} – Cerrajeros 24h en ${siteConfig.ciudadPrincipal}`;
-const description =
-  `Contacta con ${siteConfig.nombreComercial} para urgencias de cerrajería 24 horas en ${siteConfig.ciudadPrincipal}. Teléfono directo, formulario de contacto y horario de atención.`;
+const title = 'Contacto cerrajeros 24h Madrid | Teléfono y formulario';
+const description = `Contacta con ${siteConfig.nombreComercial} para urgencias 24 horas en Madrid. Teléfono ${siteConfig.telefono}, formulario no urgente y base en Getafe.`;
+
+const breadcrumb = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Contacto', path: '/contacto' },
+];
 
 const direccion = siteConfig.direccion;
 const mapsHref = siteConfig.googleMapsUrl
@@ -16,9 +21,10 @@ const mapsHref = siteConfig.googleMapsUrl
 const showMapBlock = direccion || siteConfig.googleMapsUrl;
 ---
 
-<Layout {title} {description}>
+<Layout {title} {description} breadcrumb={breadcrumb}>
   <section class="grid gap-8 lg:grid-cols-[1.2fr_minmax(0,1fr)]">
     <div class="space-y-5">
+      <Breadcrumb items={breadcrumb} />
       <h1 class="font-extrabold tracking-tight">
         Contacto cerrajeros 24h en {siteConfig.ciudadPrincipal}
       </h1>
@@ -33,7 +39,7 @@ const showMapBlock = direccion || siteConfig.googleMapsUrl;
         </h2>
         <p>
           Teléfono directo:{' '}
-          <a href={siteConfig.telefonoHref} class="font-semibold text-gold-ink hover:underline">
+          <a href={siteConfig.telefonoHref} class="font-semibold text-gold-ink underline">
             {siteConfig.telefono}
           </a>
         </p>
@@ -59,7 +65,7 @@ const showMapBlock = direccion || siteConfig.googleMapsUrl;
                 href={mapsHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 font-semibold text-gold-ink hover:underline"
+                class="inline-flex items-center gap-1.5 font-semibold text-gold-ink underline"
               >
                 {siteConfig.googleMapsUrl ? 'Ver en Google Maps' : 'Cómo llegar (Google Maps)'}
               </a>
@@ -77,4 +83,3 @@ const showMapBlock = direccion || siteConfig.googleMapsUrl;
     </aside>
   </section>
 </Layout>
-

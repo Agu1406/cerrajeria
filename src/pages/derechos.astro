@@ -1,16 +1,23 @@
 ﻿---
 import Layout from '../components/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import RightsForm from '../components/RightsForm.astro';
 import { siteConfig } from '../config/site';
 import { flujoSupresion, legalRoutes, retention } from '../data/legal';
 
-const title = `Ejercer tus derechos | ${siteConfig.nombreComercial}`;
-const description = `Solicitud de acceso, rectificación, supresión y demás derechos sobre datos personales de ${siteConfig.nombreComercial}.`;
+const title = 'Ejercer tus derechos RGPD | Acceso y supresión';
+const description = `Solicita acceso, rectificación, supresión u otros derechos sobre tus datos en ${siteConfig.nombreComercial}. Formulario y plazos de conservación.`;
+
+const breadcrumb = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Derechos', path: '/derechos' },
+];
 ---
 
-<Layout {title} {description}>
+<Layout {title} {description} breadcrumb={breadcrumb}>
   <section class="space-y-6">
     <header class="space-y-2">
+      <Breadcrumb items={breadcrumb} />
       <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">
         Acceso y supresión de datos
       </h1>
@@ -20,7 +27,7 @@ const description = `Solicitud de acceso, rectificación, supresión y demás de
       </p>
       <p class="text-sm text-cream">
         El detalle del tratamiento está en la{' '}
-        <a href={legalRoutes.privacidad} class="text-gold-ink hover:underline">política de privacidad</a>.
+        <a href={legalRoutes.privacidad} class="text-gold-ink underline">política de privacidad</a>.
         También puedes escribir a {siteConfig.email} con el asunto «Ejercicio de derechos RGPD».
       </p>
     </header>

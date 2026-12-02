@@ -1,8 +1,8 @@
 ---
-title: "Caso real: portal atascado en Juan de la Cierva (Getafe)"
-description: "Cerradura de portal atascada un domingo en Juan de la Cierva. Ajuste de marco y lubricación el mismo día. 65 € IVA incl."
+title: "Portal atascado en Juan de la Cierva, Getafe"
+description: "Cerradura de portal atascada un domingo en Juan de la Cierva. Ajuste de marco y lubricación el mismo día por 65 € con IVA incluido."
 pubDate: 2026-11-22
-actualizado: 2026-11-22
+actualizado: 2026-12-02
 ---
 
 Un domingo en **Juan de la Cierva (Getafe)** los vecinos no podían entrar al edificio. Habían dejado la puerta abierta para no quedarse fuera, con el riesgo de acceso de no propietarios.

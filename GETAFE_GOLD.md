@@ -98,7 +98,7 @@ Antes de poner `indexable: true` (sí/no + evidencia; no «casi»):
 
 | Lote | Estado | Evidencia |
 |------|--------|-----------|
-| D0 Maps/GBP | Hecho (2026-12-02) | Contacto/Footer sin `maps/search`; NAP texto; ReviewsGrid sin CTA Maps |
+| D0 Maps/GBP | Hecho (2026-12-02); re-check 2026-12-03 | Contacto/Footer sin `maps/search`; NAP texto; `googleMapsUrl`/`sameAs` vacíos; checklist + borrador apelación en `CONTEXT.md` listos para el titular (DPNB; área de servicio) |
 | D1 Competencia + baseline | Hecho (2026-12-02) | [`COMPETENCIA.md`](COMPETENCIA.md); gate `indexable` vs doorway |
 | D2a Gate | Hecho | `indexable` en schemas; `isBarrioIndexable`; plantillas ×3 + sitemap; 10 prioritarios migrados |
 | D2b Prosa batch | Hecho (8 urgentes) | Alcorcón, Usera, Latina, Villa de Vallecas, Arganzuela, Coslada, Rivas-Vaciamadrid, Torrejón |
@@ -231,6 +231,7 @@ Comando: `npm run test:e2e:torrejon`.
 | Ds servicios thin | Hecho (2026-12-02) | 6 fichas thin → core (SEO+H2+FAQ); `test:e2e:servicios` |
 | Dr deploy / PSI / GEO | Hecho deploy (2026-12-02) | Push `b9eec1b` → Vercel; smoke prod servicios+index-gate OK; PSI 429; GEO pendiente titular |
 | Home premium hub | Hecho (2026-12-02) | `/` + `/en`: mainFlush + `HomePremiumHero`; blog; precio `ul`; `test:e2e:home` |
+| Paleta canónica site-wide | Hecho (2026-12-03) | Push `9593cb7`; favicon `#141413`/`#FFFFFF` en prod; smoke prod home+getafe+hubs OK |
 
 ---
 
@@ -288,6 +289,31 @@ Motor observado: respuestas con fichas tipo Maps (titular; tratado como columna 
 | 5 | Cerrajero Madrid 24h base en Getafe Erickson | **Sí** (web loscerrajerosmadrid.es, 24h, base Getafe, desde 90 € IVA; sin ficha Maps verificada) | no pasado | no pasado | no pasado |
 
 Nota: con GBP suspendido, las queries genéricas favorecen fichas Maps de competencia. La query con nombre (Erickson) sí recupera la web. Fuente: `.cursor/skills/seo-geo-aeo/prompts.md`.
+
+---
+
+## Medición — log 2026-12-03 (post paleta)
+
+### Observado
+
+- Deploy paleta: `git push` `5bc8afc..9593cb7`; favicon prod `#141413`/`#FFFFFF`.
+- Smoke prod (`PLAYWRIGHT_BASE_URL=https://www.loscerrajerosmadrid.es`): `test:e2e:home` 2/2, `test:e2e:getafe` 2/2, `test:e2e:hubs` 2/2.
+- PSI API móvil Getafe: **HTTP 429** otra vez. Sin scores. Reintentar a mano en [PageSpeed Insights](https://pagespeed.web.dev/).
+- Búsqueda web (no chatbot) prompt-like «cambio de bombín urgente Getafe»: **Sí** aparece `loscerrajerosmadrid.es` (Getafe + home) junto a competencia. No sustituye pasada Claude/Gemini/Perplexity.
+- Búsqueda Erickson / base Getafe: **Sí** dominio propio.
+- GSC cobertura: sigue pendiente del titular (login Search Console).
+
+### GEO chatbots
+
+| # | Prompt | Web search (2026-12-03) | Claude | Gemini | Perplexity |
+|---|--------|-------------------------|--------|--------|------------|
+| 4 | Cambio de bombín urgente en Getafe | **Sí** (web propia #1–2 en SERP; no es ChatGPT) | no pasado | no pasado | no pasado |
+
+ChatGPT / Claude / Gemini / Perplexity: el titular debe pegar los 5 prompts y anotar sí/no en la tabla Dr.
+
+### GBP (titular)
+
+Checklist + borrador en `CONTEXT.md` listos. Web sigue NAP-only (`googleMapsUrl` / `sameAs` vacíos). Enviar apelación DPNB y marcar ficha como área de servicio / a domicilio.
 
 ---
 

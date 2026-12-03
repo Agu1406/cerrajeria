@@ -2,6 +2,7 @@
 import Layout from '../../components/Layout.astro';
 import HubPageShell from '../../components/HubPageShell.astro';
 import HubHero from '../../components/HubHero.astro';
+import CtaLlamar from '../../components/CtaLlamar.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import { siteConfig } from '../../config/site';
 import { getCollection } from 'astro:content';
@@ -86,9 +87,7 @@ const breadcrumb = [
           </p>
         )}
 
-        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-          Llamar ahora · {siteConfig.telefono}
-        </a>
+        <CtaLlamar class="barrio-premium-section-cta" />
       </div>
     </section>
 

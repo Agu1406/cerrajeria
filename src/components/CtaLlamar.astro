@@ -1,12 +1,19 @@
 ---
 import { siteConfig } from '../config/site';
-/** Texto del botón. Si showPhone es true, añade el teléfono al final. */
-const { label = 'Llamar', showPhone = true } = Astro.props;
+
+interface Props {
+  /** Texto del botón. Por defecto «Llamar ahora». */
+  label?: string;
+  /** Si true, añade « · {tel}» al final. */
+  showPhone?: boolean;
+  /** Clases extra (p. ej. barrio-premium-section-cta). */
+  class?: string;
+}
+
+const { label = 'Llamar ahora', showPhone = true, class: className = '' } = Astro.props;
+const classes = ['btn-call', className].filter(Boolean).join(' ');
 ---
 
-<a
-  href={siteConfig.telefonoHref}
-  class="btn-call"
->
+<a href={siteConfig.telefonoHref} class={classes}>
   {label}{showPhone ? ` · ${siteConfig.telefono}` : ''}
 </a>

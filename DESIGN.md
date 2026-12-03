@@ -8,7 +8,7 @@ Cerrajería de urgencia diurna con base en Getafe. Fondo acero claro, tipografí
 
 ## Color
 
-Los nombres de token (`ink`, `cream`, `brass`) se mantienen por compatibilidad con las clases CSS. `brass*` es el rojo de urgencia (CTA); `gold*` es el acento Rolex. El plateado se traduce a acero claro / blanco, sin degradados metálicos. HEX canónicos (antes piloto home v2): ámbar/gilt y cuero visibles; CTA siempre **rojo** (no ámbar).
+Los nombres de token (`ink`, `cream`, `brass`) se mantienen por compatibilidad con las clases CSS. **`cream` = carbón** (texto y bandas dark); **`ink` = acero claro de fondo** (página). `brass*` es el rojo de urgencia (CTA); `gold*` es el acento Rolex. El plateado se traduce a acero claro / blanco, sin degradados metálicos. HEX canónicos (antes piloto home v2): ámbar/gilt y cuero visibles; CTA siempre **rojo** (no ámbar). Bandas canónicas de página: solo `.section-light` y `.section-dark` (no hay `.section-cream`).
 
 | Token | Valor | Uso |
 |---|---|---|
@@ -45,16 +45,28 @@ Una sola escala en `src/styles/global.css` (`--fs-*`). Sin overrides Tailwind `t
 - Display: Cormorant Garamond (600/700) en `h1`/`h2`. Sin cursiva. Sin Montserrat.
 - Cuerpo y `h3`: Manrope (400 a 800). Autoalojadas con Fontsource (licencia OFL). No cargar Google Fonts.
 - Ancho de contenido: `--content-max: 1080px` (`.content-width`, Layout/Header/Footer, `.barrio-premium-fullbleed-inner`).
+- Gutter horizontal: `--gutter` (= `--s4`, 1rem) vía `.site-gutter` y `.barrio-premium-fullbleed-inner`.
+
+### Breakpoints canónicos
+
+| Nombre | Valor | Uso |
+|---|---|---|
+| stickyOff | 640px | Dock sticky oculto; `has-sticky` sin padding; hero flush termina |
+| heroForm | 768px | Formulario del hero visible |
+| typeDesktop | 981px | Escala `--fs-h1` / `--fs-h2` |
+| heroGrid | 1024px | Hero en 2 columnas (foto + form) |
+
+Tailwind `sm:` = 640px (= stickyOff). No inventar más umbrales.
 
 ## Composición
 
-- Hero: marca fuerte, un `h1`, una frase corta, grupo CTA (llamar + WhatsApp) y **foto dominante** (`MEDIA.heroPath`; móvil con `.hero-scrim`). Sin badge encima del titular. Sin tarjetas, lista de zonas, bullets de confianza ni stats en el primer viewport.
-- CTA principal: `.btn-call` (rojo señal `--brass`, radio 2 px, min-height 44 px). Puede llevar flecha estática en el copy del botón; no animar la flecha. El oro no sustituye este botón.
+- Hero: marca fuerte, un `h1`, una frase corta, grupo CTA (llamar + WhatsApp) y **foto dominante** (`MEDIA.heroPath`; scrim vía `.barrio-premium-hero-media::after`). Sin badge encima del titular. Sin tarjetas, lista de zonas, bullets de confianza ni stats en el primer viewport.
+- CTA principal: `.btn-call` (rojo señal `--brass`, radio 2 px, min-height 44 px). Copy canónico con teléfono: `Llamar ahora · {tel}` (`CtaLlamar`). Puede llevar flecha estática en el copy del botón; no animar la flecha. El oro no sustituye este botón.
 - Servicios: lista o filas (nombre + precio orientativo cuando exista en data). No tres cajas con icono ni carta de barbería con duración.
 - Opiniones: citas con filete superior, no tarjetas. Solo reseñas reales de `data.ts`.
 - Espaciado: solo la escala `--s1` a `--s8`.
 - Radio de borde: 2 px.
-- Excepción: el único degradado permitido es el scrim de legibilidad del hero en móvil (`.hero-scrim`), funcional y claro.
+- Excepción: el único degradado permitido es el scrim de legibilidad del hero (`.barrio-premium-hero-media::after`), funcional y claro.
 
 ## CTAs móviles (estándar)
 

@@ -2,6 +2,7 @@
 import { siteConfig } from '../config/site';
 import type { BarrioPremiumLocal } from '../data/barrios-premium';
 import ContactForm from './ContactForm.astro';
+import CtaLlamar from './CtaLlamar.astro';
 import Icon from './Icon.astro';
 import ReviewsGrid from './ReviewsGrid.astro';
 
@@ -73,7 +74,7 @@ const footerIdPrefix = `${slug}-footer`;
                 class="barrio-premium-pro-photo flex flex-col items-center justify-center px-3 text-center"
                 aria-hidden="true"
               >
-                <span class="font-display text-[2rem] font-semibold">{profesional.nombre.charAt(0)}</span>
+                <span class="font-display text-h3 font-semibold">{profesional.nombre.charAt(0)}</span>
                 <span class="mt-2">{profesional.nombre}</span>
               </div>
             )}
@@ -91,9 +92,7 @@ const footerIdPrefix = `${slug}-footer`;
               ))}
             </ul>
             <p class="mt-5">
-              <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-                Llamar: {siteConfig.telefono}
-              </a>
+              <CtaLlamar class="barrio-premium-section-cta" />
             </p>
           </div>
         </section>
@@ -115,9 +114,7 @@ const footerIdPrefix = `${slug}-footer`;
           </li>
         ))}
       </ul>
-      <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-        Llamar: {siteConfig.telefono}
-      </a>
+      <CtaLlamar class="barrio-premium-section-cta" />
     </div>
   </div>
 
@@ -239,7 +236,7 @@ const footerIdPrefix = `${slug}-footer`;
       <ul class="barrio-premium-icon-list barrio-premium-icon-list--on-dark">
         {local.comparativa.map((row) => (
           <li>
-            <Icon name={row.icon} size={20} class="shrink-0 text-[var(--gold-dim)]" />
+            <Icon name={row.icon} size={20} class="shrink-0 text-gold-dim" />
             <span>{row.text}</span>
           </li>
         ))}
@@ -329,7 +326,7 @@ const footerIdPrefix = `${slug}-footer`;
 
       <div class="flex flex-wrap items-center gap-3">
         <p>Si tienes una urgencia en {nombre}, te atiende {profesional?.nombre}.</p>
-        <a href={siteConfig.telefonoHref} class="btn-call">{siteConfig.telefono}</a>
+        <CtaLlamar />
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn-quiet">WhatsApp</a>
       </div>
     </div>

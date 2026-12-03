@@ -1,6 +1,7 @@
 ﻿---
 import Layout from '../components/Layout.astro';
 import ContactForm from '../components/ContactForm.astro';
+import CtaLlamar from '../components/CtaLlamar.astro';
 import { siteConfig } from '../config/site';
 import { WHATSAPP_PREFILL } from '../i18n/ui';
 
@@ -35,12 +36,7 @@ const whatsappHref = `${siteConfig.whatsappUrl}?text=${encodeURIComponent(whatsa
     </div>
 
     <div class="flex flex-wrap items-center gap-3">
-      <a
-        href={siteConfig.telefonoHref}
-        class="btn-call"
-      >
-        Llamar ahora · {siteConfig.telefono}
-      </a>
+      <CtaLlamar />
       <a
         href={whatsappHref}
         target="_blank"

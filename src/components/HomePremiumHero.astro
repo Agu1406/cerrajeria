@@ -3,6 +3,7 @@ import { MEDIA, siteConfig } from '../config/site';
 import type { Locale } from '../i18n/config';
 import ContactForm from './ContactForm.astro';
 import Breadcrumb from './Breadcrumb.astro';
+import CtaLlamar from './CtaLlamar.astro';
 
 interface Props {
   locale: Locale;
@@ -61,9 +62,7 @@ const heroMobile = '/images/cerrajero-24h-madrid-hero-662w.webp';
         <p class="brand-lockup font-display font-bold tracking-tight">{brand}</p>
         <h1 class="font-display tracking-tight">{h1}</h1>
         <p class="barrio-premium-hero-keywords">{phrase}</p>
-        <a href={siteConfig.telefonoHref} class="btn-call">
-          {ctaCall}, {siteConfig.telefono}
-        </a>
+        <CtaLlamar label={ctaCall} />
       </div>
     </div>
 
@@ -79,19 +78,6 @@ const heroMobile = '/images/cerrajero-24h-madrid-hero-662w.webp';
 </div>
 
 <script>
-  function syncHomePremiumCrumbH() {
-    const crumb = document.querySelector('.barrio-premium-hero-breadcrumb');
-    document.documentElement.style.setProperty(
-      '--barrio-premium-crumb-h',
-      crumb instanceof HTMLElement ? `${crumb.offsetHeight}px` : '0px'
-    );
-  }
-  syncHomePremiumCrumbH();
-  if (typeof ResizeObserver !== 'undefined') {
-    const crumb = document.querySelector('.barrio-premium-hero-breadcrumb');
-    if (crumb instanceof HTMLElement) {
-      new ResizeObserver(syncHomePremiumCrumbH).observe(crumb);
-    }
-  }
-  window.addEventListener('resize', syncHomePremiumCrumbH);
+  import { initBarrioPremiumCrumbSync } from '../scripts/barrio-premium-crumb';
+  initBarrioPremiumCrumbSync();
 </script>

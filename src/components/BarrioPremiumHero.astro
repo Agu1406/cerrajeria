@@ -3,6 +3,7 @@ import { siteConfig } from '../config/site';
 import type { BarrioPremiumLocal } from '../data/barrios-premium';
 import ContactForm from './ContactForm.astro';
 import Breadcrumb from './Breadcrumb.astro';
+import CtaLlamar from './CtaLlamar.astro';
 
 interface Props {
   nombre: string;
@@ -41,9 +42,7 @@ const idPrefix = `${slug}-hero`;
       />
       <div class="barrio-premium-hero-copy">
         <h1 class="font-display tracking-tight">{h1}</h1>
-        <a href={siteConfig.telefonoHref} class="btn-call">
-          Llamar ahora, {siteConfig.telefono}
-        </a>
+        <CtaLlamar />
       </div>
     </div>
 
@@ -69,17 +68,6 @@ const idPrefix = `${slug}-hero`;
 </div>
 
 <script>
-  function syncBarrioPremiumCrumbH() {
-    const crumb = document.querySelector('.barrio-premium-hero-breadcrumb');
-    document.documentElement.style.setProperty(
-      '--barrio-premium-crumb-h',
-      crumb instanceof HTMLElement ? `${crumb.offsetHeight}px` : '0px'
-    );
-  }
-  syncBarrioPremiumCrumbH();
-  if (typeof ResizeObserver !== 'undefined') {
-    const crumb = document.querySelector('.barrio-premium-hero-breadcrumb');
-    if (crumb) new ResizeObserver(syncBarrioPremiumCrumbH).observe(crumb);
-  }
-  window.addEventListener('resize', syncBarrioPremiumCrumbH);
+  import { initBarrioPremiumCrumbSync } from '../scripts/barrio-premium-crumb';
+  initBarrioPremiumCrumbSync();
 </script>

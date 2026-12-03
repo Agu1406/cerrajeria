@@ -2,6 +2,7 @@
 import Layout from '../../components/Layout.astro';
 import HubPageShell from '../../components/HubPageShell.astro';
 import HubHero from '../../components/HubHero.astro';
+import CtaLlamar from '../../components/CtaLlamar.astro';
 import BarrioLink from '../../components/BarrioLink.astro';
 import Icon from '../../components/Icon.astro';
 import ContactForm from '../../components/ContactForm.astro';
@@ -89,9 +90,7 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
           {' '}o vuelve al{' '}
           <a href="/" class="text-gold-ink underline">inicio</a>.
         </p>
-        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-          Llamar ahora · {siteConfig.telefono}
-        </a>
+        <CtaLlamar class="barrio-premium-section-cta" />
       </div>
     </section>
 
@@ -120,9 +119,7 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
             </li>
           ))}
         </ul>
-        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-          Llamar ahora · {siteConfig.telefono}
-        </a>
+        <CtaLlamar class="barrio-premium-section-cta" />
       </div>
     </section>
 
@@ -174,7 +171,7 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
               <li>
                 <a
                   href={`/blog/${post.slug}`}
-                  class="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--line)] py-3 font-semibold text-cream"
+                  class="hub-list-row font-semibold text-cream"
                 >
                   <span>{post.data.title}</span>
                   <span aria-hidden="true"> →</span>

@@ -2,6 +2,7 @@
 import Layout from '../../components/Layout.astro';
 import HubPageShell from '../../components/HubPageShell.astro';
 import HubHero from '../../components/HubHero.astro';
+import CtaLlamar from '../../components/CtaLlamar.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import { MEDIA, siteConfig } from '../../config/site';
 import { servicios } from '../../data/servicios';
@@ -126,9 +127,7 @@ const relatedPosts = blogNeedle
           {' '}o una{' '}
           <a href={`${basePath}/apertura-puertas`} class="text-gold-ink underline">apertura de puertas</a>, también lo cubrimos.
         </p>
-        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-          Llamar ahora · {siteConfig.telefono}
-        </a>
+        <CtaLlamar class="barrio-premium-section-cta" />
         </div>
       </section>
     )}
@@ -151,9 +150,7 @@ const relatedPosts = blogNeedle
           {' '}y{' '}
           <a href={`${basePath}/bombines-seguridad`} class="text-gold-ink underline">bombines de seguridad</a>.
         </p>
-        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-          Llamar ahora · {siteConfig.telefono}
-        </a>
+        <CtaLlamar class="barrio-premium-section-cta" />
         </div>
       </section>
     )}
@@ -177,9 +174,7 @@ const relatedPosts = blogNeedle
           <a href={`${basePath}/cambio-cerradura`} class="text-gold-ink underline">cambio de cerradura completa</a>
           {' '}cuando hace falta.
         </p>
-        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-          Llamar ahora · {siteConfig.telefono}
-        </a>
+        <CtaLlamar class="barrio-premium-section-cta" />
         </div>
       </section>
     )}
@@ -199,9 +194,7 @@ const relatedPosts = blogNeedle
           {' '}es el servicio adecuado. Para viviendas, mira{' '}
           <a href={`${basePath}/apertura-puertas`} class="text-gold-ink underline">apertura de puertas</a>.
         </p>
-        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-          Llamar ahora · {siteConfig.telefono}
-        </a>
+        <CtaLlamar class="barrio-premium-section-cta" />
         </div>
       </section>
     )}
@@ -222,9 +215,7 @@ const relatedPosts = blogNeedle
           <a href={`${basePath}/bombines-seguridad`} class="text-gold-ink underline">bombines de alta seguridad</a>
           {' '}cuando hay stock.
         </p>
-        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-          Llamar ahora · {siteConfig.telefono}
-        </a>
+        <CtaLlamar class="barrio-premium-section-cta" />
         </div>
       </section>
     )}
@@ -245,9 +236,7 @@ const relatedPosts = blogNeedle
           <a href={`${basePath}/cambio-cerradura`} class="text-gold-ink underline">cambio de cerradura</a>
           {' '}además de las copias.
         </p>
-        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-          Llamar ahora · {siteConfig.telefono}
-        </a>
+        <CtaLlamar class="barrio-premium-section-cta" />
         </div>
       </section>
     )}
@@ -267,9 +256,7 @@ const relatedPosts = blogNeedle
           . Para puertas de entrada que rozan, el servicio es{' '}
           <a href={`${basePath}/ajuste-puertas`} class="text-gold-ink underline">ajuste de puertas</a>.
         </p>
-        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-          Llamar ahora · {siteConfig.telefono}
-        </a>
+        <CtaLlamar class="barrio-premium-section-cta" />
         </div>
       </section>
     )}
@@ -289,9 +276,7 @@ const relatedPosts = blogNeedle
           . Si el problema es una puerta de paso o de entrada, mira{' '}
           <a href={`${basePath}/ajuste-puertas`} class="text-gold-ink underline">ajuste y reparación de puertas</a>.
         </p>
-        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-          Llamar ahora · {siteConfig.telefono}
-        </a>
+        <CtaLlamar class="barrio-premium-section-cta" />
         </div>
       </section>
     )}
@@ -312,9 +297,7 @@ const relatedPosts = blogNeedle
           <a href={`${basePath}/instalacion-cerradura`} class="text-gold-ink underline">instalación de cerradura</a>
           . Las ventanas tienen sus propias fichas de oscilobatientes y osciloparalelas.
         </p>
-        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-          Llamar ahora · {siteConfig.telefono}
-        </a>
+        <CtaLlamar class="barrio-premium-section-cta" />
         </div>
       </section>
     )}
@@ -335,9 +318,7 @@ const relatedPosts = blogNeedle
           Ver barrios y zonas donde atendemos
         </a>
       </p>
-      <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-        Llamar ahora · {siteConfig.telefono}
-      </a>
+      <CtaLlamar class="barrio-premium-section-cta" />
       </div>
     </section>
 
@@ -366,7 +347,7 @@ const relatedPosts = blogNeedle
         <ul class="grid max-w-xl">
           {relatedPosts.map((post) => (
             <li>
-              <a href={`/blog/${post.slug}`} class="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--line)] py-3 font-semibold">
+              <a href={`/blog/${post.slug}`} class="hub-list-row font-semibold">
                 <span>{post.data.title}</span>
                 <span aria-hidden="true"> →</span>
               </a>
@@ -388,7 +369,7 @@ const relatedPosts = blogNeedle
       <ul class="grid max-w-xl">
         {otrosServicios.map((s) => (
           <li>
-            <a href={`${basePath}/${s.slug}`} class="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--line)] py-3 font-semibold text-cream">
+            <a href={`${basePath}/${s.slug}`} class="hub-list-row font-semibold text-cream">
               <span>{s.nombre}</span>
               <span aria-hidden="true"> →</span>
             </a>
@@ -398,9 +379,7 @@ const relatedPosts = blogNeedle
       <p>
         <a href={basePath} class="text-gold-ink underline">Ver todos los servicios</a>
       </p>
-      <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-        Llamar ahora · {siteConfig.telefono}
-      </a>
+      <CtaLlamar class="barrio-premium-section-cta" />
       </div>
     </section>
 

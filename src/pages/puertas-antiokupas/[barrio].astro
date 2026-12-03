@@ -2,6 +2,7 @@
 import Layout from '../../components/Layout.astro';
 import HubPageShell from '../../components/HubPageShell.astro';
 import HubHero from '../../components/HubHero.astro';
+import CtaLlamar from '../../components/CtaLlamar.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import Icon from '../../components/Icon.astro';
 import { MEDIA, siteConfig } from '../../config/site';
@@ -69,9 +70,7 @@ const cuandoItems = [
       <div class="barrio-premium-fullbleed-inner space-y-4">
         <h2 class="font-semibold tracking-tight">Servicio en {data.nombre}</h2>
         <p class="text-cream">{data.intro}</p>
-        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-          Llamar ahora · {siteConfig.telefono}
-        </a>
+        <CtaLlamar class="barrio-premium-section-cta" />
       </div>
     </section>
 
@@ -86,9 +85,7 @@ const cuandoItems = [
             </li>
           ))}
         </ul>
-        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-          Llamar ahora · {siteConfig.telefono}
-        </a>
+        <CtaLlamar class="barrio-premium-section-cta" />
       </div>
     </section>
 
@@ -154,7 +151,7 @@ const cuandoItems = [
                 <li>
                   <a
                     href={`${basePath}/${other.slug}`}
-                    class="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--line)] py-3 font-semibold text-cream"
+                    class="hub-list-row font-semibold text-cream"
                   >
                     <span>Puertas antiokupas en {other.data.nombre}</span>
                     <span aria-hidden="true"> →</span>
@@ -167,9 +164,7 @@ const cuandoItems = [
             </p>
           </>
         )}
-        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-          Llamar ahora · {siteConfig.telefono}
-        </a>
+        <CtaLlamar class="barrio-premium-section-cta" />
       </div>
     </section>
 

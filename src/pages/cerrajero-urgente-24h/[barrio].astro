@@ -3,6 +3,7 @@ import Layout from '../../components/Layout.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import HubPageShell from '../../components/HubPageShell.astro';
 import HubHero from '../../components/HubHero.astro';
+import CtaLlamar from '../../components/CtaLlamar.astro';
 import Icon from '../../components/Icon.astro';
 import { MEDIA, siteConfig } from '../../config/site';
 import { servicios } from '../../data/servicios';
@@ -198,9 +199,7 @@ const noindex = !isBarrioIndexable(entry.data);
             )}
           </p>
         )}
-        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-          Llamar ahora · {siteConfig.telefono}
-        </a>
+        <CtaLlamar class="barrio-premium-section-cta" />
       </div>
     </section>
 
@@ -237,9 +236,7 @@ const noindex = !isBarrioIndexable(entry.data);
               <span>Arreglo de ventanas oscilobatientes y osciloparalelas, y ajuste de herrajes.</span>
             </li>
           </ul>
-          <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-            Llamar ahora · {siteConfig.telefono}
-          </a>
+          <CtaLlamar class="barrio-premium-section-cta" />
         </div>
       </section>
     )}
@@ -264,7 +261,7 @@ const noindex = !isBarrioIndexable(entry.data);
                         ? '/puertas-antiokupas'
                         : `/servicios/${servicio.slug}`
                   }
-                  class="flex min-h-11 items-center gap-2 border-b border-[var(--line)] py-3 font-semibold text-cream"
+                  class="hub-list-row hub-list-row--gap-sm font-semibold text-cream"
                 >
                   <Icon name={iconForServicioSlug(servicio.slug)} size={22} class="shrink-0 text-gold-ink" />
                   {servicio.nombre}
@@ -272,9 +269,7 @@ const noindex = !isBarrioIndexable(entry.data);
               </li>
             ))}
           </ul>
-          <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-            Llamar ahora · {siteConfig.telefono}
-          </a>
+          <CtaLlamar class="barrio-premium-section-cta" />
         </div>
       </section>
     )}
@@ -283,9 +278,7 @@ const noindex = !isBarrioIndexable(entry.data);
       <div class="barrio-premium-fullbleed-inner space-y-4">
         <h2 class="font-semibold tracking-tight">Cómo trabajamos en {data.nombre}</h2>
         <p>{data.comoTrabajamos}</p>
-        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-          Llamar ahora · {siteConfig.telefono}
-        </a>
+        <CtaLlamar class="barrio-premium-section-cta" />
       </div>
     </section>
 
@@ -329,7 +322,7 @@ const noindex = !isBarrioIndexable(entry.data);
                 <li>
                   <a
                     href={`${basePath}/${other.slug}`}
-                    class="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--line)] py-3 font-semibold"
+                    class="hub-list-row font-semibold"
                   >
                     <span>Cerrajero 24h en {other.data.nombre}</span>
                     <span aria-hidden="true"> →</span>
@@ -350,7 +343,7 @@ const noindex = !isBarrioIndexable(entry.data);
                 <li>
                   <a
                     href={`/blog/${post.slug}`}
-                    class="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--line)] py-3 font-semibold"
+                    class="hub-list-row font-semibold"
                   >
                     <span>{post.data.title}</span>
                     <span aria-hidden="true"> →</span>
@@ -363,9 +356,7 @@ const noindex = !isBarrioIndexable(entry.data);
             </p>
           </>
         )}
-        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-          Llamar ahora · {siteConfig.telefono}
-        </a>
+        <CtaLlamar class="barrio-premium-section-cta" />
       </div>
     </section>
 

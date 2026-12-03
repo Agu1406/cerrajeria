@@ -3,6 +3,7 @@ import Layout from '../Layout.astro';
 import ContactForm from '../ContactForm.astro';
 import Icon from '../Icon.astro';
 import HomePremiumHero from '../HomePremiumHero.astro';
+import CtaLlamar from '../CtaLlamar.astro';
 import { MEDIA, siteConfig } from '../../config/site';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Locale } from '../../i18n/config';
@@ -106,9 +107,7 @@ const priceFacts = [
             decoding="async"
           />
         </figure>
-        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-          {copy.ctaCall} · {siteConfig.telefono}
-        </a>
+        <CtaLlamar label={copy.ctaCall} class="barrio-premium-section-cta" />
       </div>
     </section>
 
@@ -120,9 +119,7 @@ const priceFacts = [
             <li>{line}</li>
           ))}
         </ul>
-        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
-          {copy.ctaCall} · {siteConfig.telefono}
-        </a>
+        <CtaLlamar label={copy.ctaCall} class="barrio-premium-section-cta" />
       </div>
     </section>
 
@@ -181,7 +178,7 @@ const priceFacts = [
                 <a
                   href={`/cerrajero-urgente-24h/${entry.slug}`}
                   {...(copy.areaLinksHreflang ? { hreflang: copy.areaLinksHreflang } : {})}
-                  class="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--line)] py-3 text-cream"
+                  class="hub-list-row text-cream"
                 >
                   <span class="font-semibold">
                     {esBase && copy.locale === 'es' ? 'Cerrajero urgente Getafe' : entry.data.nombre}
@@ -232,7 +229,7 @@ const priceFacts = [
               <a
                 href={`/servicios/${servicio.slug}`}
                 {...(copy.locale === 'en' ? { hreflang: 'es' } : {})}
-                class="flex min-h-11 items-start justify-between gap-3 border-b border-[var(--line)] py-3"
+                class="hub-list-row hub-list-row--start"
               >
                 <span class="min-w-0">
                   <span class="flex items-center gap-2 font-semibold">

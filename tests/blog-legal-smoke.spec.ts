@@ -58,7 +58,7 @@ test.describe('Blog + legal smoke', () => {
 
     await expect(page.locator('h1')).toContainText(/Contacto/i);
     await expect(page.getByLabel('Miga de pan')).toBeVisible();
-    await expect(page.getByRole('form').or(page.locator('form')).first()).toBeVisible();
+    await expect(page.locator('#contacto-footer-mensaje')).toBeVisible();
     await expect(page.getByRole('link', { name: /privacidad/i }).first()).toBeVisible();
 
     const heroForm = page.locator('.barrio-premium-hero-form');

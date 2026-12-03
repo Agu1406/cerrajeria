@@ -1,10 +1,13 @@
 ﻿---
 import Layout from '../components/Layout.astro';
-import Breadcrumb from '../components/Breadcrumb.astro';
+import HubPageShell from '../components/HubPageShell.astro';
+import HubHero from '../components/HubHero.astro';
 import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
 import { siteConfig } from '../config/site';
 import { servicios } from '../data/servicios';
 import { getServiciosHubSeo } from '../data/servicios-seo';
+import { iconForServicioSlug } from '../i18n/home';
 import { getCollection } from 'astro:content';
 
 const hubSeo = getServiciosHubSeo(siteConfig.precioAperturaDesde, siteConfig.telefono);
@@ -28,11 +31,11 @@ const faqSchema = {
 };
 
 const categorias = [
-  { id: 'aperturas', nombre: 'Aperturas y urgencias' },
-  { id: 'cerraduras', nombre: 'Cerraduras y bombines' },
-  { id: 'llaves', nombre: 'Duplicado de llaves' },
-  { id: 'ventanas', nombre: 'Ventanas y herrajes' },
-  { id: 'otras', nombre: 'Otros trabajos de cerrajería' },
+  { id: 'aperturas', nombre: 'Aperturas y urgencias', icon: 'door-open' },
+  { id: 'cerraduras', nombre: 'Cerraduras y bombines', icon: 'lock-key' },
+  { id: 'llaves', nombre: 'Duplicado de llaves', icon: 'key' },
+  { id: 'ventanas', nombre: 'Ventanas y herrajes', icon: 'windows-logo' },
+  { id: 'otras', nombre: 'Otros trabajos de cerrajería', icon: 'wrench' },
 ] as const;
 
 const precio = siteConfig.precioAperturaDesde;
@@ -43,145 +46,174 @@ const relatedPosts = (await getCollection('blog', ({ data }) => !data.draft))
   )
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
   .slice(0, 3);
+
+function servicioHref(slug: string) {
+  if (slug === 'duplicado-llaves-coche') return '/duplicado-llaves-coche';
+  if (slug === 'puertas-antiokupas') return '/puertas-antiokupas';
+  return `/servicios/${slug}`;
+}
 ---
 
-<Layout {title} {description} breadcrumb={breadcrumb}>
+<Layout {title} {description} breadcrumb={breadcrumb} mainFlush={true}>
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
-  <section class="space-y-6">
-    <Breadcrumb items={breadcrumb} />
-    <h1 class="font-extrabold tracking-tight">
-      Servicios de cerrajería en {siteConfig.ciudadPrincipal}
-    </h1>
-    <p class="text-cream">
-      Somos cerrajeros de urgencia con base en Getafe. Aquí tienes el catálogo de aperturas,
-      cerraduras, bombines, llaves y arreglos que hacemos a diario en Madrid y la Comunidad. La
-      apertura sin romper parte desde {precio} con IVA incluido, con precio cerrado antes de actuar.
-    </p>
-    <p class="text-cream">
-      Si tu problema no aparece en la lista, llámanos y cuéntanos qué ha pasado. En muchos casos
-      también podemos ayudarte. Para tiempos de llegada por zona, consulta el{' '}
-      <a href="/cerrajero-urgente-24h" class="text-gold-ink underline">cerrajero urgente 24h por barrios</a>
-      {' '}o la{' '}
-      <a href="/cerrajero-urgente-24h/getafe" class="text-gold-ink underline">base en Getafe</a>.
-    </p>
-    <p class="text-cream">
-      Empieza por los servicios más demandados:{' '}
-      <a href="/servicios/apertura-puertas" class="text-gold-ink underline">apertura de puertas</a>,{' '}
-      <a href="/servicios/cambio-cerradura" class="text-gold-ink underline">cambio de cerradura</a>
-      {' '}y{' '}
-      <a href="/servicios/bombines-seguridad" class="text-gold-ink underline">bombines de alta seguridad</a>.
-      {' '}Urgencias al{' '}
-      <a href={siteConfig.telefonoHref} class="font-semibold text-gold-ink underline">
-        {siteConfig.telefono}
-      </a>.
-    </p>
+  <HubPageShell>
+    <HubHero
+      h1={`Servicios de cerrajería en ${siteConfig.ciudadPrincipal}`}
+      phrase={`Apertura sin romper desde ${precio} con IVA incluido. Precio cerrado antes de actuar.`}
+      heroAlt="Cerrajero urgente 24 horas en Madrid"
+      breadcrumb={breadcrumb}
+      formIdPrefix="servicios-hero"
+      formTitle="Consulta no urgente"
+      formSubtitle="Para cualquier servicio de cerrajería que no sea una emergencia. Indica qué necesitas y te respondemos lo antes posible."
+    />
 
-    <div class="flex flex-wrap items-center gap-3">
-      <a href={siteConfig.telefonoHref} class="btn-call">
-        Llamar ahora · {siteConfig.telefono}
-      </a>
-      <a href="/cerrajero-urgente-24h" class="btn-quiet">
-        Ver zonas y barrios
-      </a>
-    </div>
+    <section class="section-light barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4">
+        <h2 class="font-semibold tracking-tight">Catálogo con base en Getafe</h2>
+        <p class="text-cream">
+          Somos cerrajeros de urgencia con base en Getafe. En estas fichas está el trabajo que
+          hacemos a diario en Madrid y la Comunidad. La apertura sin romper parte desde {precio} con
+          IVA incluido.
+        </p>
+        <p class="text-cream">
+          Si tu caso no aparece en la lista, llámanos y cuéntanos qué ha pasado. Para tiempos de
+          llegada por zona, consulta el{' '}
+          <a href="/cerrajero-urgente-24h" class="text-gold-ink underline">cerrajero urgente 24h por barrios</a>
+          {' '}o la{' '}
+          <a href="/cerrajero-urgente-24h/getafe" class="text-gold-ink underline">base en Getafe</a>.
+        </p>
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          Llamar ahora · {siteConfig.telefono}
+        </a>
+      </div>
+    </section>
 
-    {categorias.map((categoria) => (
-      <section class="mt-4 space-y-3">
-        <h2 class="font-semibold tracking-tight">
-          {categoria.nombre}
-        </h2>
-        <ul class="grid gap-3 sm:grid-cols-2">
-          {servicios
-            .filter((s) => s.categoria === categoria.id)
-            .map((servicio) => {
-              const href =
-                servicio.slug === 'duplicado-llaves-coche'
-                  ? '/duplicado-llaves-coche'
-                  : servicio.slug === 'puertas-antiokupas'
-                    ? '/puertas-antiokupas'
-                    : `/servicios/${servicio.slug}`;
-              const textoEnlace =
-                servicio.slug === 'duplicado-llaves-coche' || servicio.slug === 'puertas-antiokupas'
-                  ? 'Ver zonas donde está disponible'
-                  : 'Más información';
-              return (
-                <li>
-                  <a href={href} class="block">
-                    <h3 class="font-semibold text-gold-ink underline">{servicio.nombre}</h3>
-                    <p class="mt-1 text-cream-muted">
-                      {servicio.descripcionCorta}
-                    </p>
-                    <p class="mt-2 text-gold-ink">{textoEnlace}</p>
-                  </a>
-                </li>
-              );
-            })}
-        </ul>
-        {categoria.id === 'aperturas' && (
-          <div class="mt-2">
-            <picture>
-              <source srcset="/images/apertura-puerta-blindada.webp" type="image/webp" />
+    {categorias.map((categoria, idx) => (
+      <section
+        class={`${idx % 2 === 0 ? 'section-dark' : 'section-light'} barrio-premium-fullbleed`}
+      >
+        <div class="barrio-premium-fullbleed-inner space-y-4">
+          <h2 class="flex items-center gap-2 font-semibold tracking-tight">
+            <Icon name={categoria.icon} size={28} class="shrink-0 text-gold" />
+            {categoria.nombre}
+          </h2>
+          <ul class="grid">
+            {servicios
+              .filter((s) => s.categoria === categoria.id)
+              .map((servicio) => {
+                const href = servicioHref(servicio.slug);
+                const textoEnlace =
+                  servicio.slug === 'duplicado-llaves-coche' || servicio.slug === 'puertas-antiokupas'
+                    ? 'Ver zonas'
+                    : 'Más información';
+                return (
+                  <li>
+                    <a
+                      href={href}
+                      class="flex min-h-11 items-start justify-between gap-3 border-b border-[var(--line)] py-3"
+                    >
+                      <span class="min-w-0">
+                        <span class="flex items-center gap-2 font-semibold">
+                          <Icon
+                            name={iconForServicioSlug(servicio.slug)}
+                            size={22}
+                            class="shrink-0 text-gold"
+                          />
+                          {servicio.nombre}
+                        </span>
+                        <span class="mt-1 block text-cream-muted">{servicio.descripcionCorta}</span>
+                      </span>
+                      <span class="shrink-0 pt-0.5 font-medium">
+                        {textoEnlace}
+                        <span aria-hidden="true"> →</span>
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+          </ul>
+          {categoria.id === 'aperturas' && (
+            <figure class="overflow-hidden">
               <img
                 src="/images/apertura-puerta-blindada.webp"
                 alt="Detalle de apertura de cerradura blindada por un cerrajero profesional"
                 class="h-full w-full object-cover"
+                width="1200"
+                height="800"
                 loading="lazy"
+                decoding="async"
               />
-            </picture>
-          </div>
-        )}
-        {categoria.id === 'ventanas' && (
-          <div class="mt-2">
-            <picture>
-              <source srcset="/images/arreglo-ventana-oscilobatiente.webp" type="image/webp" />
+            </figure>
+          )}
+          {categoria.id === 'ventanas' && (
+            <figure class="overflow-hidden">
               <img
                 src="/images/arreglo-ventana-oscilobatiente.webp"
                 alt="Mano ajustando una ventana oscilobatiente de PVC en un piso de Madrid"
                 class="h-full w-full object-cover"
+                width="1200"
+                height="800"
                 loading="lazy"
+                decoding="async"
               />
-            </picture>
-          </div>
-        )}
+            </figure>
+          )}
+          <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+            Llamar ahora · {siteConfig.telefono}
+          </a>
+        </div>
       </section>
     ))}
 
-    <section class="space-y-3 pt-4">
-      <h2 class="font-semibold tracking-tight">Preguntas frecuentes</h2>
-      <div class="space-y-3 text-cream">
-        {faqItems.map((item) => (
-          <div class="space-y-1">
-            <h3 class="font-semibold">{item.q}</h3>
-            <p>{item.a}</p>
-          </div>
-        ))}
+    <section class="section-dark barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4">
+        <h2 class="font-semibold tracking-tight">Preguntas frecuentes</h2>
+        <div class="faq-list">
+          {faqItems.map((item) => (
+            <details class="faq-item">
+              <summary>{item.q}</summary>
+              <div class="faq-a">
+                <p>{item.a}</p>
+              </div>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
 
     {relatedPosts.length > 0 && (
-      <section class="space-y-3 pt-4">
-        <h2 class="font-semibold tracking-tight">Casos y entradas del blog</h2>
-        <ul class="space-y-2">
-          {relatedPosts.map((post) => (
-            <li>
-              <a href={`/blog/${post.slug}`} class="text-gold-ink underline">
-                {post.data.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p>
-          <a href="/blog" class="text-gold-ink underline">Ver todo el blog</a>
-        </p>
+      <section class="section-light barrio-premium-fullbleed">
+        <div class="barrio-premium-fullbleed-inner space-y-4">
+          <h2 class="font-semibold tracking-tight">Casos y entradas del blog</h2>
+          <ul class="grid max-w-xl">
+            {relatedPosts.map((post) => (
+              <li>
+                <a
+                  href={`/blog/${post.slug}`}
+                  class="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--line)] py-3 font-semibold text-cream"
+                >
+                  <span>{post.data.title}</span>
+                  <span aria-hidden="true"> →</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p>
+            <a href="/blog" class="text-gold-ink underline">Ver todo el blog</a>
+          </p>
+        </div>
       </section>
     )}
 
-    <section class="mt-10 max-w-xl">
-      <ContactForm
-        title="Solicitar presupuesto o consulta"
-        subtitle="Para cualquier servicio de cerrajería (no urgente). Indica qué necesitas y te respondemos lo antes posible."
-      />
+    <section class="section-light barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4 max-w-xl">
+        <ContactForm
+          idPrefix="servicios-footer"
+          title="Solicitar presupuesto o consulta"
+          subtitle="Para cualquier servicio de cerrajería que no sea una emergencia. Indica qué necesitas y te respondemos lo antes posible."
+        />
+      </div>
     </section>
-  </section>
+  </HubPageShell>
 </Layout>

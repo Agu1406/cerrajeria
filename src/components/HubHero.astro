@@ -1,0 +1,104 @@
+---
+import { MEDIA, siteConfig } from '../config/site';
+import type { Locale } from '../i18n/config';
+import Breadcrumb from './Breadcrumb.astro';
+import ContactForm from './ContactForm.astro';
+
+interface Props {
+  brand?: string;
+  h1: string;
+  phrase: string;
+  ctaLabel?: string;
+  heroAlt: string;
+  heroSrc?: string;
+  heroMobileSrc?: string;
+  breadcrumb: Array<{ name: string; path?: string }>;
+  formIdPrefix: string;
+  formTitle?: string;
+  formSubtitle?: string;
+  barrio?: string;
+  locale?: Locale;
+}
+
+const {
+  brand = siteConfig.nombreComercial,
+  h1,
+  phrase,
+  ctaLabel = 'Llamar ahora',
+  heroAlt,
+  heroSrc = MEDIA.heroPath,
+  heroMobileSrc,
+  breadcrumb,
+  formIdPrefix,
+  formTitle = 'Consulta no urgente',
+  formSubtitle = 'Presupuestos y dudas por escrito. Si es una urgencia, llama.',
+  barrio,
+  locale,
+} = Astro.props;
+
+const mobileSrc = heroMobileSrc ?? (heroSrc === MEDIA.heroPath ? '/images/cerrajero-24h-madrid-hero-662w.webp' : undefined);
+---
+
+<div class="barrio-premium-hero-stack">
+  <div class="barrio-premium-hero-breadcrumb barrio-premium-fullbleed">
+    <div class="barrio-premium-fullbleed-inner">
+      <Breadcrumb items={breadcrumb} />
+    </div>
+  </div>
+
+  <section class="barrio-premium-hero barrio-premium-fullbleed" aria-label={brand}>
+    <div class="barrio-premium-hero-media">
+      <picture>
+        {mobileSrc && (
+          <source media="(max-width: 768px)" srcset={mobileSrc} type="image/webp" />
+        )}
+        <source srcset={`${heroSrc} 1536w`} type="image/webp" sizes="100vw" />
+        <img
+          src={heroSrc}
+          alt={heroAlt}
+          class="barrio-premium-hero-img"
+          width="1200"
+          height="800"
+          fetchpriority="high"
+          sizes="100vw"
+        />
+      </picture>
+      <div class="barrio-premium-hero-copy">
+        <p class="brand-lockup font-display font-bold tracking-tight">{brand}</p>
+        <h1 class="font-display tracking-tight">{h1}</h1>
+        <p class="barrio-premium-hero-keywords">{phrase}</p>
+        <a href={siteConfig.telefonoHref} class="btn-call">
+          {ctaLabel}, {siteConfig.telefono}
+        </a>
+      </div>
+    </div>
+
+    <div class="barrio-premium-hero-form">
+      <ContactForm
+        idPrefix={formIdPrefix}
+        locale={locale}
+        barrio={barrio}
+        title={formTitle}
+        subtitle={formSubtitle}
+      />
+    </div>
+  </section>
+</div>
+
+<script>
+  function syncHubPremiumCrumbH() {
+    const crumb = document.querySelector('.barrio-premium-hero-breadcrumb');
+    document.documentElement.style.setProperty(
+      '--barrio-premium-crumb-h',
+      crumb instanceof HTMLElement ? `${crumb.offsetHeight}px` : '0px'
+    );
+  }
+  syncHubPremiumCrumbH();
+  if (typeof ResizeObserver !== 'undefined') {
+    const crumb = document.querySelector('.barrio-premium-hero-breadcrumb');
+    if (crumb instanceof HTMLElement) {
+      new ResizeObserver(syncHubPremiumCrumbH).observe(crumb);
+    }
+  }
+  window.addEventListener('resize', syncHubPremiumCrumbH);
+</script>

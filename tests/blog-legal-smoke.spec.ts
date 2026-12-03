@@ -23,13 +23,19 @@ async function expectNoSeriousAxe(page: import('@playwright/test').Page) {
 }
 
 test.describe('Blog + legal smoke', () => {
-  test('hub blog: H1, breadcrumb y axe', async ({ page }) => {
+  test('hub blog: H1, breadcrumb, form hero móvil/desktop y axe', async ({ page }) => {
     await page.goto('/blog');
     await acceptCookies(page);
 
     await expect(page.locator('h1')).toContainText(/Blog/i);
     await expect(page.getByLabel('Miga de pan')).toBeVisible();
     await expect(page.getByRole('link', { name: /cerrajero urgente en Getafe/i })).toBeVisible();
+
+    const heroForm = page.locator('.barrio-premium-hero-form');
+    await expect(heroForm).toBeAttached();
+    await expect(heroForm).toBeHidden();
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(heroForm).toBeVisible();
 
     await expectNoSeriousAxe(page);
   });
@@ -46,14 +52,20 @@ test.describe('Blog + legal smoke', () => {
     await expectNoSeriousAxe(page);
   });
 
-  test('contacto: breadcrumb, form y axe', async ({ page }) => {
+  test('contacto: breadcrumb, form hero móvil/desktop y axe', async ({ page }) => {
     await page.goto('/contacto');
     await acceptCookies(page);
 
     await expect(page.locator('h1')).toContainText(/Contacto/i);
     await expect(page.getByLabel('Miga de pan')).toBeVisible();
-    await expect(page.getByRole('form').or(page.locator('form'))).toBeVisible();
+    await expect(page.getByRole('form').or(page.locator('form')).first()).toBeVisible();
     await expect(page.getByRole('link', { name: /privacidad/i }).first()).toBeVisible();
+
+    const heroForm = page.locator('.barrio-premium-hero-form');
+    await expect(heroForm).toBeAttached();
+    await expect(heroForm).toBeHidden();
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(heroForm).toBeVisible();
 
     await expectNoSeriousAxe(page);
   });

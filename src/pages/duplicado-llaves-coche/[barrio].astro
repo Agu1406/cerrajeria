@@ -1,9 +1,10 @@
 ﻿---
 import Layout from '../../components/Layout.astro';
-import Breadcrumb from '../../components/Breadcrumb.astro';
-import CtaLlamar from '../../components/CtaLlamar.astro';
+import HubPageShell from '../../components/HubPageShell.astro';
+import HubHero from '../../components/HubHero.astro';
 import ContactForm from '../../components/ContactForm.astro';
-import { siteConfig } from '../../config/site';
+import Icon from '../../components/Icon.astro';
+import { MEDIA, siteConfig } from '../../config/site';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { isBarrioIndexable, sortBarriosByPriority } from '../../seo/priority-barrios';
 import { getDuplicadoBarrioSeo, buildFaqSchema } from '../../data/verticales-seo';
@@ -40,154 +41,148 @@ const otrasZonas = allBarrios.filter((b) => b.slug !== entry.slug).slice(0, 6);
 const dateModified = entry.data.actualizado?.toISOString().slice(0, 10);
 const noindex = !isBarrioIndexable(entry.data);
 const faqSchema = buildFaqSchema(faqItems, dateModified);
+
+const cuandoItems = [
+  { icon: 'key', text: 'Llave de reserva para dejar en casa o a un familiar.' },
+  { icon: 'car-simple', text: 'Has perdido la llave o el mando y necesitas un duplicado o sustitución.' },
+  { icon: 'wrench', text: 'La llave original está desgastada o el mando no responde bien.' },
+  { icon: 'seal-check', text: 'Compraste el coche con una sola llave y quieres una copia de seguridad.' },
+];
 ---
 
-<Layout {title} {description} breadcrumb={breadcrumb} dateModified={dateModified} {noindex}>
+<Layout {title} {description} breadcrumb={breadcrumb} dateModified={dateModified} {noindex} mainFlush={true}>
   {!noindex && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
-  <article class="space-y-8">
-    <header class="space-y-4">
-      <Breadcrumb items={breadcrumb} />
-      <h1 class="font-extrabold tracking-tight">
-        Duplicado de llaves de coche en {data.nombre}
-      </h1>
-      <p class="text-cream max-w-2xl">
-        {data.intro}
-      </p>
-      <p class="text-cream-muted">
-        {data.llegadaTexto}
-      </p>
-      <div class="flex flex-wrap items-center gap-3 pt-2">
-        <CtaLlamar />
-        <p class="text-cream-muted">
-          Presupuesto sin compromiso en {data.nombre}.
-        </p>
-      </div>
-    </header>
+  <HubPageShell>
+    <HubHero
+      h1={`Duplicado de llaves de coche en ${data.nombre}`}
+      phrase={data.llegadaTexto}
+      heroAlt={MEDIA.photoAlt.hero}
+      heroSrc="/images/duplicado-llaves-coche.webp"
+      breadcrumb={breadcrumb}
+      formIdPrefix={`duplicado-${entry.slug}-hero`}
+      barrio={data.nombre}
+      formTitle={`Consulta en ${data.nombre}, no urgente`}
+      formSubtitle="Para duplicado de llaves de coche: indícanos marca y modelo si lo sabes. Te respondemos lo antes posible."
+    />
 
-    <section class="space-y-4">
-      <h2 class="font-semibold tracking-tight">
-        ¿Cuándo necesitas una copia de llave de coche en {data.nombre}?
-      </h2>
-      <ul class="grid gap-2 text-cream sm:grid-cols-2">
-        <li class="flex gap-2">
-          <span class="text-gold-ink shrink-0" aria-hidden="true">•</span>
-          Llave de reserva para dejar en casa o a un familiar.
-        </li>
-        <li class="flex gap-2">
-          <span class="text-gold-ink shrink-0" aria-hidden="true">•</span>
-          Has perdido la llave o el mando y necesitas un duplicado o sustitución.
-        </li>
-        <li class="flex gap-2">
-          <span class="text-gold-ink shrink-0" aria-hidden="true">•</span>
-          La llave original está desgastada o el mando no responde bien.
-        </li>
-        <li class="flex gap-2">
-          <span class="text-gold-ink shrink-0" aria-hidden="true">•</span>
-          Compraste el coche con una sola llave y quieres una copia de seguridad.
-        </li>
-      </ul>
-    </section>
-
-    <section class="space-y-3 text-cream">
-      <h2 class="font-semibold tracking-tight">
-        Llaves con chip y mandos a distancia
-      </h2>
-      <p>
-        Muchos coches actuales llevan llaves con transponder (chip) o mandos a distancia que
-        requieren programación. Trabajamos con equipos adecuados para la mayoría de marcas. Al
-        llamar podemos orientarte sobre si tu modelo es viable y el tiempo aproximado. Si el
-        vehículo es muy reciente o de gama alta, a veces hay que derivar a un especialista en tu
-        marca. Te lo indicamos con claridad.
-      </p>
-    </section>
-
-    <section class="space-y-3 text-cream">
-      <h2 class="font-semibold tracking-tight">
-        Precio y desplazamiento en {data.nombre}
-      </h2>
-      <p>
-        El precio depende del tipo de llave (mecánica, con chip, mando a distancia) y de la marca
-        del vehículo. Te damos un presupuesto orientativo por teléfono y lo cerramos al ver el
-        coche. Nos desplazamos a {data.nombre} y alrededores. Normalmente podemos atenderte el
-        mismo día o al siguiente según disponibilidad.
-      </p>
-    </section>
-
-    <section class="space-y-3 text-cream">
-      <h2 class="font-semibold tracking-tight">Preguntas frecuentes</h2>
-      <div class="space-y-3">
-        {faqItems.map((item) => (
-          <div class="space-y-1">
-            <h3 class="font-semibold">{item.q}</h3>
-            <p class="text-cream-muted">{item.a}</p>
-          </div>
-        ))}
-      </div>
-      {entry.data.actualizado && (
-        <p class="mt-3 text-cream-muted">
-          Contenido revisado:{' '}
-          <time datetime={entry.data.actualizado.toISOString()}>
-            {entry.data.actualizado.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}
-          </time>
-        </p>
-      )}
-    </section>
-
-    <section class="space-y-2 text-cream">
-      <h2 class="font-semibold tracking-tight mb-2">
-        Otros servicios de cerrajería
-      </h2>
-      <p>
-        Además del duplicado de llaves de coche, hacemos apertura, cambio de cerradura y bombines.
-        Si necesitas un cerrajero urgente 24 horas en {data.nombre}, consulta{' '}
-        <a href={`/cerrajero-urgente-24h/${entry.slug}`} class="text-gold-ink underline">
-          cerrajero 24h en {data.nombre}
+    <section class="section-light barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4">
+        <h2 class="font-semibold tracking-tight">Servicio en {data.nombre}</h2>
+        <p class="text-cream">{data.intro}</p>
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          Llamar ahora · {siteConfig.telefono}
         </a>
-        . Base en{' '}
-        <a href="/cerrajero-urgente-24h/getafe" class="text-gold-ink underline">Getafe</a>
-        {' '}y listado completo en{' '}
-        <a href="/servicios" class="text-gold-ink underline">servicios de cerrajería</a>.
-      </p>
+      </div>
     </section>
 
-    {otrasZonas.length > 0 && (
-      <section class="space-y-3">
-        <h2 class="font-semibold tracking-tight">
-          Duplicado de llaves de coche en otras zonas
-        </h2>
-        <ul class="grid gap-2 sm:grid-cols-2">
-          {otrasZonas.map((other) => (
+    <section class="section-dark barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4">
+        <h2 class="font-semibold tracking-tight">¿Cuándo necesitas una copia en {data.nombre}?</h2>
+        <ul class="barrio-premium-icon-list">
+          {cuandoItems.map((item) => (
             <li>
-              <a
-                href={`${basePath}/${other.slug}`}
-                class="text-gold-ink underline"
-              >
-                Duplicado llaves coche en {other.data.nombre}
-              </a>
+              <Icon name={item.icon} size={22} class="shrink-0 text-gold" />
+              <span>{item.text}</span>
             </li>
           ))}
         </ul>
-        <p class="text-cream-muted">
-          <a href={basePath} class="text-gold-ink underline">Ver duplicado de llaves de coche en Madrid</a>
-        </p>
-      </section>
-    )}
-
-    <div class="flex flex-wrap items-center gap-3">
-      <p class="text-cream">
-        ¿Necesitas presupuesto en {data.nombre}? Llámanos.
-      </p>
-      <a href={siteConfig.telefonoHref} class="btn-call">
-        {siteConfig.telefono}
-      </a>
-    </div>
-
-    <section class="mt-8">
-      <ContactForm
-        barrio={data.nombre}
-        title={`Solicitar presupuesto en ${data.nombre}`}
-        subtitle="Para duplicado de llaves de coche: indícanos marca y modelo si lo sabes. Te respondemos lo antes posible."
-      />
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          Llamar ahora · {siteConfig.telefono}
+        </a>
+      </div>
     </section>
-  </article>
+
+    <section class="section-light barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4 text-cream">
+        <h2 class="font-semibold tracking-tight">Llaves con chip y mandos a distancia</h2>
+        <p>
+          Muchos coches actuales llevan llaves con transponder o mandos a distancia que requieren
+          programación. Trabajamos con equipos adecuados para la mayoría de marcas. Al llamar
+          podemos orientarte sobre si tu modelo es viable y el tiempo aproximado.
+        </p>
+        <h2 class="font-semibold tracking-tight">Precio y desplazamiento en {data.nombre}</h2>
+        <p>
+          El precio depende del tipo de llave y de la marca del vehículo. Te damos un presupuesto
+          orientativo por teléfono y lo cerramos al ver el coche. Nos desplazamos a {data.nombre} y
+          alrededores.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-dark barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4">
+        <h2 class="font-semibold tracking-tight">Preguntas frecuentes</h2>
+        <div class="faq-list">
+          {faqItems.map((item) => (
+            <details class="faq-item">
+              <summary>{item.q}</summary>
+              <div class="faq-a">
+                <p>{item.a}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+        {entry.data.actualizado && (
+          <p class="opacity-80">
+            Contenido revisado:{' '}
+            <time datetime={entry.data.actualizado.toISOString()}>
+              {entry.data.actualizado.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}
+            </time>
+          </p>
+        )}
+      </div>
+    </section>
+
+    <section class="section-light barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4 text-cream">
+        <h2 class="font-semibold tracking-tight">Otros servicios de cerrajería</h2>
+        <p>
+          Además del duplicado de llaves de coche, hacemos apertura, cambio de cerradura y bombines.
+          Si necesitas un cerrajero urgente 24 horas en {data.nombre}, consulta{' '}
+          <a href={`/cerrajero-urgente-24h/${entry.slug}`} class="text-gold-ink underline">
+            cerrajero 24h en {data.nombre}
+          </a>
+          . Base en{' '}
+          <a href="/cerrajero-urgente-24h/getafe" class="text-gold-ink underline">Getafe</a>
+          {' '}y listado completo en{' '}
+          <a href="/servicios" class="text-gold-ink underline">servicios de cerrajería</a>.
+        </p>
+        {otrasZonas.length > 0 && (
+          <>
+            <h2 class="font-semibold tracking-tight">Duplicado en otras zonas</h2>
+            <ul class="grid max-w-xl">
+              {otrasZonas.map((other) => (
+                <li>
+                  <a
+                    href={`${basePath}/${other.slug}`}
+                    class="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--line)] py-3 font-semibold text-cream"
+                  >
+                    <span>Duplicado llaves coche en {other.data.nombre}</span>
+                    <span aria-hidden="true"> →</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p>
+              <a href={basePath} class="text-gold-ink underline">Ver duplicado de llaves de coche en Madrid</a>
+            </p>
+          </>
+        )}
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          Llamar ahora · {siteConfig.telefono}
+        </a>
+      </div>
+    </section>
+
+    <section class="section-light barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner max-w-xl space-y-4">
+        <ContactForm
+          idPrefix={`duplicado-${entry.slug}-footer`}
+          barrio={data.nombre}
+          title={`Solicitar presupuesto en ${data.nombre}`}
+          subtitle="Para duplicado de llaves de coche: indícanos marca y modelo si lo sabes. Te respondemos lo antes posible."
+        />
+      </div>
+    </section>
+  </HubPageShell>
 </Layout>

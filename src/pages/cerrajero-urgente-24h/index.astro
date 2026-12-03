@@ -1,7 +1,10 @@
 ﻿---
 import Layout from '../../components/Layout.astro';
-import Breadcrumb from '../../components/Breadcrumb.astro';
+import HubPageShell from '../../components/HubPageShell.astro';
+import HubHero from '../../components/HubHero.astro';
 import BarrioLink from '../../components/BarrioLink.astro';
+import Icon from '../../components/Icon.astro';
+import ContactForm from '../../components/ContactForm.astro';
 import { siteConfig } from '../../config/site';
 import { getCollection } from 'astro:content';
 import { sortBarriosByPriority, isSurBarrioIndexable, PRIORITY_BARRIO_SLUGS } from '../../seo/priority-barrios';
@@ -53,116 +56,147 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
   .slice(0, 3);
 ---
 
-<Layout {title} {description} breadcrumb={breadcrumb}>
+<Layout {title} {description} breadcrumb={breadcrumb} mainFlush={true}>
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
-  <section class="space-y-6">
-    <Breadcrumb items={breadcrumb} />
-    <h1 class="font-extrabold tracking-tight">
-      Cerrajero urgente 24h por barrios y zonas en Madrid
-    </h1>
-    <p class="text-cream">
-      Somos cerrajeros de urgencia con base en Getafe. Priorizamos el sur de Madrid y también
-      atendemos los 21 distritos de la capital. La apertura sin romper parte desde {precio} con IVA
-      incluido, con precio cerrado antes de actuar.
-    </p>
-    <p class="text-cream">
-      Elige tu zona para ver tiempos de llegada, servicios y el teléfono de urgencias. Si estás en
-      Getafe, la llegada habitual es de 10 a 20 minutos desde Calle Progreso 2. En el resto del sur
-      el margen suele situarse entre 15 y 35 minutos, según el tráfico.
-    </p>
-    <p class="text-cream">
-      Para urgencias llama al{' '}
-      <a href={siteConfig.telefonoHref} class="font-semibold text-gold-ink underline">
-        {siteConfig.telefono}
-      </a>
-      . Si quieres el detalle de aperturas, cerraduras o bombines, consulta también{' '}
-      <a href="/servicios" class="text-gold-ink underline">servicios de cerrajería</a>
-      {' '}o vuelve al{' '}
-      <a href="/" class="text-gold-ink underline">inicio</a>.
-    </p>
+  <HubPageShell>
+    <HubHero
+      h1="Cerrajero urgente 24h por barrios y zonas en Madrid"
+      phrase={`Base en Getafe. Apertura sin romper desde ${precio} con IVA incluido.`}
+      heroAlt="Cerrajero urgente 24 horas en Madrid"
+      breadcrumb={breadcrumb}
+      formIdPrefix="urgente-hub-hero"
+      formTitle="Consulta no urgente"
+      formSubtitle="Si no es una emergencia, escribe y te respondemos lo antes posible."
+    />
 
-    <div class="flex flex-wrap items-center gap-3">
-      <a href={siteConfig.telefonoHref} class="btn-call">
-        Llamar ahora · {siteConfig.telefono}
-      </a>
-      <a href="/cerrajero-urgente-24h/getafe" class="btn-quiet">
-        Base en Getafe
-      </a>
-    </div>
-
-    <section class="space-y-3 pt-2">
-      <h2 class="font-semibold tracking-tight">Zonas prioritarias del sur</h2>
-      <p class="text-cream-muted">
-        Estas fichas concentran la demanda real y están preparadas para indexarse. Empieza por la
-        tuya o por la base en Getafe.
-      </p>
-      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {prioritarios.map((entry) => (
-          <li>
-            <BarrioLink
-              href={`/cerrajero-urgente-24h/${entry.slug}`}
-              title={entry.data.nombre}
-              subtitle={
-                entry.slug === 'getafe'
-                  ? 'Base operativa · 10 a 20 minutos'
-                  : `Cerrajero urgente en ${entry.data.nombre}`
-              }
-            />
-          </li>
-        ))}
-      </ul>
+    <section class="section-light barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4">
+        <h2 class="font-semibold tracking-tight">Cobertura desde Getafe</h2>
+        <p class="text-cream">
+          Somos cerrajeros de urgencia con base en Getafe. Priorizamos el sur de Madrid y también
+          atendemos los 21 distritos de la capital. La apertura sin romper parte desde {precio} con
+          IVA incluido.
+        </p>
+        <p class="text-cream">
+          Elige tu zona para ver tiempos de llegada y el teléfono de urgencias. En Getafe la llegada
+          habitual es de 10 a 20 minutos desde Calle Progreso 2. En el resto del sur el margen suele
+          situarse entre 15 y 35 minutos, según el tráfico.
+        </p>
+        <p class="text-cream">
+          Para el detalle de aperturas o cerraduras, consulta también{' '}
+          <a href="/servicios" class="text-gold-ink underline">servicios de cerrajería</a>
+          {' '}o vuelve al{' '}
+          <a href="/" class="text-gold-ink underline">inicio</a>.
+        </p>
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          Llamar ahora · {siteConfig.telefono}
+        </a>
+      </div>
     </section>
 
-    {resto.length > 0 && (
-      <section class="space-y-3 pt-4">
-        <h2 class="font-semibold tracking-tight">Más barrios y distritos</h2>
-        <p class="text-cream-muted">
-          Cobertura en el resto de la Comunidad. Estas páginas existen para orientar la llamada;
-          la indexación es más conservadora fuera del sur prioritario.
+    <section class="section-dark barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4">
+        <h2 class="flex items-center gap-2 font-semibold tracking-tight">
+          <Icon name="map-pin" size={28} class="shrink-0 text-gold" />
+          Zonas prioritarias del sur
+        </h2>
+        <p class="opacity-80">
+          Estas fichas concentran la demanda real y están preparadas para indexarse. Empieza por la
+          tuya o por la base en Getafe.
         </p>
-        <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {resto.map((entry) => (
+        <ul class="grid max-w-xl">
+          {prioritarios.map((entry) => (
             <li>
               <BarrioLink
                 href={`/cerrajero-urgente-24h/${entry.slug}`}
                 title={entry.data.nombre}
-                subtitle={`Cerrajero urgente en ${entry.data.nombre}`}
+                subtitle={
+                  entry.slug === 'getafe'
+                    ? 'Base operativa · 10 a 20 minutos'
+                    : `Cerrajero urgente en ${entry.data.nombre}`
+                }
               />
             </li>
           ))}
         </ul>
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          Llamar ahora · {siteConfig.telefono}
+        </a>
+      </div>
+    </section>
+
+    {resto.length > 0 && (
+      <section class="section-light barrio-premium-fullbleed">
+        <div class="barrio-premium-fullbleed-inner space-y-4">
+          <h2 class="font-semibold tracking-tight">Más barrios y distritos</h2>
+          <p class="text-cream-muted">
+            Cobertura en el resto de la Comunidad. Estas páginas orientan la llamada. La indexación
+            es más conservadora fuera del sur prioritario.
+          </p>
+          <ul class="grid max-w-xl">
+            {resto.map((entry) => (
+              <li>
+                <BarrioLink
+                  href={`/cerrajero-urgente-24h/${entry.slug}`}
+                  title={entry.data.nombre}
+                  subtitle={`Cerrajero urgente en ${entry.data.nombre}`}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
     )}
 
-    <section class="space-y-3 pt-4">
-      <h2 class="font-semibold tracking-tight">Preguntas frecuentes</h2>
-      <div class="space-y-3 text-cream">
-        {faqItems.map((item) => (
-          <div class="space-y-1">
-            <h3 class="font-semibold">{item.q}</h3>
-            <p>{item.a}</p>
-          </div>
-        ))}
+    <section class="section-dark barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4">
+        <h2 class="font-semibold tracking-tight">Preguntas frecuentes</h2>
+        <div class="faq-list">
+          {faqItems.map((item) => (
+            <details class="faq-item">
+              <summary>{item.q}</summary>
+              <div class="faq-a">
+                <p>{item.a}</p>
+              </div>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
 
     {latestPosts.length > 0 && (
-      <section class="space-y-3 pt-4">
-        <h2 class="font-semibold tracking-tight">Últimas entradas del blog</h2>
-        <ul class="space-y-2">
-          {latestPosts.map((post) => (
-            <li>
-              <a href={`/blog/${post.slug}`} class="text-cream hover:text-gold-ink hover:underline">
-                {post.data.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p>
-          <a href="/blog" class="text-gold-ink hover:underline">Ver todo el blog</a>
-        </p>
+      <section class="section-light barrio-premium-fullbleed">
+        <div class="barrio-premium-fullbleed-inner space-y-4">
+          <h2 class="font-semibold tracking-tight">Últimas entradas del blog</h2>
+          <ul class="grid max-w-xl">
+            {latestPosts.map((post) => (
+              <li>
+                <a
+                  href={`/blog/${post.slug}`}
+                  class="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--line)] py-3 font-semibold text-cream"
+                >
+                  <span>{post.data.title}</span>
+                  <span aria-hidden="true"> →</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p>
+            <a href="/blog" class="text-gold-ink underline">Ver todo el blog</a>
+          </p>
+        </div>
       </section>
     )}
-  </section>
+
+    <section class="section-light barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner max-w-xl space-y-4">
+        <ContactForm
+          idPrefix="urgente-hub-footer"
+          title="Consulta no urgente"
+          subtitle="Si no es una emergencia, escribe y te respondemos lo antes posible."
+        />
+      </div>
+    </section>
+  </HubPageShell>
 </Layout>

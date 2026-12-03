@@ -1,9 +1,9 @@
 ﻿---
 import Layout from '../../components/Layout.astro';
-import Breadcrumb from '../../components/Breadcrumb.astro';
-import CtaLlamar from '../../components/CtaLlamar.astro';
+import HubPageShell from '../../components/HubPageShell.astro';
+import HubHero from '../../components/HubHero.astro';
 import ContactForm from '../../components/ContactForm.astro';
-import { siteConfig } from '../../config/site';
+import { MEDIA, siteConfig } from '../../config/site';
 import { servicios } from '../../data/servicios';
 import {
   getServicioCoreSeo,
@@ -95,30 +95,25 @@ const relatedPosts = blogNeedle
   : [];
 ---
 
-<Layout {title} {description} breadcrumb={breadcrumb}>
+<Layout {title} {description} breadcrumb={breadcrumb} mainFlush={true}>
   {faqSchema && (
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   )}
 
-  <article class="space-y-8">
-    <header class="space-y-4">
-      <Breadcrumb items={breadcrumb} />
-      <h1 class="font-extrabold tracking-tight">
-        {servicio.nombre} en Madrid
-      </h1>
-      <p class="text-cream max-w-2xl">
-        {servicio.descripcionCorta} Trabajamos en toda la Comunidad de Madrid y nos desplazamos a domicilio cuando hace falta. Base operativa en Getafe.
-      </p>
-      <div class="flex flex-wrap items-center gap-3 pt-2">
-        <CtaLlamar />
-        <p class="text-cream-muted">
-          Presupuesto sin compromiso. Urgencias 24 horas.
-        </p>
-      </div>
-    </header>
+  <HubPageShell>
+    <HubHero
+      h1={`${servicio.nombre} en Madrid`}
+      phrase={`${servicio.descripcionCorta} Base en Getafe. Urgencias 24 horas.`}
+      heroAlt={MEDIA.photoAlt.hero}
+      breadcrumb={breadcrumb}
+      formIdPrefix={`servicio-${servicio.slug}-hero`}
+      formTitle={`Solicitar presupuesto de ${servicio.nombre}`}
+      formSubtitle="Para consultas no urgentes o presupuestos. Te respondemos lo antes posible."
+    />
 
     {isCambioCerradura && (
-      <section class="space-y-3 text-cream">
+      <section class="section-light barrio-premium-fullbleed">
+        <div class="barrio-premium-fullbleed-inner space-y-3 text-cream">
         <h2 class="font-semibold tracking-tight text-cream">
           Cambio de bombín, cilindro o cerradura completa
         </h2>
@@ -131,16 +126,21 @@ const relatedPosts = blogNeedle
           {' '}o una{' '}
           <a href={`${basePath}/apertura-puertas`} class="text-gold-ink underline">apertura de puertas</a>, también lo cubrimos.
         </p>
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          Llamar ahora · {siteConfig.telefono}
+        </a>
+        </div>
       </section>
     )}
 
     {isAperturaPuertas && (
-      <section class="space-y-3 text-cream">
+      <section class="section-light barrio-premium-fullbleed">
+        <div class="barrio-premium-fullbleed-inner space-y-3 text-cream">
         <h2 class="font-semibold tracking-tight text-cream">
           Apertura sin romper desde {precio} con IVA incluido
         </h2>
         <p>
-          Abrimos puertas de vivienda, locales y portales priorizando técnicas no destructivas: llave dentro, llave perdida, bombín atascado o puerta blindada y acorazada. Te damos precio orientativo por teléfono y lo confirmamos en el sitio antes de empezar.
+          Abrimos puertas de vivienda, locales y portales priorizando técnicas no destructivas. Llave dentro, llave perdida, bombín atascado o puerta blindada y acorazada. Te damos precio orientativo por teléfono y lo confirmamos en el sitio antes de empezar.
         </p>
         <p>
           Atendemos urgencias las 24 horas en Madrid y el sur, con base en Getafe. El material habitual de una apertura estándar va incluido. Si hay que forzar o el trabajo no encaja en ese supuesto, te lo decimos antes de actuar.
@@ -151,11 +151,16 @@ const relatedPosts = blogNeedle
           {' '}y{' '}
           <a href={`${basePath}/bombines-seguridad`} class="text-gold-ink underline">bombines de seguridad</a>.
         </p>
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          Llamar ahora · {siteConfig.telefono}
+        </a>
+        </div>
       </section>
     )}
 
     {isBombines && (
-      <section class="space-y-3 text-cream">
+      <section class="section-light barrio-premium-fullbleed">
+        <div class="barrio-premium-fullbleed-inner space-y-3 text-cream">
         <h2 class="font-semibold tracking-tight text-cream">
           Bombín antibumping, antiganzúa y antitaladro
         </h2>
@@ -172,11 +177,16 @@ const relatedPosts = blogNeedle
           <a href={`${basePath}/cambio-cerradura`} class="text-gold-ink underline">cambio de cerradura completa</a>
           {' '}cuando hace falta.
         </p>
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          Llamar ahora · {siteConfig.telefono}
+        </a>
+        </div>
       </section>
     )}
 
     {isAperturaVehiculos && (
-      <section class="space-y-3 text-cream">
+      <section class="section-light barrio-premium-fullbleed">
+        <div class="barrio-premium-fullbleed-inner space-y-3 text-cream">
         <h2 class="font-semibold tracking-tight text-cream">
           Apertura de coches sin romper cristales
         </h2>
@@ -189,11 +199,16 @@ const relatedPosts = blogNeedle
           {' '}es el servicio adecuado. Para viviendas, mira{' '}
           <a href={`${basePath}/apertura-puertas`} class="text-gold-ink underline">apertura de puertas</a>.
         </p>
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          Llamar ahora · {siteConfig.telefono}
+        </a>
+        </div>
       </section>
     )}
 
     {isInstalacionCerradura && (
-      <section class="space-y-3 text-cream">
+      <section class="section-light barrio-premium-fullbleed">
+        <div class="barrio-premium-fullbleed-inner space-y-3 text-cream">
         <h2 class="font-semibold tracking-tight text-cream">
           Montaje de cerraduras y cerrojos en la entrada
         </h2>
@@ -207,11 +222,16 @@ const relatedPosts = blogNeedle
           <a href={`${basePath}/bombines-seguridad`} class="text-gold-ink underline">bombines de alta seguridad</a>
           {' '}cuando hay stock.
         </p>
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          Llamar ahora · {siteConfig.telefono}
+        </a>
+        </div>
       </section>
     )}
 
     {isDuplicadoDomicilio && (
-      <section class="space-y-3 text-cream">
+      <section class="section-light barrio-premium-fullbleed">
+        <div class="barrio-premium-fullbleed-inner space-y-3 text-cream">
         <h2 class="font-semibold tracking-tight text-cream">
           Copia de llaves de casa, portal o negocio
         </h2>
@@ -225,11 +245,16 @@ const relatedPosts = blogNeedle
           <a href={`${basePath}/cambio-cerradura`} class="text-gold-ink underline">cambio de cerradura</a>
           {' '}además de las copias.
         </p>
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          Llamar ahora · {siteConfig.telefono}
+        </a>
+        </div>
       </section>
     )}
 
     {isOscilobatientes && (
-      <section class="space-y-3 text-cream">
+      <section class="section-light barrio-premium-fullbleed">
+        <div class="barrio-premium-fullbleed-inner space-y-3 text-cream">
         <h2 class="font-semibold tracking-tight text-cream">
           Ajuste de oscilobatientes que no cierran
         </h2>
@@ -242,11 +267,16 @@ const relatedPosts = blogNeedle
           . Para puertas de entrada que rozan, el servicio es{' '}
           <a href={`${basePath}/ajuste-puertas`} class="text-gold-ink underline">ajuste de puertas</a>.
         </p>
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          Llamar ahora · {siteConfig.telefono}
+        </a>
+        </div>
       </section>
     )}
 
     {isOsciloparalelas && (
-      <section class="space-y-3 text-cream">
+      <section class="section-light barrio-premium-fullbleed">
+        <div class="barrio-premium-fullbleed-inner space-y-3 text-cream">
         <h2 class="font-semibold tracking-tight text-cream">
           Herrajes de ventanas osciloparalelas
         </h2>
@@ -259,11 +289,16 @@ const relatedPosts = blogNeedle
           . Si el problema es una puerta de paso o de entrada, mira{' '}
           <a href={`${basePath}/ajuste-puertas`} class="text-gold-ink underline">ajuste y reparación de puertas</a>.
         </p>
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          Llamar ahora · {siteConfig.telefono}
+        </a>
+        </div>
       </section>
     )}
 
     {isAjustePuertas && (
-      <section class="space-y-3 text-cream">
+      <section class="section-light barrio-premium-fullbleed">
+        <div class="barrio-premium-fullbleed-inner space-y-3 text-cream">
         <h2 class="font-semibold tracking-tight text-cream">
           Puertas que rozan o no encajan el pestillo
         </h2>
@@ -277,94 +312,106 @@ const relatedPosts = blogNeedle
           <a href={`${basePath}/instalacion-cerradura`} class="text-gold-ink underline">instalación de cerradura</a>
           . Las ventanas tienen sus propias fichas de oscilobatientes y osciloparalelas.
         </p>
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          Llamar ahora · {siteConfig.telefono}
+        </a>
+        </div>
       </section>
     )}
 
-    <section class="space-y-3">
+    <section class="section-dark barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4">
       <h2 class="font-semibold tracking-tight">
         Atendemos en toda la Comunidad de Madrid
       </h2>
-      <p class="text-cream">
-        Este servicio está disponible en los mismos barrios y zonas donde prestamos cerrajería urgente. Priorizamos Getafe, Villaverde, Valdemoro, Fuenlabrada, Parla, Leganés y el sur de Madrid. También el resto de la Comunidad.
+      <p>
+        Este servicio está disponible en los mismos barrios y zonas donde prestamos cerrajería urgente. Priorizamos Getafe y el sur de Madrid. También el resto de la Comunidad.
       </p>
       <p class="flex flex-wrap gap-x-4 gap-y-2">
-        <a href="/cerrajero-urgente-24h/getafe" class="font-semibold text-gold-ink underline">
+        <a href="/cerrajero-urgente-24h/getafe" class="font-semibold underline">
           Cerrajero urgente en Getafe (base)
         </a>
-        <a href="/cerrajero-urgente-24h" class="font-semibold text-gold-ink underline">
+        <a href="/cerrajero-urgente-24h" class="font-semibold underline">
           Ver barrios y zonas donde atendemos
         </a>
       </p>
+      <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+        Llamar ahora · {siteConfig.telefono}
+      </a>
+      </div>
     </section>
 
     {faqItems.length > 0 && (
-      <section class="space-y-3">
+      <section class="section-light barrio-premium-fullbleed">
+        <div class="barrio-premium-fullbleed-inner space-y-4">
         <h2 class="font-semibold tracking-tight">Preguntas frecuentes</h2>
-        <div class="space-y-3 text-cream">
+        <div class="faq-list">
           {faqItems.map((item) => (
-            <div class="space-y-1">
-              <h3 class="font-semibold">{item.q}</h3>
-              <p>{item.a}</p>
-            </div>
+            <details class="faq-item">
+              <summary>{item.q}</summary>
+              <div class="faq-a">
+                <p>{item.a}</p>
+              </div>
+            </details>
           ))}
+        </div>
         </div>
       </section>
     )}
 
     {relatedPosts.length > 0 && (
-      <section class="space-y-3">
+      <section class="section-dark barrio-premium-fullbleed">
+        <div class="barrio-premium-fullbleed-inner space-y-4">
         <h2 class="font-semibold tracking-tight">Casos relacionados en el blog</h2>
-        <ul class="space-y-2">
+        <ul class="grid max-w-xl">
           {relatedPosts.map((post) => (
             <li>
-              <a href={`/blog/${post.slug}`} class="text-gold-ink underline">
-                {post.data.title}
+              <a href={`/blog/${post.slug}`} class="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--line)] py-3 font-semibold">
+                <span>{post.data.title}</span>
+                <span aria-hidden="true"> →</span>
               </a>
             </li>
           ))}
         </ul>
+        </div>
       </section>
     )}
 
-    <section class="space-y-2 text-cream">
-      <h2 class="font-semibold tracking-tight mb-2">
+    <section class="section-light barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4 text-cream">
+      <h2 class="font-semibold tracking-tight">
         Otros servicios de cerrajería
       </h2>
-      <p class="mb-3">
+      <p>
         Si necesitas otro trabajo, el listado completo está en la página de servicios. Para urgencias 24 horas por zona, consulta los barrios.
       </p>
-      <ul class="flex flex-wrap gap-x-2 gap-y-1">
-        {otrosServicios.map((s, i) => (
-          <li class="inline">
-            <a href={`${basePath}/${s.slug}`} class="text-gold-ink underline">
-              {s.nombre}
+      <ul class="grid max-w-xl">
+        {otrosServicios.map((s) => (
+          <li>
+            <a href={`${basePath}/${s.slug}`} class="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--line)] py-3 font-semibold text-cream">
+              <span>{s.nombre}</span>
+              <span aria-hidden="true"> →</span>
             </a>
-            {i < otrosServicios.length - 1 && <span class="text-cream-muted"> · </span>}
           </li>
         ))}
       </ul>
-      <p class="mt-2">
+      <p>
         <a href={basePath} class="text-gold-ink underline">Ver todos los servicios</a>
       </p>
+      <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+        Llamar ahora · {siteConfig.telefono}
+      </a>
+      </div>
     </section>
 
-    <div class="flex flex-wrap items-center gap-3">
-      <p class="text-cream">
-        ¿Necesitas presupuesto o es una urgencia? Llámanos.
-      </p>
-      <a
-        href={siteConfig.telefonoHref}
-        class="btn-call"
-      >
-        {siteConfig.telefono}
-      </a>
-    </div>
-
-    <section class="mt-8">
+    <section class="section-light barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner max-w-xl space-y-4">
       <ContactForm
+        idPrefix={`servicio-${servicio.slug}-footer`}
         title={`Solicitar presupuesto de ${servicio.nombre}`}
         subtitle="Para consultas no urgentes o presupuestos. Te respondemos lo antes posible."
       />
+      </div>
     </section>
-  </article>
+  </HubPageShell>
 </Layout>

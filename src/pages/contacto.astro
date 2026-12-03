@@ -1,7 +1,9 @@
 ﻿---
 import Layout from '../components/Layout.astro';
-import Breadcrumb from '../components/Breadcrumb.astro';
+import HubPageShell from '../components/HubPageShell.astro';
+import HubHero from '../components/HubHero.astro';
 import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
 import { siteConfig } from '../config/site';
 
 const title = 'Contacto cerrajeros 24h Madrid | Teléfono y formulario';
@@ -17,66 +19,75 @@ const direccion = siteConfig.direccion;
 const mapsHref = siteConfig.googleMapsUrl || '';
 ---
 
-<Layout {title} {description} breadcrumb={breadcrumb}>
-  <section class="grid gap-8 lg:grid-cols-[1.2fr_minmax(0,1fr)]">
-    <div class="space-y-5">
-      <Breadcrumb items={breadcrumb} />
-      <h1 class="font-extrabold tracking-tight">
-        Contacto cerrajeros 24h en {siteConfig.ciudadPrincipal}
-      </h1>
-      <p class="text-cream">
-        Para emergencias, la forma más rápida de hablar con nosotros es por teléfono. Si tu consulta no es urgente,
-        también puedes usar el formulario y te responderemos lo antes posible.
-      </p>
+<Layout {title} {description} breadcrumb={breadcrumb} mainFlush={true}>
+  <HubPageShell>
+    <HubHero
+      h1={`Contacto cerrajeros 24h en ${siteConfig.ciudadPrincipal}`}
+      phrase="Para emergencias llama. Si no es urgente, usa el formulario."
+      heroAlt="Cerrajero urgente 24 horas en Madrid"
+      breadcrumb={breadcrumb}
+      formIdPrefix="contacto-hero"
+      formTitle="Formulario de contacto (no urgente)"
+      formSubtitle="Úsalo para presupuestos, dudas sobre cerraduras o trabajos planificados."
+    />
 
-      <div class="space-y-2">
-        <h2 class="font-semibold text-cream">
+    <section class="section-dark barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4">
+        <h2 class="flex items-center gap-2 font-semibold tracking-tight">
+          <Icon name="phone" size={28} class="shrink-0 text-gold" />
           Urgencias 24 horas
         </h2>
         <p>
           Teléfono directo:{' '}
-          <a href={siteConfig.telefonoHref} class="font-semibold text-gold-ink underline">
+          <a href={siteConfig.telefonoHref} class="font-semibold underline">
             {siteConfig.telefono}
           </a>
         </p>
-        <p class="text-cream-muted">
-          Disponible todos los días del año, incluyendo noches y festivos.
+        <p class="opacity-90">
+          Disponible todos los días del año, incluidas noches y festivos.
         </p>
-      </div>
-
-      {direccion && (
-        <div class="space-y-2">
-          <h2 class="font-semibold text-cream">
-            Dónde estamos
-          </h2>
-          <p class="text-cream">
-            {direccion.calle}<br />
-            {direccion.codigoPostal} {direccion.localidad}, {siteConfig.ciudadPrincipal}
-          </p>
-          <p class="text-cream-muted">
-            Base operativa a domicilio. Atención por teléfono y WhatsApp; no es un local de venta al público.
-          </p>
-          {mapsHref && (
+        {direccion && (
+          <>
+            <h2 class="flex items-center gap-2 font-semibold tracking-tight">
+              <Icon name="map-pin" size={28} class="shrink-0 text-gold" />
+              Dónde estamos
+            </h2>
             <p>
-              <a
-                href={mapsHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 font-semibold text-gold-ink underline"
-              >
-                Ver en Google Maps
-              </a>
+              {direccion.calle}<br />
+              {direccion.codigoPostal} {direccion.localidad}, {siteConfig.ciudadPrincipal}
             </p>
-          )}
-        </div>
-      )}
-    </div>
+            <p class="opacity-90">
+              Base operativa a domicilio. Atención por teléfono y WhatsApp. No es un local de venta
+              al público.
+            </p>
+            {mapsHref && (
+              <p>
+                <a
+                  href={mapsHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 font-semibold underline"
+                >
+                  Ver en Google Maps
+                </a>
+              </p>
+            )}
+          </>
+        )}
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          Llamar ahora · {siteConfig.telefono}
+        </a>
+      </div>
+    </section>
 
-    <aside>
-      <ContactForm
-        title="Formulario de contacto (no urgente)"
-        subtitle="Úsalo para presupuestos, dudas sobre cerraduras o trabajos planificados."
-      />
-    </aside>
-  </section>
+    <section class="section-light barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner max-w-xl space-y-4">
+        <ContactForm
+          idPrefix="contacto-footer"
+          title="Formulario de contacto (no urgente)"
+          subtitle="Úsalo para presupuestos, dudas sobre cerraduras o trabajos planificados."
+        />
+      </div>
+    </section>
+  </HubPageShell>
 </Layout>

@@ -23,7 +23,7 @@ async function expectNoSeriousAxe(page: import('@playwright/test').Page) {
 }
 
 test.describe('Verticales smoke', () => {
-  test('hub duplicado: H1, breadcrumb, FAQ y axe', async ({ page }) => {
+  test('hub duplicado: H1, breadcrumb, FAQ, form hero móvil/desktop y axe', async ({ page }) => {
     await page.goto('/duplicado-llaves-coche');
     await acceptCookies(page);
 
@@ -33,8 +33,14 @@ test.describe('Verticales smoke', () => {
     await expect(page.getByRole('heading', { name: 'Zonas prioritarias del sur' })).toBeVisible();
     await expect(page.getByRole('link', { name: /ficha de Getafe/i }).first()).toBeVisible();
 
-    const faqHeadings = page.locator('h2:has-text("Preguntas frecuentes") ~ div h3');
-    await expect(faqHeadings).toHaveCount(4);
+    const faqItems = page.locator('.faq-item summary');
+    await expect(faqItems).toHaveCount(4);
+
+    const heroForm = page.locator('.barrio-premium-hero-form');
+    await expect(heroForm).toBeAttached();
+    await expect(heroForm).toBeHidden();
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(heroForm).toBeVisible();
 
     await expectNoSeriousAxe(page);
   });
@@ -48,8 +54,8 @@ test.describe('Verticales smoke', () => {
     await expect(page.getByRole('heading', { name: 'Preguntas frecuentes' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Zonas prioritarias del sur' })).toBeVisible();
 
-    const faqHeadings = page.locator('h2:has-text("Preguntas frecuentes") ~ div h3');
-    await expect(faqHeadings).toHaveCount(4);
+    const faqItems = page.locator('.faq-item summary');
+    await expect(faqItems).toHaveCount(4);
 
     await expectNoSeriousAxe(page);
   });
@@ -63,8 +69,8 @@ test.describe('Verticales smoke', () => {
     await expect(page.getByRole('heading', { name: 'Preguntas frecuentes' })).toBeVisible();
     await expect(page.getByRole('link', { name: /cerrajero 24h en Getafe/i })).toBeVisible();
 
-    const faqHeadings = page.locator('h2:has-text("Preguntas frecuentes") ~ div h3');
-    await expect(faqHeadings).toHaveCount(4);
+    const faqItemsDup = page.locator('.faq-item summary');
+    await expect(faqItemsDup).toHaveCount(4);
 
     await expectNoSeriousAxe(page);
   });
@@ -78,8 +84,8 @@ test.describe('Verticales smoke', () => {
     await expect(page.getByRole('heading', { name: 'Preguntas frecuentes' })).toBeVisible();
     await expect(page.getByRole('link', { name: /cerrajero 24h en Getafe/i })).toBeVisible();
 
-    const faqHeadings = page.locator('h2:has-text("Preguntas frecuentes") ~ div h3');
-    await expect(faqHeadings).toHaveCount(4);
+    const faqItemsAnti = page.locator('.faq-item summary');
+    await expect(faqItemsAnti).toHaveCount(4);
 
     await expectNoSeriousAxe(page);
   });

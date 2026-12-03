@@ -18,7 +18,7 @@ const { items } = Astro.props as Props;
       <>
         {i > 0 ? <span class="mx-1">/</span> : null}
         {showLink ? (
-          <a href={item.path!} class="hover:text-gold-ink">{item.name}</a>
+          <a href={item.path!} class="font-medium text-cream underline hover:text-gold-ink">{item.name}</a>
         ) : (
           <span class="text-cream-muted">{item.name}</span>
         )}

@@ -1,9 +1,10 @@
 ---
 import Layout from '../../components/Layout.astro';
-import Breadcrumb from '../../components/Breadcrumb.astro';
-import CtaLlamar from '../../components/CtaLlamar.astro';
 import ContactForm from '../../components/ContactForm.astro';
-import { siteConfig } from '../../config/site';
+import HubPageShell from '../../components/HubPageShell.astro';
+import HubHero from '../../components/HubHero.astro';
+import Icon from '../../components/Icon.astro';
+import { MEDIA, siteConfig } from '../../config/site';
 import { servicios } from '../../data/servicios';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { buildBarrioUrgenteDescription, buildBarrioUrgenteTitle } from '../../seo/snippets';
@@ -14,6 +15,7 @@ import SurBarrioExtras from '../../components/SurBarrioExtras.astro';
 import { requireBarrioPremium } from '../../data/barrios-premium';
 import { getSurBarrioZona } from '../../data/sur-barrio-zonas';
 import { WHATSAPP_PREFILL, whatsappPageUrlSuffix } from '../../i18n/ui';
+import { iconForServicioSlug } from '../../i18n/home';
 
 export async function getStaticPaths() {
   const entries = await getCollection('barrios');
@@ -130,7 +132,7 @@ const noindex = !isBarrioIndexable(entry.data);
   breadcrumb={breadcrumb}
   dateModified={dateModified}
   {noindex}
-  mainFlush={isPremium}
+  mainFlush={true}
 >
   {!noindex && <script type="application/ld+json" set:html={JSON.stringify(faqSchemaBarrio)} />}
   {!noindex && serviceSchemaPremium && (
@@ -165,224 +167,218 @@ const noindex = !isBarrioIndexable(entry.data);
       />
     </div>
   ) : (
-  <section class="space-y-6">
-    <Breadcrumb items={breadcrumb} />
-    <h1 class="font-extrabold tracking-tight">
-      {h1}
-    </h1>
-    <p class="text-cream">
-      Servicio de cerrajería urgente en {data.nombre} y alrededores. Apertura de puertas sin daños desde{' '}
-      <strong class="text-cream">{siteConfig.precioAperturaDesde} IVA incl.</strong>, cambio de
-      cerraduras y refuerzo de seguridad en viviendas, locales y comunidades de vecinos.
-    </p>
-    <p class="text-cream">
-      {data.introExtra}
-    </p>
+  <HubPageShell>
+    <HubHero
+      h1={h1}
+      phrase={`Apertura sin romper desde ${siteConfig.precioAperturaDesde} IVA incl. ${data.llegadaTexto}`}
+      heroAlt={MEDIA.photoAlt.hero}
+      breadcrumb={breadcrumb}
+      formIdPrefix={`urgente-${entry.slug}-hero`}
+      barrio={data.nombre}
+      formTitle={`Consulta en ${data.nombre}, no urgente`}
+      formSubtitle="Presupuestos, dudas o trabajos planificados en esta zona."
+    />
 
-    <div class="flex flex-wrap items-center gap-3">
-      <CtaLlamar label="Llamar ahora" showPhone={false} />
-      <a
-        href={whatsappHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-quiet"
-      >
-        WhatsApp
-      </a>
-      <p class="text-cream-muted">
-        {data.llegadaTexto}
-      </p>
-    </div>
-
-    <p class="mt-2 text-cream">
-      Apertura sin romper desde {siteConfig.precioAperturaDesde} IVA incl.{' '}
-      <a href={siteConfig.telefonoHref} class="font-semibold text-gold-ink underline">
-        {siteConfig.telefono}
-      </a>
-    </p>
-
-    {showReseñas && !surBarrioZona && (
-      <p class="mt-4 text-cream">
-        <span aria-label={`Valoración: ${reseñas.valoracionMedia} de 5`}>{reseñas.valoracionMedia} de 5</span>
-        {' '}· {reseñas.totalResenas} reseñas en Google
-        {siteConfig.googleMapsUrl && (
-          <a href={siteConfig.googleMapsUrl} target="_blank" rel="noopener noreferrer" class="text-gold-ink underline">Ver reseñas</a>
-        )}
-      </p>
-    )}
-
-    {surBarrioZona && <SurBarrioExtras zona={surBarrioZona} />}
-
-    {!surBarrioZona && (
-    <section class="mt-8 space-y-2 text-cream">
-      <h2 class="font-semibold tracking-tight">
-        Cerrajeros en {data.nombre}: urgente y a domicilio
-      </h2>
-      <p>
-        Servicio de <strong>cerrajero urgente 24 horas</strong> en {data.nombre} y alrededores: apertura de puertas sin daños, cambio de cerraduras y bombines, y arreglo de ventanas. Atendemos a domicilio las 24 horas todos los días del año.
-      </p>
-    </section>
-    )}
-
-    {!surBarrioZona && (
-    <ul class="mt-6 space-y-4">
-      <li>
-        <h2 class="mb-2 font-semibold">Urgencias sin daños</h2>
+    <section class="section-light barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4">
+        <h2 class="font-semibold tracking-tight">Cerrajero urgente en {data.nombre}</h2>
         <p class="text-cream">
-          Apertura de puertas blindadas y acorazadas sin romper la cerradura siempre que sea posible. Explicamos
-          el trabajo antes de empezar.
+          Servicio de cerrajería urgente en {data.nombre} y alrededores. Apertura de puertas sin
+          daños desde{' '}
+          <strong>{siteConfig.precioAperturaDesde} IVA incl.</strong>, cambio de cerraduras y
+          refuerzo de seguridad en viviendas, locales y comunidades de vecinos.
         </p>
-      </li>
-      <li>
-        <h2 class="mb-2 font-semibold">Cambio e instalación de cerraduras</h2>
-        <p class="text-cream">
-          Cambiamos e instalamos cerraduras y bombines de alta seguridad, con opciones antibumping y antitaladro
-          para viviendas y locales en {data.nombre}.
-        </p>
-      </li>
-      <li>
-        <h2 class="mb-2 font-semibold">Ventanas y herrajes</h2>
-        <p class="text-cream">
-          Arreglo de ventanas oscilobatientes y osciloparalelas, así como ajuste de herrajes y cierres que no
-          encajan bien.
-        </p>
-      </li>
-    </ul>
-    )}
-
-    {!surBarrioZona && (
-    <section class="mt-8 space-y-3 text-cream">
-      <h2 class="font-semibold tracking-tight">
-        Servicios habituales de cerrajería en {data.nombre}
-      </h2>
-      <p class="text-cream-muted">
-        Trabajamos a diario con aperturas urgentes, cambios de cerradura y arreglos de ventanas. Estos son algunos
-        de los servicios más demandados:
-      </p>
-      <ul class="grid gap-2">
-        {servicios.slice(0, 5).map((servicio) => (
-          <li>• {servicio.nombre}</li>
-        ))}
-      </ul>
-      <p class="text-cream-muted">
-        Si necesitas un trabajo de cerrajería diferente en {data.nombre}, llámanos y te diremos al momento si
-        podemos ayudarte.
-      </p>
-    </section>
-    )}
-
-    <section class="mt-8 space-y-3 text-cream">
-      <h2 class="font-semibold tracking-tight">
-        Cómo trabajamos en {data.nombre}
-      </h2>
-      <p class="text-cream-muted">
-        {data.comoTrabajamos}
-      </p>
-    </section>
-
-    <section class="mt-8 space-y-3 text-cream">
-      <h2 class="font-semibold tracking-tight">
-        Preguntas frecuentes sobre cerrajería urgente en {data.nombre}
-      </h2>
-      <div class="space-y-3 text-cream">
-        {faqItems.map((item) => (
-          <p>
-            <strong>{item.q}</strong> {item.a}
+        <p class="text-cream">{data.introExtra}</p>
+        {showReseñas && !surBarrioZona && (
+          <p class="text-cream">
+            <span aria-label={`Valoración: ${reseñas.valoracionMedia} de 5`}>{reseñas.valoracionMedia} de 5</span>
+            {' '}· {reseñas.totalResenas} reseñas en Google
+            {siteConfig.googleMapsUrl && (
+              <a href={siteConfig.googleMapsUrl} target="_blank" rel="noopener noreferrer" class="text-gold-ink underline">Ver reseñas</a>
+            )}
           </p>
-        ))}
-      </div>
-      {entry.data.actualizado && (
-        <p class="mt-3 text-cream-muted">
-          Contenido revisado: <time datetime={entry.data.actualizado.toISOString()}>{entry.data.actualizado.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}</time>
-        </p>
-      )}
-    </section>
-
-    <section class="mt-8 text-cream-muted">
-      <p>
-        Si quieres ver el detalle de todos los trabajos que realizamos como aperturas, cambios de cerradura o arreglos
-        de ventanas, puedes visitar la página de{' '}
-        <a href="/servicios" class="text-gold-ink underline decoration-gold/60 hover:decoration-gold">
-          servicios de cerrajería
+        )}
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          Llamar ahora · {siteConfig.telefono}
         </a>
-        .
-      </p>
+      </div>
     </section>
 
-    {otrasZonas.length > 0 && (
-      <section class="mt-8 space-y-3">
-        <h2 class="font-semibold tracking-tight">
-          Otras zonas donde atendemos
-        </h2>
-        <ul class="grid gap-2 sm:grid-cols-2">
-          {otrasZonas.map((other) => (
-            <li>
-              <a
-                href={`${basePath}/${other.slug}`}
-                class="text-cream hover:text-gold-ink underline"
-              >
-                Cerrajero 24h en {other.data.nombre}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p class="text-cream-muted">
-          <a href={basePath} class="text-gold-ink underline">Ver todas las zonas</a>
-        </p>
+    {surBarrioZona && (
+      <section class="section-dark barrio-premium-fullbleed">
+        <div class="barrio-premium-fullbleed-inner">
+          <SurBarrioExtras zona={surBarrioZona} />
+        </div>
       </section>
     )}
 
-    {latestPosts.length > 0 && (
-      <section class="mt-10 space-y-3">
-        <h2 class="font-semibold tracking-tight">
-          Últimas entradas del blog
-        </h2>
-        <ul class="space-y-2">
-          {latestPosts.map((post) => (
+    {!surBarrioZona && (
+      <section class="section-dark barrio-premium-fullbleed">
+        <div class="barrio-premium-fullbleed-inner space-y-4">
+          <h2 class="font-semibold tracking-tight">
+            Cerrajeros en {data.nombre}: urgente y a domicilio
+          </h2>
+          <p>
+            Servicio de <strong>cerrajero urgente 24 horas</strong> en {data.nombre} y alrededores.
+            Apertura de puertas sin daños, cambio de cerraduras y bombines, y arreglo de ventanas.
+            Atendemos a domicilio las 24 horas todos los días del año.
+          </p>
+          <ul class="barrio-premium-icon-list">
             <li>
-              <a
-                href={`/blog/${post.slug}`}
-                class="text-cream hover:text-gold-ink underline"
-              >
-                {post.data.title}
-              </a>
-              <time datetime={post.data.pubDate.toISOString()} class="ml-2 text-cream-muted">
-                {post.data.pubDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })}
-              </time>
+              <Icon name="door-open" size={22} class="shrink-0 text-gold" />
+              <span>Apertura de puertas blindadas y acorazadas sin romper la cerradura cuando es posible.</span>
             </li>
-          ))}
-        </ul>
-        <p class="mt-3 text-cream-muted">
-          <a href="/blog" class="text-gold-ink underline">Ver todo el blog</a>
-        </p>
+            <li>
+              <Icon name="lock-key" size={22} class="shrink-0 text-gold" />
+              <span>Cambio e instalación de cerraduras y bombines de alta seguridad en {data.nombre}.</span>
+            </li>
+            <li>
+              <Icon name="windows-logo" size={22} class="shrink-0 text-gold" />
+              <span>Arreglo de ventanas oscilobatientes y osciloparalelas, y ajuste de herrajes.</span>
+            </li>
+          </ul>
+          <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+            Llamar ahora · {siteConfig.telefono}
+          </a>
+        </div>
       </section>
     )}
 
-    <div class="mt-10 flex flex-wrap items-center gap-3">
-      <p class="text-cream">
-        ¿Urgencia ahora? Llámanos y te atendemos en minutos.
-      </p>
-      <a
-        href={siteConfig.telefonoHref}
-        class="btn-call"
-      >
-        {siteConfig.telefono}
-      </a>
-    </div>
+    {!surBarrioZona && (
+      <section class="section-light barrio-premium-fullbleed">
+        <div class="barrio-premium-fullbleed-inner space-y-4">
+          <h2 class="font-semibold tracking-tight">
+            Servicios habituales de cerrajería en {data.nombre}
+          </h2>
+          <p class="text-cream-muted">
+            Trabajamos a diario con aperturas urgentes, cambios de cerradura y arreglos de ventanas.
+          </p>
+          <ul class="grid">
+            {servicios.slice(0, 5).map((servicio) => (
+              <li>
+                <a
+                  href={
+                    servicio.slug === 'duplicado-llaves-coche'
+                      ? '/duplicado-llaves-coche'
+                      : servicio.slug === 'puertas-antiokupas'
+                        ? '/puertas-antiokupas'
+                        : `/servicios/${servicio.slug}`
+                  }
+                  class="flex min-h-11 items-center gap-2 border-b border-[var(--line)] py-3 font-semibold text-cream"
+                >
+                  <Icon name={iconForServicioSlug(servicio.slug)} size={22} class="shrink-0 text-gold-ink" />
+                  {servicio.nombre}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+            Llamar ahora · {siteConfig.telefono}
+          </a>
+        </div>
+      </section>
+    )}
 
-    <section class="mt-10">
-      <h2 class="mb-3 font-semibold tracking-tight">
-        Consulta para cerrajería en {data.nombre}
-      </h2>
-      <p class="mb-4 text-cream-muted">
-        Si no es urgente, puedes enviarnos tu consulta y te respondemos lo antes posible.
-      </p>
-      <ContactForm
-        barrio={data.nombre}
-        title="Enviar consulta (no urgente)"
-        subtitle="Presupuestos, dudas o trabajos planificados en esta zona."
-      />
+    <section class="section-dark barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4">
+        <h2 class="font-semibold tracking-tight">Cómo trabajamos en {data.nombre}</h2>
+        <p>{data.comoTrabajamos}</p>
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          Llamar ahora · {siteConfig.telefono}
+        </a>
+      </div>
     </section>
-  </section>
+
+    <section class="section-light barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4">
+        <h2 class="font-semibold tracking-tight">
+          Preguntas frecuentes sobre cerrajería urgente en {data.nombre}
+        </h2>
+        <div class="faq-list">
+          {faqItems.map((item) => (
+            <details class="faq-item">
+              <summary>{item.q}</summary>
+              <div class="faq-a">
+                <p>{item.a}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+        {entry.data.actualizado && (
+          <p class="text-cream-muted">
+            Contenido revisado:{' '}
+            <time datetime={entry.data.actualizado.toISOString()}>
+              {entry.data.actualizado.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}
+            </time>
+          </p>
+        )}
+      </div>
+    </section>
+
+    <section class="section-dark barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4">
+        <p>
+          Si quieres ver el detalle de todos los trabajos, visita la página de{' '}
+          <a href="/servicios" class="underline">servicios de cerrajería</a>.
+        </p>
+        {otrasZonas.length > 0 && (
+          <>
+            <h2 class="font-semibold tracking-tight">Otras zonas donde atendemos</h2>
+            <ul class="grid max-w-xl">
+              {otrasZonas.map((other) => (
+                <li>
+                  <a
+                    href={`${basePath}/${other.slug}`}
+                    class="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--line)] py-3 font-semibold"
+                  >
+                    <span>Cerrajero 24h en {other.data.nombre}</span>
+                    <span aria-hidden="true"> →</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p>
+              <a href={basePath} class="underline">Ver todas las zonas</a>
+            </p>
+          </>
+        )}
+        {latestPosts.length > 0 && (
+          <>
+            <h2 class="font-semibold tracking-tight">Últimas entradas del blog</h2>
+            <ul class="grid max-w-xl">
+              {latestPosts.map((post) => (
+                <li>
+                  <a
+                    href={`/blog/${post.slug}`}
+                    class="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--line)] py-3 font-semibold"
+                  >
+                    <span>{post.data.title}</span>
+                    <span aria-hidden="true"> →</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p>
+              <a href="/blog" class="underline">Ver todo el blog</a>
+            </p>
+          </>
+        )}
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          Llamar ahora · {siteConfig.telefono}
+        </a>
+      </div>
+    </section>
+
+    <section class="section-light barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner max-w-xl space-y-4">
+        <ContactForm
+          idPrefix={`urgente-${entry.slug}-footer`}
+          barrio={data.nombre}
+          title="Enviar consulta (no urgente)"
+          subtitle="Presupuestos, dudas o trabajos planificados en esta zona."
+        />
+      </div>
+    </section>
+  </HubPageShell>
   )}
 </Layout>

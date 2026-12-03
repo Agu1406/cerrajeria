@@ -1,6 +1,8 @@
 ﻿---
 import Layout from '../../components/Layout.astro';
-import Breadcrumb from '../../components/Breadcrumb.astro';
+import HubPageShell from '../../components/HubPageShell.astro';
+import HubHero from '../../components/HubHero.astro';
+import ContactForm from '../../components/ContactForm.astro';
 import { siteConfig } from '../../config/site';
 import { getCollection } from 'astro:content';
 
@@ -19,70 +21,85 @@ const breadcrumb = [
 ];
 ---
 
-<Layout {title} {description} breadcrumb={breadcrumb}>
-  <article class="mx-auto max-w-3xl">
-    <header class="mb-12 space-y-4 border-b border-[var(--line)] pb-8">
-      <Breadcrumb items={breadcrumb} />
-      <h1 class="font-extrabold tracking-tight">
-        Blog de cerrajería
-      </h1>
-      <p class="text-cream leading-relaxed">
-        Publicamos casos reales y consejos útiles sobre aperturas, cerraduras y bombines. Priorizamos
-        Getafe y el sur de Madrid, con base en Calle Progreso 2. Si necesitas ayuda ahora, llama al{' '}
-        <a href={siteConfig.telefonoHref} class="font-semibold text-gold-ink underline">
-          {siteConfig.telefono}
-        </a>
-        {' '}o consulta el{' '}
-        <a href="/cerrajero-urgente-24h/getafe" class="text-gold-ink underline">cerrajero urgente en Getafe</a>.
-      </p>
-    </header>
+<Layout {title} {description} breadcrumb={breadcrumb} mainFlush={true}>
+  <HubPageShell>
+    <HubHero
+      h1="Blog de cerrajería"
+      phrase="Casos reales y consejos desde Getafe y el sur de Madrid."
+      heroAlt="Cerrajero urgente 24 horas en Madrid"
+      breadcrumb={breadcrumb}
+      formIdPrefix="blog-hub-hero"
+      formTitle="Consulta no urgente"
+      formSubtitle="Presupuestos y dudas por escrito. Si es una urgencia, llama."
+    />
 
-    <ul class="flex flex-col gap-8">
-      {posts.map((post) => (
-        <li>
-          <a
-            href={`/blog/${post.slug}`}
-            class="block"
-          >
-            <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
-              {post.data.image ? (
-                <img
-                  src={post.data.image}
-                  alt={`Imagen destacada: ${post.data.title}`}
-                  class="h-44 w-full shrink-0 object-cover sm:h-36 sm:w-56"
-                  width="224"
-                  height="144"
-                  loading="lazy"
-                />
-              ) : (
-                <div class="h-44 w-full shrink-0 bg-ink-soft sm:h-36 sm:w-56" aria-hidden="true" />
-              )}
-              <div class="min-w-0 flex-1 space-y-2">
-                <time datetime={post.data.pubDate.toISOString()} class="block text-cream-muted">
-                  {post.data.pubDate.toLocaleDateString('es-ES', {
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric',
-                  })}
-                </time>
-                <h2 class="font-semibold text-gold-ink underline leading-snug">
-                  {post.data.title}
-                </h2>
-                <p class="text-cream-muted leading-relaxed line-clamp-3">
-                  {post.data.description}
-                </p>
-              </div>
-            </div>
+    <section class="section-light barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner space-y-4">
+        <h2 class="font-semibold tracking-tight">Entradas</h2>
+        <p class="text-cream">
+          Publicamos casos reales y consejos útiles sobre aperturas, cerraduras y bombines.
+          Priorizamos Getafe y el sur de Madrid, con base en Calle Progreso 2. Si necesitas ayuda
+          ahora, llama al{' '}
+          <a href={siteConfig.telefonoHref} class="font-semibold text-gold-ink underline">
+            {siteConfig.telefono}
           </a>
-        </li>
-      ))}
-    </ul>
+          {' '}o consulta el{' '}
+          <a href="/cerrajero-urgente-24h/getafe" class="text-gold-ink underline">cerrajero urgente en Getafe</a>.
+        </p>
 
-    {posts.length === 0 && (
-      <p class="text-cream-muted leading-relaxed">
-        Próximamente publicaremos aquí consejos y novedades. Mientras tanto,{' '}
-        <a href="/contacto" class="text-gold-ink underline">contáctanos</a> para cualquier consulta.
-      </p>
-    )}
-  </article>
+        {posts.length > 0 ? (
+          <ul class="grid gap-8">
+            {posts.map((post) => (
+              <li class="border-b border-[var(--line)] pb-8">
+                <a href={`/blog/${post.slug}`} class="block space-y-3">
+                  {post.data.image ? (
+                    <img
+                      src={post.data.image}
+                      alt={`Imagen destacada: ${post.data.title}`}
+                      class="aspect-[16/9] w-full max-w-xl object-cover"
+                      width="720"
+                      height="405"
+                      loading="lazy"
+                    />
+                  ) : null}
+                  <time datetime={post.data.pubDate.toISOString()} class="block text-cream-muted">
+                    {post.data.pubDate.toLocaleDateString('es-ES', {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                    })}
+                  </time>
+                  <h3 class="font-semibold text-gold-ink underline leading-snug">
+                    {post.data.title}
+                  </h3>
+                  <p class="text-cream-muted leading-relaxed">
+                    {post.data.description}
+                  </p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="text-cream-muted leading-relaxed">
+            Próximamente publicaremos aquí consejos y novedades. Mientras tanto,{' '}
+            <a href="/contacto" class="text-gold-ink underline">contáctanos</a> para cualquier consulta.
+          </p>
+        )}
+
+        <a href={siteConfig.telefonoHref} class="btn-call barrio-premium-section-cta">
+          Llamar ahora · {siteConfig.telefono}
+        </a>
+      </div>
+    </section>
+
+    <section class="section-light barrio-premium-fullbleed">
+      <div class="barrio-premium-fullbleed-inner max-w-xl space-y-4">
+        <ContactForm
+          idPrefix="blog-hub-footer"
+          title="Consulta no urgente"
+          subtitle="Presupuestos y dudas por escrito. Si es una urgencia, llama."
+        />
+      </div>
+    </section>
+  </HubPageShell>
 </Layout>

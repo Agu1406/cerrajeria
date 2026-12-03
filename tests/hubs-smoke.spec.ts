@@ -34,7 +34,7 @@ test.describe('Hubs smoke', () => {
     expect(serious, serious.map((v) => `${v.id}: ${v.help}`).join('\n')).toEqual([]);
   });
 
-  test('hub urgente: breadcrumb, FAQ, enlaces y axe', async ({ page }) => {
+  test('hub urgente: breadcrumb, FAQ, form hero móvil/desktop y axe', async ({ page }) => {
     await page.goto('/cerrajero-urgente-24h');
     await acceptCookies(page);
 
@@ -42,8 +42,15 @@ test.describe('Hubs smoke', () => {
     await expect(page.getByLabel('Miga de pan')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Preguntas frecuentes' })).toBeVisible();
     await expect(page.getByRole('link', { name: /servicios de cerrajería/i })).toBeVisible();
-    await expect(page.getByRole('link', { name: /Base en Getafe/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Getafe/i }).first()).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Zonas prioritarias del sur' })).toBeVisible();
+
+    const heroForm = page.locator('.barrio-premium-hero-form');
+    await expect(heroForm).toBeAttached();
+    await expect(heroForm).toBeHidden();
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(heroForm).toBeVisible();
 
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])

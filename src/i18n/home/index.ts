@@ -13,7 +13,7 @@ export function getHomeCopy(locale: Locale): HomeCopy {
   return byLocale[locale];
 }
 
-/** Nombres Phosphor (`@iconify-json/ph`) por slug de servicio destacado. */
+/** Nombres Phosphor (`@iconify-json/ph`) por slug de servicio (home + hubs). */
 export const FEATURED_SERVICE_ICONS: Record<string, string> = {
   'apertura-puertas': 'door-open',
   'apertura-vehiculos': 'car',
@@ -21,7 +21,18 @@ export const FEATURED_SERVICE_ICONS: Record<string, string> = {
   'instalacion-cerradura': 'lock',
   'bombines-seguridad': 'shield-check',
   'duplicado-llaves-domicilio': 'key',
+  'duplicado-llaves-coche': 'car-simple',
+  'ventanas-oscilobatientes': 'windows-logo',
+  'ventanas-osciloparalelas': 'square-half',
+  'ajuste-puertas': 'door',
+  'puertas-antiokupas': 'shield-star',
 };
+
+export function iconForServicioSlug(slug: string): string {
+  const icon = FEATURED_SERVICE_ICONS[slug];
+  if (!icon) throw new Error(`Falta icono Phosphor para servicio: ${slug}`);
+  return icon;
+}
 
 /** Iconos Phosphor del bloque de métricas en la home. */
 export const HOME_STATS_ICONS = {

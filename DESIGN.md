@@ -123,7 +123,8 @@ Tres plantillas. No mezclar home premium hub con barrio premium ni con la rama g
 | Plantilla | Dónde | Hero y layout |
 |---|---|---|
 | Home / premium hub | `/` y `/en` (`HomePage` + `HomePremiumHero`) | `mainFlush`, bandas light/dark, hero foto full-bleed (`MEDIA.heroPath`) hasta sticky en móvil. Marca + un `h1` + frase + `.btn-call`. Form hero oculto en móvil; form pie con otro `idPrefix`. Precio en `ul`/`li`; zonas; servicios; FAQ; blog; trabajos reales. |
-| Genérica (barrio no premium) | Rama `else` de `/cerrajero-urgente-24h/[barrio]` | Main con `content-width`; sin `BarrioPremium*`. |
+| Hubs catálogo | `/servicios`, `/cerrajero-urgente-24h`, verticales, blog hub, contacto, fichas servicio y rama barrio no premium | Mismo ritmo de bandas que home (`HubPageShell` + `HubHero`, `mainFlush`). Hero foto + CTA + form en hero (oculto en móvil). Form al pie con otro `idPrefix` para móvil. Listas con Phosphor en fila. FAQ `.faq-item`. Legales excluidos (utilitarios). |
+| Genérica (barrio no premium) | Rama `else` de `/cerrajero-urgente-24h/[barrio]` | Usa chrome de hubs catálogo (bandas + `HubHero`). Sin módulo `barrios-premium` ni Commons obligatorios. |
 | Premium barrio | `esBaseOperativa` o `premium` + módulo en `src/data/barrios-premium/` | Full-bleed, bandas, hero Commons + llamar. Componentes `BarrioPremium*`. |
 
 ### Layout premium

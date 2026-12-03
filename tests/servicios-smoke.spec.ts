@@ -23,7 +23,7 @@ async function expectNoSeriousAxe(page: import('@playwright/test').Page) {
 }
 
 test.describe('Servicios smoke', () => {
-  test('hub: H1, breadcrumb, FAQ y axe', async ({ page }) => {
+  test('hub: H1, breadcrumb, FAQ, form hero móvil/desktop y axe', async ({ page }) => {
     await page.goto('/servicios');
     await acceptCookies(page);
 
@@ -33,8 +33,14 @@ test.describe('Servicios smoke', () => {
     await expect(page.getByRole('link', { name: /apertura de puertas/i }).first()).toBeVisible();
     await expect(page.getByRole('link', { name: /cerrajero urgente 24h por barrios/i })).toBeVisible();
 
-    const faqHeadings = page.locator('h2:has-text("Preguntas frecuentes") ~ div h3');
-    await expect(faqHeadings).toHaveCount(4);
+    const faqItems = page.locator('.faq-item summary');
+    await expect(faqItems).toHaveCount(4);
+
+    const heroForm = page.locator('.barrio-premium-hero-form');
+    await expect(heroForm).toBeAttached();
+    await expect(heroForm).toBeHidden();
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(heroForm).toBeVisible();
 
     await expectNoSeriousAxe(page);
   });
@@ -50,8 +56,8 @@ test.describe('Servicios smoke', () => {
     await expect(page.getByRole('link', { name: /Getafe/i }).first()).toBeVisible();
     await expect(page.getByRole('link', { name: /Ver todos los servicios/i })).toBeVisible();
 
-    const faqHeadings = page.locator('h2:has-text("Preguntas frecuentes") ~ div h3');
-    await expect(faqHeadings).toHaveCount(4);
+    const faqItems = page.locator('.faq-item summary');
+    await expect(faqItems).toHaveCount(4);
 
     await expectNoSeriousAxe(page);
   });
@@ -68,8 +74,8 @@ test.describe('Servicios smoke', () => {
 
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 
-    const faqHeadings = page.locator('h2:has-text("Preguntas frecuentes") ~ div h3');
-    await expect(faqHeadings).toHaveCount(4);
+    const faqItems = page.locator('.faq-item summary');
+    await expect(faqItems).toHaveCount(4);
 
     const faqLd = page.locator('script[type="application/ld+json"]');
     const ldTexts = await faqLd.allTextContents();

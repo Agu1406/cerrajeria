@@ -317,6 +317,22 @@ Checklist + borrador en `CONTEXT.md` listos. Web sigue NAP-only (`googleMapsUrl`
 
 ---
 
+## Medición — log 2026-12-03 (post pulido UI hubs)
+
+### Observado
+
+- Deploy: `git push` `ecb60a1..69f9bc7` (hubs/form hero + unificación CSS + pulido marco/FAQ/footer/grids).
+- Smoke prod (`PLAYWRIGHT_BASE_URL=https://www.loscerrajerosmadrid.es`): `test:e2e:home` 2/2, `test:e2e:hubs` 2/2, `test:e2e:servicios` 3/3.
+
+### Pendiente titular (no automatizable)
+
+1. **GBP:** checklist + borrador de apelación DPNB en `CONTEXT.md` (área de servicio / a domicilio; nombre exacto; sin Maps en web hasta reactivar).
+2. **GSC:** login Search Console → cobertura / inspección de URLs indexables nuevas (`/servicios/*` promovidas, barrios indexables).
+3. **GEO:** pegar los 5 prompts de la tabla Dr en ChatGPT, Claude, Gemini y Perplexity; anotar sí/no.
+4. **PSI:** [PageSpeed Insights](https://pagespeed.web.dev/) móvil sobre `/cerrajero-urgente-24h/getafe` (API sigue en 429).
+
+---
+
 ## Virus — Fase B (arquitectura) — hecha
 
 1. `GetafeHero` / `GetafeLandingExtras` → `BarrioPremiumHero` / `BarrioPremiumExtras`.

@@ -79,11 +79,11 @@ const articleSchema = {
         {data.description}
       </p>
       {data.image && (
-        <figure class="mt-6">
+        <figure class="media-frame mt-6">
           <img
             src={data.image}
             alt={`Imagen destacada del artículo: ${data.title}`}
-            class="w-full object-cover"
+            class="object-cover"
             width="800"
             height="450"
           />

@@ -544,6 +544,9 @@ html[data-motion='on'] .reveal.is-visible {
 .section-dark .faq-item summary::after {
   color: var(--gold-dim);
 }
+.section-dark .faq-item .faq-a {
+  color: var(--barrio-premium-on-dark);
+}
 
 .site-footer {
   background-color: var(--cream);
@@ -555,6 +558,38 @@ html[data-motion='on'] .reveal.is-visible {
 }
 .site-footer a:hover {
   color: var(--gold-dim);
+}
+.site-footer-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+}
+@media (min-width: 640px) {
+  .site-footer-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: var(--s6);
+    align-items: start;
+  }
+}
+.site-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+}
+@media (min-width: 640px) {
+  .site-footer-nav {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+}
+.site-footer-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
 }
 
 .barrio-premium-hero {
@@ -716,6 +751,21 @@ html[data-motion='on'] .reveal.is-visible {
   border: 2px solid var(--gold);
   border-radius: var(--radius);
 }
+
+/* Marco passepartout para fotos de contenido (no hero full-bleed) */
+.media-frame {
+  box-sizing: border-box;
+  padding: var(--s2);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  background-color: var(--ink-soft);
+}
+.media-frame > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
 .barrio-premium-icon-list {
   display: flex;
   flex-direction: column;
@@ -791,6 +841,24 @@ html[data-motion='on'] .reveal.is-visible {
 .faq-item .faq-a {
   padding-bottom: var(--s4);
   color: var(--cream);
+}
+
+/* Listas de barrios: 1 col móvil, 2 col desde heroGrid */
+.hub-barrios-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 1024px) {
+  .hub-barrios-grid {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--s6);
+  }
 }
 
 /* Filas de listado hub / servicios / barrios */

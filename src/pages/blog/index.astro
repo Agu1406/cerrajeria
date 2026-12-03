@@ -54,14 +54,16 @@ const breadcrumb = [
               <li class="border-b border-[var(--line)] pb-8">
                 <a href={`/blog/${post.slug}`} class="block space-y-3">
                   {post.data.image ? (
-                    <img
-                      src={post.data.image}
-                      alt={`Imagen destacada: ${post.data.title}`}
-                      class="aspect-[16/9] w-full max-w-xl object-cover"
-                      width="720"
-                      height="405"
-                      loading="lazy"
-                    />
+                    <div class="media-frame max-w-xl">
+                      <img
+                        src={post.data.image}
+                        alt={`Imagen destacada: ${post.data.title}`}
+                        class="aspect-[16/9] object-cover"
+                        width="720"
+                        height="405"
+                        loading="lazy"
+                      />
+                    </div>
                   ) : null}
                   <time datetime={post.data.pubDate.toISOString()} class="block text-cream-muted">
                     {post.data.pubDate.toLocaleDateString('es-ES', {

@@ -1,4 +1,4 @@
-﻿---
+---
 import Layout from '../../components/Layout.astro';
 import HubPageShell from '../../components/HubPageShell.astro';
 import HubHero from '../../components/HubHero.astro';
@@ -134,7 +134,7 @@ const cuandoItems = [
         <p class="text-cream-muted">
           Estas fichas concentran la demanda real. Empieza por la tuya o por la base en Getafe.
         </p>
-        <ul class="grid max-w-xl">
+        <ul class="hub-barrios-grid">
           {prioritarios.map((entry) => (
             <li>
               <BarrioLink
@@ -160,7 +160,7 @@ const cuandoItems = [
             Cobertura en el resto de la Comunidad. La indexación es más conservadora fuera del sur
             prioritario.
           </p>
-          <ul class="grid max-w-xl">
+          <ul class="hub-barrios-grid">
             {resto.map((entry) => (
               <li>
                 <BarrioLink
@@ -179,7 +179,7 @@ const cuandoItems = [
       <section class="section-light barrio-premium-fullbleed">
         <div class="barrio-premium-fullbleed-inner space-y-4">
           <h2 class="font-semibold tracking-tight">Casos y entradas del blog</h2>
-          <ul class="grid max-w-xl">
+          <ul class="hub-barrios-grid">
             {relatedPosts.map((post) => (
               <li>
                 <a

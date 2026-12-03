@@ -72,7 +72,6 @@ export type HomeCopy = {
     title: string;
     introHtml: string;
     footerHtml: string;
-    linkSuffix: string;
   };
 
   works: {

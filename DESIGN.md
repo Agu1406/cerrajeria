@@ -172,6 +172,7 @@ Cada bloque de contenido lleva CTA llamar (`.barrio-premium-section-cta` o equiv
 ### Medios y datos
 
 - Fotos en `public/images/` con atribución visible. Prioridad: trabajos reales; Commons u otras licencias libres con crédito. Sin fotos de IA presentadas como el negocio.
+- Fotos de contenido (trabajos, blog, fichas): marco `.media-frame` (passepartout `--ink-soft` + filete `--gold`, radio 2 px). No aplica al hero full-bleed; `.barrio-premium-pro-photo` comparte el filete oro.
 - Variantes WebP 640w / 1080w y `srcset`/`sizes` (script `npm run optimize:getafe` como modelo; generalizar el script al ampliar slugs).
 - Un módulo por zona en `src/data/barrios-premium/{slug}.ts` (contrato `BarrioPremiumLocal`; registro `getBarrioPremium`). Modelo: `getafe.ts`.
 - Precios, teléfono y plazos solo desde `src/lib/data.ts` / frontmatter / `RETENTION`. No inventar.

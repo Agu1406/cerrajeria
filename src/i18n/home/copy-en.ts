@@ -141,7 +141,6 @@ export const homeCopyEn: HomeCopy = {
       'These are some of the jobs we carry out most often. Full service descriptions are on our Spanish site; we provide the same work for English-speaking customers.',
     footerHtml:
       '<a href="/servicios" hreflang="es" class="text-gold-ink underline">Full list of locksmith services (Spanish)</a>',
-    linkSuffix: 'View service',
   },
   works: {
     title: 'Recent jobs',

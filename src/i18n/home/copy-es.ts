@@ -135,7 +135,6 @@ export const homeCopyEs: HomeCopy = {
       'Estos son algunos de los trabajos que realizamos con más frecuencia. Todos los servicios están disponibles en la mayoría de barrios de la Comunidad de Madrid.',
     footerHtml:
       'Puedes ver el listado completo en la página de <a href="/servicios" class="text-gold-ink underline decoration-gold/60 hover:decoration-gold">servicios de cerrajería</a>.',
-    linkSuffix: 'Ver servicio',
   },
   works: {
     title: 'Trabajos recientes',

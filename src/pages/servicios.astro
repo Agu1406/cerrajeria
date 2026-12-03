@@ -102,10 +102,6 @@ function servicioHref(slug: string) {
               .filter((s) => s.categoria === categoria.id)
               .map((servicio) => {
                 const href = servicioHref(servicio.slug);
-                const textoEnlace =
-                  servicio.slug === 'duplicado-llaves-coche' || servicio.slug === 'puertas-antiokupas'
-                    ? 'Ver zonas'
-                    : 'Más información';
                 return (
                   <li>
                     <a
@@ -123,21 +119,18 @@ function servicioHref(slug: string) {
                         </span>
                         <span class="mt-1 block text-cream-muted">{servicio.descripcionCorta}</span>
                       </span>
-                      <span class="shrink-0 pt-0.5 font-medium">
-                        {textoEnlace}
-                        <span aria-hidden="true"> →</span>
-                      </span>
+                      <span class="shrink-0 pt-0.5 font-medium text-gold" aria-hidden="true">→</span>
                     </a>
                   </li>
                 );
               })}
           </ul>
           {categoria.id === 'aperturas' && (
-            <figure class="overflow-hidden">
+            <figure class="media-frame">
               <img
                 src="/images/apertura-puerta-blindada.webp"
                 alt="Detalle de apertura de cerradura blindada por un cerrajero profesional"
-                class="h-full w-full object-cover"
+                class="object-cover"
                 width="1200"
                 height="800"
                 loading="lazy"
@@ -146,11 +139,11 @@ function servicioHref(slug: string) {
             </figure>
           )}
           {categoria.id === 'ventanas' && (
-            <figure class="overflow-hidden">
+            <figure class="media-frame">
               <img
                 src="/images/arreglo-ventana-oscilobatiente.webp"
                 alt="Mano ajustando una ventana oscilobatiente de PVC en un piso de Madrid"
-                class="h-full w-full object-cover"
+                class="object-cover"
                 width="1200"
                 height="800"
                 loading="lazy"

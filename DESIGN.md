@@ -28,6 +28,27 @@ Los nombres de token (`ink`, `cream`, `brass`) se mantienen por compatibilidad c
 
 Ritmo de fondos: página en acero frío; bandas elevadas en blanco (`.section-cream`); pie y cabecera sobre el mismo sistema claro. CTA en rojo; oro solo en detalles. Sin oro como único botón de llamada. Sin verde esmeralda ni slate de plantilla. Sin azul noche, latón de barbería ni degradados metálicos.
 
+### Paleta piloto home v2 (2026-12)
+
+Prueba solo en `/` y `/en` (`body.page-home`). El resto del sitio sigue la tabla global de arriba. HEX inspirados en una foto tipo Submariner (extracción aproximada; **no** paleta oficial Rolex). CTA sigue siendo **rojo** (no ámbar).
+
+**v1** solo nudges de hex (casi indistinguible). **v2** usa ámbar/gilt y cuero de forma visible.
+
+| Hex | Token / superficie | Uso visible |
+|---|---|---|
+| `#D8DADF` | `--ink` | Fondo de página |
+| `#E8E4DC` | `--surface-warm` | Bandas light, breadcrumb, form hero, sticky |
+| `#FFFFFF` | `--ink-soft` | Texto sobre CTA; marca, logo y nav en header oscuro |
+| `#141413` | `--cream` | Texto / bandas dark / hero / **header y menú móvil** |
+| `#A8382B` | `--brass` | CTA llamar; hamburguesa en cabecera (mismo estilo) |
+| `#D49B4B` | `--gold` | Marca en hero (sobre foto); enlaces en dark; hover nav header |
+| `#7A4E18` | `--gold-ink` | Enlaces en bandas cálidas |
+| `#F5C73B` | `--gold-dim` | Frase del hero (keywords); hover dark |
+| `#C68346` | `--brass-dim` | Filete 3px en dark / footer / sticky; quotes |
+| `#5A636E` | `--cream-muted` | Texto secundario |
+
+Descartes: modo oscuro de página, CTA dorado, fondos gilt a pantalla. Roll-out global = fase 2 tras OK visual.
+
 ## Tipografía
 
 Una sola escala en `src/styles/global.css` (`--fs-*`). Sin overrides Tailwind `text-sm` / `text-xl` en títulos ni cuerpo de contenido. Sin tipografía duplicada en `.barrio-premium-page`.
@@ -59,7 +80,7 @@ Una sola escala en `src/styles/global.css` (`--fs-*`). Sin overrides Tailwind `t
 
 Patrón compartido entre webs (copiar-pegar esta sección). Aquí el primario es **Llamar** y el secundario **WhatsApp**.
 
-1. Cabecera móvil: CTA primario (`.btn-call`) + botón texto «Menú» (borde, 44 px; no icono ☰). El drawer solo lista enlaces; no duplica los CTAs.
+1. Cabecera móvil: solo hamburguesa Phosphor (`list` / `x`, 44 px) con estilo `.btn-call` (fondo `--brass`, icono `--ink-soft`, hover `--brass-bright`). Sin «Llamar» en cabecera (el sticky inferior ya cubre la llamada). El drawer solo lista enlaces; no duplica los CTAs. En el piloto home, cabecera oscura (`--cream`) con marca/logo blancos. Nombre de marca en cabecera en **negrita** (`font-bold`).
 2. Barra inferior 50/50 (`.sticky-cta`): primario + secundario. Siempre visible en móvil desde el primer pintado. Oculta desde **640 px**. Altura de barra ~**104 px**, botones en columna con icono Phosphor **32 px** (`phone` / `whatsapp-logo`) + label **16 px** / weight **700**, `min-height` del botón ~**5.5 rem**, gap fino entre mitades. Colores propios: `.btn-call` / `.btn-quiet` y fondo `--ink-soft`.
 3. Si hay banner de cookies: ambos viven en un `.bottom-dock` en columna. La barra CTA queda **por encima del banner en el eje vertical** (no solapada por z-index). Al aceptar o rechazar cookies, el banner sale del flujo (`display: none`) y el CTA baja al borde inferior. Altura del dock → `--bottom-dock-h` para el `padding-bottom` del body.
 4. Sin FABs circulares. El `tel:` (o la reserva) funciona sin JavaScript.

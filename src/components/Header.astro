@@ -5,6 +5,7 @@ import { DEFAULT_LOCALE } from '../i18n/config';
 import { getLanguageSwitchTargets, getNavStrings } from '../i18n/ui';
 import { pathForRoute } from '../i18n/routes';
 import { WHATSAPP_PREFILL } from '../i18n/ui';
+import Icon from './Icon.astro';
 
 interface Props {
   whatsappHref?: string;
@@ -27,7 +28,7 @@ const whatsappHref =
   <div class="site-header-wrap content-width flex items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:py-4">
     <a
       href={homePath}
-      class="brand flex min-h-11 items-center gap-2 font-display text-xl font-semibold tracking-tight text-cream sm:text-2xl"
+      class="brand flex min-h-11 items-center gap-2 font-display text-xl font-bold tracking-tight text-cream sm:text-2xl"
     >
       <svg
         class="h-9 w-9 shrink-0 rounded-[2px]"
@@ -40,7 +41,7 @@ const whatsappHref =
         <rect width="64" height="64" fill="#DCE2E8"></rect>
         <path fill="#6E5518" d="M50 12H36L18 22v20l18 10h14v-8H38l-10-6V28l10-6h12z"></path>
       </svg>
-      <span>{siteConfig.nombreComercial}</span>
+      <span class="font-bold">{siteConfig.nombreComercial}</span>
     </a>
     <nav class="nav-desktop hidden items-center gap-4 text-sm font-medium text-cream sm:flex" aria-label={nav.ariaNav}>
       <a href={homePath} class="nav-link">{nav.home}</a>
@@ -76,23 +77,21 @@ const whatsappHref =
       </a>
     </nav>
     <div class="header-actions flex items-center gap-2 sm:hidden">
-      <a
-        href={siteConfig.telefonoHref}
-        class="btn-call header-call"
-        aria-label={`${nav.callMobile} ${siteConfig.telefono}`}
-      >
-        {nav.callMobile}
-      </a>
       <button
         type="button"
         id="menu-toggle"
-        class="menu-toggle"
+        class="menu-toggle menu-toggle--icon"
         aria-label={nav.openMenu}
         aria-expanded="false"
         aria-controls="mobile-menu"
         data-menu-toggle
       >
-        {nav.menuLabel}
+        <span class="menu-toggle-icon menu-toggle-icon--open" aria-hidden="true">
+          <Icon name="list" size={28} />
+        </span>
+        <span class="menu-toggle-icon menu-toggle-icon--close" aria-hidden="true" hidden>
+          <Icon name="x" size={28} />
+        </span>
       </button>
     </div>
   </div>
@@ -142,6 +141,10 @@ const whatsappHref =
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? closeLabel : openLabel);
       menu.hidden = !open;
+      var iconOpen = toggle.querySelector('.menu-toggle-icon--open');
+      var iconClose = toggle.querySelector('.menu-toggle-icon--close');
+      if (iconOpen) iconOpen.hidden = open;
+      if (iconClose) iconClose.hidden = !open;
       if (open) {
         var first = menu.querySelector('a');
         if (first) first.focus();

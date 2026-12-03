@@ -26,6 +26,8 @@ type Props = {
   hreflangAlternates?: Array<{ hreflang: string; href: string }>;
   /** Sin caja ni padding en main (landing full-bleed Getafe). */
   mainFlush?: boolean;
+  /** Tema de página: `home` activa paleta piloto (body.page-home). */
+  pageTheme?: 'home';
 };
 
 const {
@@ -38,7 +40,12 @@ const {
   locale = DEFAULT_LOCALE,
   hreflangAlternates,
   mainFlush = false,
+  pageTheme,
 } = Astro.props as Props;
+
+const bodyClass = ['min-h-screen', pageTheme === 'home' ? 'page-home' : '']
+  .filter(Boolean)
+  .join(' ');
 
 const chrome = getLayoutChrome(locale);
 
@@ -205,7 +212,7 @@ const gaId = !siteConfig.googleTagManagerId ? siteConfig.googleAnalyticsId || ''
       })();
     </script>
   </head>
-  <body class="min-h-screen">
+  <body class={bodyClass}>
     <a href="#main-content" class="skip-link">{chrome.skipLink}</a>
     <Header whatsappHref={whatsappHref} locale={locale} />
     <main

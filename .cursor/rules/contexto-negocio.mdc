@@ -12,7 +12,7 @@ Antes de inventar un dato, un precio, un horario o una afirmación, leer `CONTEX
 - Plazos y rutas legales: `src/data/retention.js`, `src/data/legal.ts`.
 - Visual: `DESIGN.md` (urgencia diurna: acero claro + carbón + rojo CTA + oro de acento; Cormorant + Manrope).
 - Marca: isotipo SVG en `public/favicon.svg` (`MEDIA.brandMarkPath`); proceso común, colores de **este** `DESIGN.md` (no copiar Ikaro).
-- CTAs móviles: bloque «CTAs móviles (estándar)» en `DESIGN.md` (5.5 rem / 32 px / 16 px; Llamar + Menú en cabecera; barra Llamar/WhatsApp ~104 px; oculta desde 640 px; dock encima del banner de cookies).
+- CTAs móviles: bloque «CTAs móviles (estándar)» en `DESIGN.md` (5.5 rem / 32 px / 16 px; menú icono en cabecera; barra Llamar/WhatsApp ~104 px; oculta desde 640 px; dock encima del banner de cookies).
 - Landings urgentes premium (estilo Getafe): `GETAFE_GOLD.md` (checklist oro) + sección en `DESIGN.md` + regla `landing-barrio-urgente`.
 - SEO / IA y prosa: regla `seo-ia-contenido` + sección Copy en `DESIGN.md`; auditorías: skill `seo-geo-aeo` + `seo-geo`.
 - Design DNA: skill `.cursor/skills/design-dna/` (descartar colores/efectos de referencias).

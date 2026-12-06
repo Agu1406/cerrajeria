@@ -42,8 +42,8 @@ export const MEDIA = {
 export const siteData = {
   nombreComercial: 'Los Cerrajeros Madrid',
   logoPath: MEDIA.brandMarkPath,
-  /** Vacío mientras GBP esté suspendido; al reactivar, URL pública estable de la ficha. */
-  sameAs: [] as string[],
+  /** Ficha Google Business / Maps (URL pública estable). */
+  sameAs: ['https://g.page/r/CWnCj2IzvCdyEBM'] as string[],
   telefono: '659 81 05 70',
   telefonoHref: 'tel:+34659810570',
   whatsappUrl: 'https://wa.me/34659810570',
@@ -81,8 +81,10 @@ export const siteData = {
     localidad: 'Getafe',
     codigoPostal: '28906',
   } as { calle: string; localidad: string; codigoPostal: string } | null,
-  /** Vacío mientras GBP esté suspendido; al reactivar, URL pública estable de la ficha. */
-  googleMapsUrl: '' as string,
+  /** Ficha Google Business / Maps (URL pública estable). */
+  googleMapsUrl: 'https://g.page/r/CWnCj2IzvCdyEBM',
+  /** Deep link para dejar reseña en Google (sin incentivos). */
+  googleReviewsUrl: 'https://g.page/r/CWnCj2IzvCdyEBM/review',
   /** Cifra Google (totalResenas) + citas reales publicables (subconjunto). No inventar. */
   reseñas: {
     valoracionMedia: 4.8,

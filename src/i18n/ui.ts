@@ -112,6 +112,7 @@ type FooterStrings = {
   callAria: string;
   legalNavAria: string;
   directions: string;
+  leaveReview: string;
   sitemap: string;
   legal: string;
   privacy: string;
@@ -128,7 +129,8 @@ const FOOTER: Record<Locale, FooterStrings> = {
     emergencyLine: 'Teléfono urgente:',
     callAria: 'Llamar al',
     legalNavAria: 'Enlaces legales y de interés',
-    directions: 'Cómo llegar',
+    directions: 'Google Maps',
+    leaveReview: 'Deja tu reseña',
     sitemap: 'Mapa del sitio',
     legal: 'Aviso legal',
     privacy: 'Privacidad',
@@ -143,7 +145,8 @@ const FOOTER: Record<Locale, FooterStrings> = {
     emergencyLine: 'Emergency line:',
     callAria: 'Call',
     legalNavAria: 'Legal and site links',
-    directions: 'Directions',
+    directions: 'Google Maps',
+    leaveReview: 'Leave a review',
     sitemap: 'Sitemap',
     legal: 'Legal notice',
     privacy: 'Privacy',

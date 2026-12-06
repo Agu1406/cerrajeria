@@ -53,6 +53,7 @@ export type HomeCopy = {
     noteHtml?: string;
     summaryGoogleTemplate: string;
     seeAllGoogle: string;
+    leaveReview: string;
     ratingAriaTemplate: string;
   };
 

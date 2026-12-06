@@ -28,6 +28,10 @@ test.describe('Home premium hub smoke', () => {
     await expect(page.getByRole('link', { name: /Getafe/i }).first()).toBeVisible();
     await expect(page.getByRole('heading', { name: /blog/i })).toBeVisible();
     await expect(page.getByRole('link', { name: /Ver todo el blog/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Ver todas en Google/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Deja tu reseña/i }).first()).toBeVisible();
+    const ldAll = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(ldAll.some((t) => t.includes('g.page/r/CWnCj2IzvCdyEBM'))).toBeTruthy();
 
     const faqSummary = page.locator('.faq-item summary');
     await expect(faqSummary).toHaveCount(5);

@@ -276,6 +276,16 @@ const priceFacts = [
                   {copy.reviews.seeAllGoogle}
                 </a>
               )}
+              {siteConfig.googleReviewsUrl && (
+                <a
+                  href={siteConfig.googleReviewsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-medium text-gold-ink underline"
+                >
+                  {copy.reviews.leaveReview}
+                </a>
+              )}
             </p>
           </div>
           {reseñas.reseñas?.length > 0 && (

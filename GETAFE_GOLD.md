@@ -91,14 +91,14 @@ Antes de poner `indexable: true` (sí/no + evidencia; no «casi»):
 4. Un H1; FAQ visible si hay schema FAQ.
 5. Hechos solo de `data.ts` / CONTEXT / observación local verificable.
 6. Enlaces hub + Getafe o servicio + underline a11y en plantilla.
-7. Sin Offer/rating inventados; sin CTA Maps mientras GBP suspendido.
+7. Sin Offer/rating inventados; CTA Maps solo a ficha real (`g.page`), nunca `maps/search`.
 8. Smoke: sin `noindex`; en sitemap; axe critical/serious = 0.
 
 ## Virus — Fase D (indexación + competencia + Maps)
 
 | Lote | Estado | Evidencia |
 |------|--------|-----------|
-| D0 Maps/GBP | Hecho (2026-12-02); re-check 2026-12-03 | Contacto/Footer sin `maps/search`; NAP texto; `googleMapsUrl`/`sameAs` vacíos; checklist + borrador apelación en `CONTEXT.md` listos para el titular (DPNB; área de servicio) |
+| D0 Maps/GBP | Reactivado (2026-12-06) | Ficha `https://g.page/r/CWnCj2IzvCdyEBM` en `googleMapsUrl`/`sameAs`; reseña `…/review`; CTAs Maps + Deja tu reseña; sin `maps/search` |
 | D1 Competencia + baseline | Hecho (2026-12-02) | [`COMPETENCIA.md`](COMPETENCIA.md); gate `indexable` vs doorway |
 | D2a Gate | Hecho | `indexable` en schemas; `isBarrioIndexable`; plantillas ×3 + sitemap; 10 prioritarios migrados |
 | D2b Prosa batch | Hecho (8 urgentes) | Alcorcón, Usera, Latina, Villa de Vallecas, Arganzuela, Coslada, Rivas-Vaciamadrid, Torrejón |
@@ -313,7 +313,7 @@ ChatGPT / Claude / Gemini / Perplexity: el titular debe pegar los 5 prompts y an
 
 ### GBP (titular)
 
-Checklist + borrador en `CONTEXT.md` listos. Web sigue NAP-only (`googleMapsUrl` / `sameAs` vacíos). Enviar apelación DPNB y marcar ficha como área de servicio / a domicilio.
+Ficha reactivada (2026-12-06): `googleMapsUrl` / `sameAs` / `googleReviewsUrl` en `data.ts`. Mantener área de servicio / a domicilio. Pedir reseñas sin incentivo.
 
 ---
 
@@ -326,10 +326,20 @@ Checklist + borrador en `CONTEXT.md` listos. Web sigue NAP-only (`googleMapsUrl`
 
 ### Pendiente titular (no automatizable)
 
-1. **GBP:** checklist + borrador de apelación DPNB en `CONTEXT.md` (área de servicio / a domicilio; nombre exacto; sin Maps en web hasta reactivar).
+1. **GBP:** reactivada en web (2026-12-06). Seguir como área de servicio; fotos reales; pedir reseñas sin incentivo.
 2. **GSC:** login Search Console → cobertura / inspección de URLs indexables nuevas (`/servicios/*` promovidas, barrios indexables).
 3. **GEO:** pegar los 5 prompts de la tabla Dr en ChatGPT, Claude, Gemini y Perplexity; anotar sí/no.
 4. **PSI:** [PageSpeed Insights](https://pagespeed.web.dev/) móvil sobre `/cerrajero-urgente-24h/getafe` (API sigue en 429).
+
+---
+
+## Medición — log 2026-12-06 (GBP reactivado)
+
+### Observado
+
+- `googleMapsUrl` / `sameAs` / `googleReviewsUrl` → `https://g.page/r/CWnCj2IzvCdyEBM` (+ `/review`).
+- CTAs Maps + Deja tu reseña en home, contacto y footer. Sin `maps/search`.
+- Smoke: `test:e2e:index-gate`, `test:e2e:home`, `test:e2e:blog-legal`.
 
 ---
 

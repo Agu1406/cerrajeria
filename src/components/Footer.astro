@@ -13,8 +13,9 @@ const f = getFooterStrings(locale);
 
 const showDesarrollador = siteConfig.desarrollador?.nombre;
 const direccion = siteConfig.direccion;
-/** Solo enlace a ficha GBP real; sin maps/search mientras esté suspendido. */
+/** Ficha GBP real; sin maps/search genérico. */
 const mapsHref = siteConfig.googleMapsUrl || '';
+const reviewsHref = siteConfig.googleReviewsUrl || '';
 ---
 
 <footer class="site-footer">
@@ -68,6 +69,16 @@ const mapsHref = siteConfig.googleMapsUrl || '';
           aria-label={f.directions}
         >
           {f.directions}
+        </a>
+      )}
+      {reviewsHref && (
+        <a
+          href={reviewsHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="site-footer-nav-link"
+        >
+          {f.leaveReview}
         </a>
       )}
       <a href="/blog" class="site-footer-nav-link">Blog</a>

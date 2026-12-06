@@ -82,6 +82,7 @@ export const homeCopyEn: HomeCopy = {
       'Reviews below are shown in their original language (Spanish) from Google.',
     summaryGoogleTemplate: '{rating} · {count} Google reviews',
     seeAllGoogle: 'See all on Google',
+    leaveReview: 'Leave a review',
     ratingAriaTemplate: 'Rating: {rating} out of 5',
   },
   block24h: {

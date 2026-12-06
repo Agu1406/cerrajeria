@@ -16,8 +16,9 @@ const breadcrumb = [
 ];
 
 const direccion = siteConfig.direccion;
-/** Solo ficha GBP real; sin fallback maps/search mientras esté suspendido. */
+/** Ficha GBP real; sin maps/search genérico. */
 const mapsHref = siteConfig.googleMapsUrl || '';
+const reviewsHref = siteConfig.googleReviewsUrl || '';
 ---
 
 <Layout {title} {description} breadcrumb={breadcrumb} mainFlush={true}>
@@ -70,6 +71,18 @@ const mapsHref = siteConfig.googleMapsUrl || '';
                   class="inline-flex items-center gap-1.5 font-semibold underline"
                 >
                   Ver en Google Maps
+                </a>
+              </p>
+            )}
+            {reviewsHref && (
+              <p>
+                <a
+                  href={reviewsHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 font-semibold underline"
+                >
+                  Deja tu reseña en Google
                 </a>
               </p>
             )}

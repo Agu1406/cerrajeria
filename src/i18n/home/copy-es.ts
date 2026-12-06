@@ -76,6 +76,7 @@ export const homeCopyEs: HomeCopy = {
     title: 'Lo que dicen nuestros clientes',
     summaryGoogleTemplate: '{rating} · {count} reseñas en Google',
     seeAllGoogle: 'Ver todas en Google',
+    leaveReview: 'Deja tu reseña',
     ratingAriaTemplate: 'Valoración: {rating} de 5',
   },
   block24h: {

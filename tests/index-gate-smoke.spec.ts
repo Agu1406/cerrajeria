@@ -23,13 +23,17 @@ async function expectNoSeriousAxe(page: import('@playwright/test').Page) {
 }
 
 test.describe('Index gate Fase D', () => {
-  test('contacto: NAP sin enlace Google Maps', async ({ page }) => {
+  test('contacto: NAP con ficha Google Maps real', async ({ page }) => {
     await page.goto('/contacto');
     await acceptCookies(page);
 
     await expect(page.getByRole('heading', { name: /Dónde estamos/i })).toBeVisible();
     await expect(page.locator('main').getByText(/Calle Progreso/i)).toBeVisible();
-    await expect(page.locator('a[href*="google.com/maps"]')).toHaveCount(0);
+    const main = page.locator('main');
+    await expect(main.locator('a[href="https://g.page/r/CWnCj2IzvCdyEBM"]')).toBeVisible();
+    await expect(main.locator('a[href="https://g.page/r/CWnCj2IzvCdyEBM/review"]')).toBeVisible();
+    await expect(main.getByRole('link', { name: /Ver en Google Maps/i })).toBeVisible();
+    await expect(main.getByRole('link', { name: /Deja tu reseña/i })).toBeVisible();
     await expect(page.locator('a[href*="maps/search"]')).toHaveCount(0);
     await expectNoSeriousAxe(page);
   });

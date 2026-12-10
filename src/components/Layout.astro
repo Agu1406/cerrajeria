@@ -9,6 +9,8 @@ import type { Locale } from '../i18n/config';
 import { DEFAULT_LOCALE } from '../i18n/config';
 import { getLayoutChrome } from '../i18n/ui';
 import { WHATSAPP_PREFILL, whatsappPageUrlSuffix } from '../i18n/ui';
+import cormorant700Url from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff2?url';
+import manrope500Url from '@fontsource/manrope/files/manrope-latin-500-normal.woff2?url';
 
 type Props = {
   title?: string;
@@ -140,6 +142,8 @@ const gaId = !siteConfig.googleTagManagerId ? siteConfig.googleAnalyticsId || ''
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="preload" href={cormorant700Url} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={manrope500Url} as="font" type="font/woff2" crossorigin />
     <meta name="description" content={description} />
     <meta name="google-site-verification" content="AKnVTlD2lp-EazjmFzbUqWu6RMPwILePS_sjqNB-dTY" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}

@@ -1,11 +1,9 @@
 @import "tailwindcss";
-@import "@fontsource/cormorant-garamond/600.css";
-@import "@fontsource/cormorant-garamond/700.css";
-@import "@fontsource/manrope/400.css";
-@import "@fontsource/manrope/500.css";
-@import "@fontsource/manrope/600.css";
-@import "@fontsource/manrope/700.css";
-@import "@fontsource/manrope/800.css";
+@import "@fontsource/cormorant-garamond/latin-600.css";
+@import "@fontsource/cormorant-garamond/latin-700.css";
+@import "@fontsource/manrope/latin-500.css";
+@import "@fontsource/manrope/latin-600.css";
+@import "@fontsource/manrope/latin-700.css";
 
 @theme {
   --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
@@ -157,7 +155,7 @@ figcaption,
 .barrio-premium-figure figcaption {
   font-size: var(--fs-caption);
   line-height: 1.4;
-  font-weight: 400;
+  font-weight: 500;
 }
 
 @media (min-width: 981px) {
@@ -651,10 +649,13 @@ html[data-motion='on'] .reveal.is-visible {
 }
 .barrio-premium-hero-copy .brand-lockup {
   color: var(--gold);
+  min-height: calc(var(--fs-h1) * var(--lh-h1));
 }
 .barrio-premium-hero-copy h1 {
   max-width: 22ch;
   text-wrap: balance;
+  /* Reserva ~2 líneas: reduce CLS al swap de Cormorant */
+  min-height: calc(var(--fs-h1) * var(--lh-h1) * 2);
 }
 .barrio-premium-hero-keywords {
   margin: 0;

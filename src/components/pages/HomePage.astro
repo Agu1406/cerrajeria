@@ -4,7 +4,7 @@ import ContactForm from '../ContactForm.astro';
 import Icon from '../Icon.astro';
 import HomePremiumHero from '../HomePremiumHero.astro';
 import CtaLlamar from '../CtaLlamar.astro';
-import { MEDIA, siteConfig } from '../../config/site';
+import { MEDIA, siteConfig, workImageSrc, workImageSrcSet } from '../../config/site';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Locale } from '../../i18n/config';
 import { getHreflangAlternatesForRoute, pathForRoute } from '../../i18n/routes';
@@ -98,7 +98,9 @@ const priceFacts = [
         <p class="text-cream" set:html={copy.heroIntroHtml} />
         <figure class="media-frame">
           <img
-            src="/images/apertura-puerta-blindada.webp"
+            src={workImageSrc(MEDIA.aperturaPath)}
+            srcset={workImageSrcSet(MEDIA.aperturaPath)}
+            sizes="(max-width: 640px) 100vw, 1080px"
             alt={workPhotoAlt}
             class="object-cover"
             width="1200"
@@ -136,7 +138,9 @@ const priceFacts = [
                   <figure class="space-y-1">
                     <div class="media-frame">
                       <img
-                        src={job.beforePath}
+                        src={workImageSrc(job.beforePath)}
+                        srcset={workImageSrcSet(job.beforePath)}
+                        sizes="(max-width: 640px) 50vw, 300px"
                         alt={job.beforeAlt}
                         class="aspect-[4/3] object-cover object-center"
                         width="600"
@@ -150,7 +154,9 @@ const priceFacts = [
                   <figure class="space-y-1">
                     <div class="media-frame">
                       <img
-                        src={job.afterPath}
+                        src={workImageSrc(job.afterPath)}
+                        srcset={workImageSrcSet(job.afterPath)}
+                        sizes="(max-width: 640px) 50vw, 300px"
                         alt={job.afterAlt}
                         class="aspect-[4/3] object-cover object-center"
                         width="600"
@@ -351,7 +357,7 @@ const priceFacts = [
             <a
               href="/blog"
               {...(copy.locale === 'en' ? { hreflang: 'es' } : {})}
-              class="font-semibold underline"
+              class="inline-flex min-h-11 items-center font-semibold underline"
             >
               {copy.blogSection.seeAll}
             </a>

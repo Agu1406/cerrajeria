@@ -37,7 +37,20 @@ export const MEDIA = {
       afterPath: '/images/sustitucion-robo-inmobiliaria-valllecas-despues-5.webp',
     },
   ] as const,
+  /** Apertura bajo el fold en home (master + variantes 640/1200). */
+  aperturaPath: '/images/apertura-puerta-blindada.webp',
 };
+
+/** Srcset 640w/1200w a partir del WebP master (`foo.webp` → `foo-640w.webp`). */
+export function workImageSrcSet(masterPath: string): string {
+  const base = masterPath.replace(/\.webp$/i, '');
+  return `${base}-640w.webp 640w, ${base}-1200w.webp 1200w`;
+}
+
+export function workImageSrc(masterPath: string): string {
+  return masterPath.replace(/\.webp$/i, '-1200w.webp');
+}
+
 
 export const siteData = {
   nombreComercial: 'Los Cerrajeros Madrid',

@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "optimize:getafe": "node scripts/optimize-getafe-images.mjs",
+    "optimize:home-works": "node scripts/optimize-home-works.mjs",
     "optimize:premium": "node scripts/download-premium-images.mjs",
     "test:e2e": "playwright test",
     "test:e2e:getafe": "playwright test tests/getafe-smoke.spec.ts",

@@ -343,6 +343,21 @@ Ficha reactivada (2026-12-06): `googleMapsUrl` / `sameAs` / `googleReviewsUrl` e
 
 ---
 
+## Medición — log 2026-12-10 (PSI home: CLS + imágenes)
+
+### Cambios (sin score inventado)
+
+- Fuentes: solo subconjuntos **latin** (Cormorant 600/700, Manrope 500/600/700); preload Cormorant 700 + Manrope 500; `min-height` en brand-lockup / h1 del hero premium.
+- Trabajos home: variantes WebP **640w / 1200w** + `srcset`/`sizes` (pares Carabanchel/Vallecas + apertura).
+- Touch: enlace «Ver todo el blog» con `min-h-11`.
+- Reseñas: **sin cambio** (siguen 4,8 / 8 en `data.ts`; no hay cifra nueva confirmada).
+
+### Pendiente titular
+
+- Retest PSI móvil de `/` en [PageSpeed Insights](https://pagespeed.web.dev/) (objetivo CLS &lt; 0,1; rendimiento ≥ 90). No citar score hasta medir.
+
+---
+
 ## Virus — Fase B (arquitectura) — hecha
 
 1. `GetafeHero` / `GetafeLandingExtras` → `BarrioPremiumHero` / `BarrioPremiumExtras`.

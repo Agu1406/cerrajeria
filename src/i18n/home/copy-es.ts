@@ -153,8 +153,14 @@ export const homeCopyEs: HomeCopy = {
         beforeAlt: 'Marco y cerradura forzados en una inmobiliaria de Vallecas, antes de la reparación',
         afterAlt: 'Cerradura multipunto TESA instalada tras la sustitución en Vallecas',
       },
+      chamberi: {
+        caption: 'Cambio de bombines Fichet en Chamberí',
+        beforeAlt: 'Cilindro Fichet en la placa de la puerta antes del cambio por pérdida de llaves en Chamberí',
+        afterAlt: 'Juego de llaves nuevas tras el cambio de bombines Fichet en Chamberí',
+      },
     },
   },
+
   zonesSection: {
     title: 'Zonas de Madrid donde trabajamos',
     bodyHtml:

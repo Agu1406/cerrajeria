@@ -358,6 +358,16 @@ Ficha reactivada (2026-12-06): `googleMapsUrl` / `sameAs` / `googleReviewsUrl` e
 
 ---
 
+## Medición — log 2026-12-21 (Fichet Chamberí)
+
+### Observado
+
+- Fotos propias: cambio de bombines Fichet por pérdida de llaves en Chamberí (**60 € IVA incl.**) → WebP + variantes; blog caso real; tercer `workPair` en home.
+- `/cerrajero-urgente-24h/chamberi`: `indexable` + `premium` (Commons plaza / Arapiles / Gaztambide + `casosReales` al post).
+- Smoke: `test:e2e:chamberi`, `test:e2e:home` (tras build). Sin score PSI inventado.
+
+---
+
 ## Virus — Fase B (arquitectura) — hecha
 
 1. `GetafeHero` / `GetafeLandingExtras` → `BarrioPremiumHero` / `BarrioPremiumExtras`.

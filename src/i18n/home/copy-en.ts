@@ -159,8 +159,14 @@ export const homeCopyEn: HomeCopy = {
         beforeAlt: 'Forced door frame and lock at a Vallecas estate agency, before repair',
         afterAlt: 'TESA multipoint lock installed after the Vallecas replacement',
       },
+      chamberi: {
+        caption: 'Fichet cylinder set replacement in Chamberí',
+        beforeAlt: 'Fichet cylinder on the door plate before the lost-keys replacement in Chamberí',
+        afterAlt: 'New key set after the Fichet cylinder replacement in Chamberí',
+      },
     },
   },
+
   zonesSection: {
     title: 'Areas in Madrid where we work',
     bodyHtml:

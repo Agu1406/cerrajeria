@@ -91,7 +91,14 @@ const FILES = [
   { local: 'Torrejon-soto.jpg', commonsFile: 'Estacionsotohenares.jpg' },
   { local: 'Torrejon-veredillas.jpg', commonsFile: 'Arco Veredillas.webp' },
   { local: 'Torrejon-calle.jpg', commonsFile: 'Torrejón de Ardoz 09.jpg' },
+  { local: 'Chamberi-plaza.jpg', commonsFile: 'Plaza de Chamberí (Madrid) 01.jpg' },
+  { local: 'Chamberi-arapiles.jpg', commonsFile: 'Calle de Arapiles, Madrid.JPG' },
+  {
+    local: 'Chamberi-gaztambide.jpg',
+    commonsFile: 'Calle Gaztambide, desde la calle Rodríguez San Pedro.jpg',
+  },
 ];
+
 
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));

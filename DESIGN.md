@@ -60,7 +60,7 @@ Tailwind `sm:` = 640px (= stickyOff). No inventar más umbrales.
 
 ## Composición
 
-- Hero: marca fuerte, un `h1`, una frase corta, grupo CTA (llamar + WhatsApp) y **foto dominante** (`MEDIA.heroPath`; scrim vía `.barrio-premium-hero-media::after`). Sin badge encima del titular. Sin tarjetas, lista de zonas, bullets de confianza ni stats en el primer viewport.
+- Hero: marca fuerte, un `h1`, una frase corta, grupo CTA (llamar + WhatsApp) y **foto dominante** (`MEDIA.heroPath`; scrim vía `.barrio-premium-hero-media::after`). El copy va centrado en vertical dentro del hero a sangre; no se ancla al borde inferior. Sin badge encima del titular. Sin tarjetas, lista de zonas, bullets de confianza ni stats en el primer viewport.
 - CTA principal: `.btn-call` (rojo señal `--brass`, radio 2 px, min-height 44 px). Copy canónico con teléfono: `Llamar ahora · {tel}` (`CtaLlamar`). Puede llevar flecha estática en el copy del botón; no animar la flecha. El oro no sustituye este botón.
 - Servicios: lista o filas (nombre + precio orientativo cuando exista en data). No tres cajas con icono ni carta de barbería con duración.
 - Opiniones: citas con filete superior, no tarjetas. Solo reseñas reales de `data.ts`.

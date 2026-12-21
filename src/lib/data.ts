@@ -36,6 +36,11 @@ export const MEDIA = {
       beforePath: '/images/sustitucion-robo-inmobiliaria-valllecas-antes.webp',
       afterPath: '/images/sustitucion-robo-inmobiliaria-valllecas-despues-5.webp',
     },
+    {
+      id: 'chamberi',
+      beforePath: '/images/cambio-bombines-fichet-chamberi-antes.webp',
+      afterPath: '/images/cambio-bombines-fichet-chamberi-despues.webp',
+    },
   ] as const,
   /** Apertura bajo el fold en home (master + variantes 640/1200). */
   aperturaPath: '/images/apertura-puerta-blindada.webp',

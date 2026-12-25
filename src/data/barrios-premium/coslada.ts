@@ -11,7 +11,7 @@ export const cosladaPremium = buildSurPremium({
   codigosPostales: ['28821', '28822', '28823'],
   barrioNombres: ['Casco', 'Ciudad 70', 'Valleaguado', 'El Puerto', 'La Esperanza'],
   barrioNota: (nombre) =>
-    `En ${nombre} atiendo portales y viviendas con el mismo protocolo. El precio queda cerrado antes de actuar.`,
+    `En ${nombre}, en Coslada (casco, Ciudad 70, Valleaguado, El Puerto), atiendo portales y viviendas. El precio queda cerrado antes de actuar.`,
   barrioFotoKeys: {
     casco: 'hero',
     'ciudad-70': 'ciudad70',

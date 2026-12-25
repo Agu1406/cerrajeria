@@ -17,7 +17,7 @@ export const rivasVaciamadridPremium = buildSurPremium({
     'Covibar',
   ],
   barrioNota: (nombre) =>
-    `En ${nombre} atiendo portales y viviendas con el mismo protocolo. El precio queda cerrado antes de actuar.`,
+    `En ${nombre}, en Rivas-Vaciamadrid (casco, Rivas Futura, Urbanizaciones, Parque Lineal), atiendo portales y viviendas. El precio queda cerrado antes de actuar.`,
   barrioFotoKeys: {
     casco: 'calle',
     'rivas-futura': 'futura',

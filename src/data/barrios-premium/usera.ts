@@ -19,7 +19,7 @@ export const useraPremium = buildSurPremium({
     'Pradolongo',
   ],
   barrioNota: (nombre) =>
-    `En ${nombre} atiendo portales y viviendas con el mismo protocolo. El precio queda cerrado antes de actuar.`,
+    `En ${nombre}, en Usera (Orcasitas, Orcasur, San Fermín, Pradolongo), atiendo portales y viviendas. El precio queda cerrado antes de actuar.`,
   barrioFotoKeys: {
     orcasitas: 'orcasitas',
     orcasur: 'orcasur',

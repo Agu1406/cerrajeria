@@ -8,7 +8,7 @@ import Icon from '../../components/Icon.astro';
 import { MEDIA, siteConfig } from '../../config/site';
 import { servicios } from '../../data/servicios';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { buildBarrioUrgenteDescription, buildBarrioUrgenteTitle } from '../../seo/snippets';
+import { buildBarrioUrgenteDescription, buildBarrioUrgenteTitle, extractLlegadaCorta } from '../../seo/snippets';
 import { sortBarriosByPriority, isBarrioIndexable } from '../../seo/priority-barrios';
 import BarrioPremiumHero from '../../components/BarrioPremiumHero.astro';
 import BarrioPremiumExtras from '../../components/BarrioPremiumExtras.astro';
@@ -44,9 +44,10 @@ const latestPosts = isPremium
   : sortedBlog.slice(0, 3);
 const surBarrioZona = !isPremium ? getSurBarrioZona(entry.slug) : undefined;
 const title = data.seoTitle ?? buildBarrioUrgenteTitle(data.nombre, entry.slug);
-const llegadaCorta = surBarrioZona
-  ? surBarrioZona.llegada.replace(/\s*desde\s+Getafe\s*/i, '').trim()
-  : undefined;
+const llegadaCorta =
+  (surBarrioZona
+    ? surBarrioZona.llegada.replace(/\s*desde\s+Getafe\s*/i, '').trim()
+    : undefined) ?? extractLlegadaCorta(data.llegadaTexto);
 const description =
   data.seoDescription ?? buildBarrioUrgenteDescription(data.nombre, entry.slug, llegadaCorta);
 const h1 =

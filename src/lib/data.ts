@@ -23,6 +23,8 @@ export const MEDIA = {
     hero: 'Cerrajero urgente 24 horas en Madrid',
     apertura: 'Detalle de apertura de cerradura blindada',
     ventana: 'Ajuste de ventana oscilobatiente',
+    duplicadoCoche: 'Llave de coche y mando a distancia para duplicado en Madrid',
+    antiokupas: 'Puerta de seguridad y cerradura reforzada para protección antiokupas',
   } as Record<string, string>,
   /** Pares reales antes/después (home). Copy/alts por id en i18n home. */
   workPairs: [

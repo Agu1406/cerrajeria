@@ -13,7 +13,7 @@ export const villaverdePremium = buildSurPremium({
   codigosPostales: ['28021'],
   barrioNombres: zona.barrios,
   barrioNota: (nombre) =>
-    `En ${nombre} atiendo portales y viviendas con el mismo protocolo. El precio queda cerrado antes de actuar.`,
+    `En ${nombre}, en Villaverde (Alto, San Cristóbal, Butarque, Los Rosales, Los Ángeles; CP 28021), atiendo portales y viviendas. El precio queda cerrado antes de actuar.`,
   nearby: nearbyFromZona(zona.enlacesCercanos),
   faqsExtra: [
     {

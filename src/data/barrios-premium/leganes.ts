@@ -13,7 +13,7 @@ export const leganesPremium = buildSurPremium({
   codigosPostales: ['28911', '28912', '28913', '28914', '28915', '28916', '28917', '28918', '28919'],
   barrioNombres: zona.barrios,
   barrioNota: (nombre) =>
-    `En ${nombre} trabajo con portales y viviendas. El importe se confirma en el sitio antes de actuar.`,
+    `En ${nombre}, en Leganés (centro, San Nicasio, Butarque, La Fortuna), trabajo portales y viviendas. El importe se confirma en el sitio.`,
   nearby: nearbyFromZona(zona.enlacesCercanos),
   faqsExtra: [
     {

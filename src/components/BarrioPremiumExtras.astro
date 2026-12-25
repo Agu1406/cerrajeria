@@ -37,7 +37,6 @@ const {
   basePath = '/cerrajero-urgente-24h',
 } = Astro.props;
 const introParagraphs = Array.isArray(intro) ? intro : [intro];
-const direccion = siteConfig.direccion;
 const profesional = siteConfig.profesional;
 const fotoPath = profesional?.fotoPath;
 const fotoServicios = local.fotos[local.serviciosFotoKey];
@@ -189,9 +188,7 @@ const footerIdPrefix = `${slug}-footer`;
     <div class="barrio-premium-fullbleed-inner space-y-6">
       <section id={local.idSeccionBarrios} class="space-y-6">
         <h2 class="font-bold tracking-tight">Cerrajero en todos los barrios de {nombre}</h2>
-        <p>
-          Con base en {direccion?.calle ?? nombre}, atiendo urgencias en todo el municipio en 10 a 20 minutos.
-        </p>
+        <p>{llegadaTexto}</p>
         <ul class="space-y-8">
           {local.barrios.map((barrio) => {
             const foto = fotoBarrio(barrio.fotoKey);

@@ -13,7 +13,7 @@ export const valdemoroPremium = buildSurPremium({
   codigosPostales: ['28341', '28342', '28343'],
   barrioNombres: zona.barrios,
   barrioNota: (nombre) =>
-    `En ${nombre} atiendo vivienda y comunidades con llegada desde Getafe. Confirmo el importe antes de empezar.`,
+    `En ${nombre}, en Valdemoro (casco, El Restón, Valderrey), atiendo vivienda y comunidades. Confirmo el importe antes de empezar.`,
   nearby: nearbyFromZona(zona.enlacesCercanos),
   faqsExtra: [
     {

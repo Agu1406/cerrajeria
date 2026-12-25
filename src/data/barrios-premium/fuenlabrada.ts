@@ -13,7 +13,7 @@ export const fuenlabradaPremium = buildSurPremium({
   codigosPostales: ['28941', '28942', '28943', '28944', '28945', '28946', '28947'],
   barrioNombres: zona.barrios,
   barrioNota: (nombre) =>
-    `En ${nombre} resuelvo aperturas y cambios de bombín con precio cerrado antes de actuar.`,
+    `En ${nombre}, en Fuenlabrada (casco, Loranca, El Naranjo, La Serna), resuelvo aperturas y cambios de bombín. Precio cerrado antes de actuar.`,
   nearby: nearbyFromZona(zona.enlacesCercanos),
   faqsExtra: [
     {

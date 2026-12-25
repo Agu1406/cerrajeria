@@ -13,7 +13,7 @@ export const mostolesPremium = buildSurPremium({
   codigosPostales: ['28931', '28932', '28933', '28934', '28935', '28936', '28937', '28938'],
   barrioNombres: zona.barrios,
   barrioNota: (nombre) =>
-    `En ${nombre} atiendo vivienda y comunidades. Entrego factura con IVA y garantía por escrito.`,
+    `En ${nombre}, en Móstoles (centro, Coimbra, El Soto, Norte y Sur), atiendo vivienda y comunidades. Factura con IVA y garantía por escrito.`,
   nearby: nearbyFromZona(zona.enlacesCercanos),
   faqsExtra: [
     {

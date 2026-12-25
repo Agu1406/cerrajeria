@@ -10,7 +10,7 @@ export const arganzuelaPremium = buildSurPremium({
   codigosPostales: ['28005', '28012', '28045'],
   barrioNombres: ['Imperial', 'Acacias', 'Delicias', 'Atocha', 'Legazpi'],
   barrioNota: (nombre) =>
-    `En ${nombre} atiendo portales, viviendas y locales con el mismo protocolo. El precio queda cerrado antes de actuar.`,
+    `En ${nombre}, en Arganzuela (Imperial, Acacias, Delicias, Atocha, Legazpi), atiendo portales, viviendas y locales. El precio queda cerrado antes de actuar.`,
   barrioFotoKeys: {
     imperial: 'matadero',
     acacias: 'servicios',

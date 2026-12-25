@@ -13,7 +13,7 @@ export const parlaPremium = buildSurPremium({
   codigosPostales: ['28981', '28982', '28983', '28984'],
   barrioNombres: zona.barrios,
   barrioNota: (nombre) =>
-    `En ${nombre} atiendo urgencias de vivienda y portal. Te confirmo el precio antes de empezar.`,
+    `En ${nombre}, en Parla (centro, Parla Este, El Nido, Fuentebella), atiendo vivienda y portal. Te confirmo el precio antes de empezar.`,
   nearby: nearbyFromZona(zona.enlacesCercanos),
   faqsExtra: [
     {

@@ -27,7 +27,7 @@ test.describe('Blog + legal smoke', () => {
     await page.goto('/blog');
     await acceptCookies(page);
 
-    await expect(page.locator('h1')).toContainText(/Blog/i);
+    await expect(page.locator('h1')).toContainText(/Casos reales de cerrajería/i);
     await expect(page.getByLabel('Miga de pan')).toBeVisible();
     await expect(page.getByRole('link', { name: /cerrajero urgente en Getafe/i })).toBeVisible();
 
@@ -48,6 +48,7 @@ test.describe('Blog + legal smoke', () => {
     await expect(page.getByLabel('Miga de pan')).toBeVisible();
     await expect(page.getByRole('link', { name: /Volver al blog/i })).toBeVisible();
     await expect(page.getByRole('link', { name: /Cerrajero en Getafe 24h/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Llamar ahora/i }).first()).toBeVisible();
 
     await expectNoSeriousAxe(page);
   });

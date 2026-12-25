@@ -47,6 +47,8 @@ test.describe('Chamberí premium smoke', () => {
     expect(metrics!.stickyHeight).toBeLessThanOrEqual(120);
 
     await expect(page.getByRole('link', { name: /Leer el caso en el blog/i })).toBeVisible();
+    await expect(page.getByText(/14 a 24 minutos/i).first()).toBeVisible();
+    await expect(page.getByText(/10 a 20 minutos/i)).toHaveCount(0);
   });
 
   test('axe sin violaciones críticas en Chamberí', async ({ page }) => {

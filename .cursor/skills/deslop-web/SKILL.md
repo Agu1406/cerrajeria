@@ -17,12 +17,21 @@ Precedencia: ley ES → `IGNORAR.md` → `DESIGN.md` → rules (`anti-ia-vibecod
 3. Si un punto de la lista cruda choca con DESIGN/SEO/urgencia, aplicar la **adaptación** de `deslop-web.mdc` y decirlo.
 4. Salida: checklist sí/no + archivo + acción (aplicar / adaptar / no tocar).
 
-## URLs mínimas
+## Inventario obligatorio (sitio entero)
+
+Si el usuario pide auditoría completa, revisar **todas** las plantillas en `src/pages/` más `Layout`, `Header`, `Footer` y heroes. No basta con 4 URLs.
 
 - `/` y `/en`
-- Un hub: `/servicios` o `/cerrajero-urgente-24h`
-- Una landing premium: `/cerrajero-urgente-24h/getafe` (o el slug pedido)
-- Un servicio core: `/servicios/apertura-puertas`
+- Hubs: `/servicios`, `/cerrajero-urgente-24h`, `/duplicado-llaves-coche`, `/puertas-antiokupas`, `/blog`, `/contacto`
+- Fichas `/servicios/{slug}` (core y, si existieran, thin)
+- Urgente premium e indexable: `/cerrajero-urgente-24h/{slug}` (Getafe + el resto premium)
+- Urgente genérico noindex: una muestra y el conteo de URLs
+- Verticales barrio: duplicado y antiokupas (indexable y noindex)
+- Blog artículo: `/blog/{slug}` (con y sin imagen)
+- Legales: aviso, privacidad, cookies, términos, reembolsos, `/derechos`
+- Utilitarias: `404`, `/diseno-web`
+
+Legales sin foto de hero, menú completo y WhatsApp son **adaptación**, no fallo automático.
 
 ## Checklist (por URL)
 
@@ -49,9 +58,9 @@ Para cada ítem: sí / no / adaptado + evidencia (componente o copy).
 ## Workflow
 
 1. Leer `deslop-web.mdc` y `DESIGN.md` (prohibido / copy / hero).
-2. Recorrer las URLs mínimas (código + build o preview).
+2. Recorrer el inventario obligatorio (código + build o preview). Una auditoría «completa» que omita legales, blog artículo, noindex o verticales no está terminada.
 3. Marcar huecos reales. No rediseñar lo que ya cumple.
-4. Si se implementa: smoke `test:e2e:home` (+ landing/hub tocados). Nota breve en `GETAFE_GOLD.md` si el usuario pide log; sin scores inventados.
+4. Si se implementa: smoke de las plantillas tocadas (`home`, `blog-legal`, `servicios`, `verticales`, `noindex`, landing premium). Nota breve en `GETAFE_GOLD.md` si el usuario pide log; sin scores inventados.
 
 ## Qué no hacer
 

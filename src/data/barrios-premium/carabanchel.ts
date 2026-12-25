@@ -30,7 +30,7 @@ export const carabanchelPremium = buildSurPremium({
   codigosPostales: ['28019', '28025', '28044', '28047'],
   barrioNombres: zona.barrios,
   barrioNota: (nombre) =>
-    `En ${nombre} atiendo portales y viviendas. Confirmo el precio antes de actuar y entrego factura.`,
+    `En ${nombre}, en Carabanchel (Abrantes, Puerta Bonita, San Isidro, Vista Alegre, Opañel), atiendo portales y viviendas. Confirmo el precio y entrego factura.`,
   nearby: nearbyFromZona(zona.enlacesCercanos),
   casosReales,
   relatedExtra: [

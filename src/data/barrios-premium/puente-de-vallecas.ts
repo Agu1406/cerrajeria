@@ -29,7 +29,7 @@ export const puenteDeVallecasPremium = buildSurPremium({
   codigosPostales: ['28018', '28031', '28038', '28053'],
   barrioNombres: zona.barrios,
   barrioNota: (nombre) =>
-    `En ${nombre} atiendo locales y viviendas. Coordinamos la salida por teléfono con un tiempo realista.`,
+    `En ${nombre}, en Puente de Vallecas (Numancia, Palomeras, Portazgo, Entrevías), atiendo locales y viviendas. Coordinamos la salida por teléfono.`,
   nearby: nearbyFromZona(zona.enlacesCercanos),
   casosReales,
   relatedExtra: [

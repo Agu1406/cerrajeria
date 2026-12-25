@@ -27,7 +27,7 @@ export const chamberiPremium = buildSurPremium({
   codigosPostales: ['28003', '28010', '28015'],
   barrioNombres: ['Gaztambide', 'Arapiles', 'Trafalgar', 'Almagro', 'Ríos Rosas', 'Vallehermoso'],
   barrioNota: (nombre) =>
-    `En ${nombre} atiendo portales y viviendas. Confirmo el precio antes de actuar y entrego factura.`,
+    `En ${nombre}, en Chamberí (Gaztambide, Arapiles, Trafalgar, Almagro), atiendo portales y viviendas. Confirmo el precio y entrego factura.`,
   barrioFotoKeys: {
     gaztambide: 'gaztambide',
     arapiles: 'servicios',

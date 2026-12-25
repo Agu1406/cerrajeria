@@ -6,7 +6,7 @@ import CtaLlamar from '../../components/CtaLlamar.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import BarrioLink from '../../components/BarrioLink.astro';
 import Icon from '../../components/Icon.astro';
-import { siteConfig } from '../../config/site';
+import { MEDIA, siteConfig } from '../../config/site';
 import { getCollection } from 'astro:content';
 import { sortBarriosByPriority, isSurBarrioIndexable } from '../../seo/priority-barrios';
 import { getDuplicadoHubSeo, buildFaqSchema } from '../../data/verticales-seo';
@@ -48,7 +48,7 @@ const cuandoItems = [
     <HubHero
       h1="Duplicado de llaves de coche en Madrid"
       phrase="Copia de llaves y mandos con desplazamiento. Base en Getafe."
-      heroAlt="Llave de coche y mando a distancia para duplicado en Madrid"
+      heroAlt={MEDIA.photoAlt.duplicadoCoche}
       heroSrc="/images/duplicado-llaves-coche.webp"
       breadcrumb={breadcrumb}
       formIdPrefix="duplicado-hub-hero"

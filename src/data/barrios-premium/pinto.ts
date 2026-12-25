@@ -13,7 +13,7 @@ export const pintoPremium = buildSurPremium({
   codigosPostales: ['28320'],
   barrioNombres: zona.barrios,
   barrioNota: (nombre) =>
-    `En ${nombre} atiendo aperturas y cambios de cerradura con presupuesto claro por teléfono.`,
+    `En ${nombre}, en Pinto (centro, Prado del Espino, límite con Perales), atiendo aperturas y cambios de cerradura. Presupuesto claro por teléfono.`,
   nearby: nearbyFromZona(zona.enlacesCercanos),
   faqsExtra: [
     {

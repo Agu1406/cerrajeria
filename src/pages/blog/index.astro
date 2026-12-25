@@ -25,7 +25,7 @@ const breadcrumb = [
 <Layout {title} {description} breadcrumb={breadcrumb} mainFlush={true}>
   <HubPageShell>
     <HubHero
-      h1="Blog de cerrajería"
+      h1="Casos reales de cerrajería en Madrid y el sur"
       phrase="Casos reales y consejos desde Getafe y el sur de Madrid."
       heroAlt="Cerrajero urgente 24 horas en Madrid"
       breadcrumb={breadcrumb}
@@ -39,7 +39,8 @@ const breadcrumb = [
         <h2 class="font-semibold tracking-tight">Entradas</h2>
         <p class="text-cream">
           Publicamos casos reales y consejos útiles sobre aperturas, cerraduras y bombines.
-          Priorizamos Getafe y el sur de Madrid, con base en Calle Progreso 2. Si necesitas ayuda
+          Priorizamos Getafe y el sur de Madrid, con base en Calle Progreso 2. La apertura sin romper
+          parte desde {siteConfig.precioAperturaDesde} con IVA incluido. Si necesitas ayuda
           ahora, llama al{' '}
           <a href={siteConfig.telefonoHref} class="font-semibold text-gold-ink underline">
             {siteConfig.telefono}
@@ -57,7 +58,7 @@ const breadcrumb = [
                     <div class="media-frame max-w-xl">
                       <img
                         src={post.data.image}
-                        alt={`Imagen destacada: ${post.data.title}`}
+                        alt={post.data.title}
                         class="aspect-[16/9] object-cover"
                         width="720"
                         height="405"

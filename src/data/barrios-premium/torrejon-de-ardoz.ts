@@ -11,7 +11,7 @@ export const torrejonDeArdozPremium = buildSurPremium({
   codigosPostales: ['28850'],
   barrioNombres: ['Casco', 'Soto del Henares', 'El Juncal', 'Las Veredillas'],
   barrioNota: (nombre) =>
-    `En ${nombre} atiendo portales y viviendas con el mismo protocolo. El precio queda cerrado antes de actuar.`,
+    `En ${nombre}, en Torrejón de Ardoz (casco, Soto del Henares, El Juncal, Las Veredillas), atiendo portales y viviendas. El precio queda cerrado antes de actuar.`,
   barrioFotoKeys: {
     casco: 'casco',
     'soto-del-henares': 'soto',

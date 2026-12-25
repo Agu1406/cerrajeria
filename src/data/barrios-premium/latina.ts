@@ -19,7 +19,7 @@ export const latinaPremium = buildSurPremium({
     'Las Águilas',
   ],
   barrioNota: (nombre) =>
-    `En ${nombre} atiendo portales y viviendas con el mismo protocolo. El precio queda cerrado antes de actuar.`,
+    `En ${nombre}, en Latina (Los Cármenes, Puerta del Ángel, Lucero, Aluche, Campamento), atiendo portales y viviendas. El precio queda cerrado antes de actuar.`,
   barrioFotoKeys: {
     'los-carmenes': 'carmenes',
     'puerta-del-angel': 'puertaAngel',

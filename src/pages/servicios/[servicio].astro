@@ -104,7 +104,11 @@ const relatedPosts = blogNeedle
   <HubPageShell>
     <HubHero
       h1={`${servicio.nombre} en Madrid`}
-      phrase={`${servicio.descripcionCorta} Base en Getafe. Urgencias 24 horas.`}
+      phrase={
+        isAperturaPuertas
+          ? `${servicio.descripcionCorta} Base en Getafe. Urgencias 24 horas.`
+          : `${servicio.descripcionCorta} Base en Getafe. Urgencias 24 horas. Si la puerta no abre, la apertura sin romper parte desde ${precio} con IVA incluido.`
+      }
       heroAlt={MEDIA.photoAlt.hero}
       breadcrumb={breadcrumb}
       formIdPrefix={`servicio-${servicio.slug}-hero`}

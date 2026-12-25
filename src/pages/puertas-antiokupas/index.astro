@@ -6,7 +6,7 @@ import CtaLlamar from '../../components/CtaLlamar.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import BarrioLink from '../../components/BarrioLink.astro';
 import Icon from '../../components/Icon.astro';
-import { siteConfig } from '../../config/site';
+import { MEDIA, siteConfig } from '../../config/site';
 import { getCollection } from 'astro:content';
 import { sortBarriosByPriority, isSurBarrioIndexable } from '../../seo/priority-barrios';
 import { getAntiokupasHubSeo, buildFaqSchema } from '../../data/verticales-seo';
@@ -48,7 +48,7 @@ const cuandoItems = [
     <HubHero
       h1="Puertas antiokupas en Madrid"
       phrase="Refuerzo e instalación con base en Getafe. Presupuesto claro antes de actuar."
-      heroAlt="Puerta de seguridad y cerradura reforzada para protección antiokupas"
+      heroAlt={MEDIA.photoAlt.antiokupas}
       heroSrc="/images/puertas-anti-okupas.webp"
       breadcrumb={breadcrumb}
       formIdPrefix="antiokupas-hub-hero"

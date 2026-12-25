@@ -17,7 +17,7 @@ export const alcorconPremium = buildSurPremium({
     'Ondarreta',
   ],
   barrioNota: (nombre) =>
-    `En ${nombre} atiendo portales y viviendas con el mismo protocolo. El precio queda cerrado antes de actuar.`,
+    `En ${nombre}, en Alcorcón (casco, San José de Valderas, Parque Lisboa, Parque Oeste), atiendo portales y viviendas. El precio queda cerrado antes de actuar.`,
   barrioFotoKeys: {
     casco: 'hero',
     'san-jose-de-valderas': 'valderas',

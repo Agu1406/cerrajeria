@@ -11,7 +11,7 @@ export const villaDeVallecasPremium = buildSurPremium({
   codigosPostales: ['28031', '28051'],
   barrioNombres: ['Casco Histórico', 'Santa Eugenia', 'Ensanche de Vallecas'],
   barrioNota: (nombre) =>
-    `En ${nombre} atiendo portales y viviendas con el mismo protocolo. El precio queda cerrado antes de actuar.`,
+    `En ${nombre}, en Villa de Vallecas (Casco Histórico, Santa Eugenia, Ensanche), atiendo portales y viviendas. El precio queda cerrado antes de actuar.`,
   barrioFotoKeys: {
     'casco-historico': 'hero',
     'santa-eugenia': 'servicios',

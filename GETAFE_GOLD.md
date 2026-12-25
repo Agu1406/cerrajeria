@@ -377,6 +377,18 @@ Ficha reactivada (2026-12-06): `googleMapsUrl` / `sameAs` / `googleReviewsUrl` e
 - `copy.stats` de la home **sí se usa** (`HomePage.astro`: lista de precio, llegada, 24h y subtítulo de reseñas). No se borra. Cifras siguen de `data.ts` / CONTEXT.
 - Smoke: `test:e2e:home` tras build. Sin score PSI inventado.
 
+### Inventario completo y huecos cerrados (mismo día)
+
+- Skill de-slop exige recorrer todas las plantillas (`src/pages/`, Layout, Header, Footer, heroes), no solo 4 URLs.
+- Legales y `/derechos`: quitados overrides `text-2xl` / `text-sm` / `text-base`; h1/h2 usan `--fs-*`.
+- Premium extras: la sección de barrios usa `llegadaTexto` de la página (Chamberí 14 a 24, no el 10 a 20 de Getafe).
+- `barrioNota` de módulos premium (salvo Getafe) nombra el municipio y barrios o CP ya presentes en el módulo.
+- Alts de duplicado y antiokupas en `MEDIA.photoAlt`; blog alt = título del post.
+- Hub blog: h1 «Casos reales de cerrajería en Madrid y el sur». Artículo: `CtaLlamar`. Posts sin foto siguen sin destacada.
+- Apertura desde 90 € a la vista en contacto, hub blog y fichas de servicio que no son apertura.
+- Meta de barrio sin `seoDescription`: llegada extraída de `llegadaTexto` o se omite el minuto; no se inventa «15 a 40 min».
+- Build OK. Smokes: `test:e2e:home`, `test:e2e:blog-legal`, `test:e2e:servicios`, `test:e2e:chamberi`, `test:e2e:verticales`, `test:e2e:noindex`. El smoke noindex de duplicado apunta a Retiro porque Usera ya es indexable. Sin scores inventados.
+
 ---
 
 ## Virus — Fase B (arquitectura) — hecha

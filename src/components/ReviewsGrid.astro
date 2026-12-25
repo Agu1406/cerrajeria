@@ -28,8 +28,9 @@ const lista =
         {lista.map((r) => (
           <li class="quote-rule flex flex-col">
             {esTextoGenerico(r.texto) ? (
-              <p class="text-cream-muted italic">
+              <p class="text-cream-muted">
                 Valoración de {r.valoracion} estrellas en Google
+
                 {r.autor ? ` · ${r.autor}` : ''}
               </p>
             ) : (

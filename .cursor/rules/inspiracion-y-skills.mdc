@@ -32,6 +32,8 @@ Las skills no son prompts: se instalan una vez. Empieza por Design DNA. Se apila
 
 - Design DNA: `.cursor/skills/design-dna/` (referencias → medidas; sin clonar paleta/efectos).
 - SEO/GEO/AEO: `.cursor/skills/seo-geo-aeo/` + rules `seo-geo` / `seo-ia-contenido`.
+- De-slop: `.cursor/skills/deslop-web/` + rule `deslop-web` (lista destilada; no recortar menú ni paleta).
+
 
 ## Catálogos de rules / skills (consultar, no volcar)
 

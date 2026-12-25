@@ -90,7 +90,10 @@ Todo se desactiva con `prefers-reduced-motion`. No usar GSAP, Lenis ni Three.js.
 
 ## Prohibido (patrones de web hecha con IA)
 
-Degradados decorativos (también en texto), glassmorphism, sombras difusas, emojis, iconos genéricos en cajas, bento, badges sobre el titular, haz de luz que sigue al cursor, orbes, rejillas de puntos, destellos, grano sobre degradado, guiones largos en el copy, fórmulas «no es X, es Y», reseñas o cifras inventadas, imágenes generadas por IA presentadas como el negocio, Lucide en todas partes.
+Degradados decorativos (también en texto), glassmorphism, sombras difusas, emojis, iconos genéricos en cajas, bento, badges sobre el titular, haz de luz que sigue al cursor, orbes, rejillas de puntos, destellos, grano sobre degradado, guiones largos en el copy, fórmulas «no es X, es Y», reseñas o cifras inventadas, imágenes generadas por IA presentadas como el negocio, Lucide en todas partes, cursiva en UI.
+
+De-slop (rule `deslop-web`): no pisa esta paleta, las fuentes, el menú completo ni los CTAs de urgencia (Llamar + WhatsApp).
+
 
 Iconos: si hace falta, Phosphor en línea en el build (`Icon.astro` + `@iconify-json/ph`) y pocos (p. ej. servicios destacados junto al título). Sin Lucide, sin CDN/API en el navegador, sin iconos dentro de cajas de color ni tres cajas con icono en fila.
 
@@ -125,6 +128,8 @@ Prosa (capricho del repo):
 - Evitar estilo telegráfico de IA (`Nota:`, `Tip;`, listas cortadas encadenadas con `:` / `;` como muletilla).
 - Listas solo para hechos escaneables (precios, FAQs, barrios); el cuerpo narrativo va en prosa.
 - Valor único por página; no reseñas inventadas ni páginas casi duplicadas.
+- Sin cursiva en la interfaz ni en citas de reseña.
+
 
 ## Landing urgente barrio (patrón Getafe)
 

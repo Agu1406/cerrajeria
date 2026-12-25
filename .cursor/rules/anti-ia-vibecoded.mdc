@@ -59,3 +59,5 @@ Excepción de este repo: el único degradado permitido es el scrim de legibilida
 48. Animaciones al pasar el cursor (solo las ya definidas: subrayado, precio, flecha 2 px).
 49. Colores neón.
 50. Colores pastel básicos.
+51. Cursiva en la UI (`italic`, `font-style: italic`); ver también rule `deslop-web`.
+

@@ -1,0 +1,46 @@
+---
+description: De-slop destilado para esta web. Precedencia: ley ES, IGNORAR, DESIGN y rules del repo ganan si chocan con la lista original.
+alwaysApply: true
+---
+
+# De-slop (cerrajería)
+
+Fuente original: lista «Let’s de-slop this website» (15 puntos). Aquí se destila. **No copiar plantillas de terceros.** Look: solo `DESIGN.md`. Auditorías: skill `.cursor/skills/deslop-web/`.
+
+## Precedencia
+
+Ley española → `IGNORAR.md` → `DESIGN.md` → rules de este repo (anti-IA, SEO, landing barrio) → esta lista. Si un punto choca, se aplica la **adaptación**, no el recorte de la lista cruda.
+
+## Las 15 reglas (vocabulario del repo)
+
+1. **Sin etiqueta diminuta sobre el titular.** Nada de badge, kicker o chip encima del `h1`. La marca grande (`.brand-lockup`) en home/hubs no es un kicker: DESIGN pide marca fuerte.
+2. **Sin cursiva.** Ni `italic`, ni `font-style: italic`, ni acentos serif en cursiva. DESIGN: «Sin cursiva».
+3. **Fuente de marca.** Cormorant Garamond + Manrope. No Inter / Geist / Space Grotesk.
+4. **Di lo que haces.** Titular y primer bloque nombran cerrajero urgente, zona y el servicio real. Sin slogans vacíos.
+5. **Jerarquía grande.** Escala `--fs-h1` / `--fs-h2` de `DESIGN.md`. No subir tamaños de plantilla ni bajar el `h1` a texto de menú.
+6. **Color real de este repo.** Acero, carbón, rojo CTA, oro de acento. `--surface-warm` es banda canónica, no «beige de IA» a sustituir.
+7. **Una foto grande.** Hero full-bleed (`MEDIA.heroPath` o Commons de zona) y trabajos reales. Nada de fotos de IA presentadas como el negocio.
+8. **CTA que dice qué pasa.** Primario: `Llamar ahora · {tel}` (`CtaLlamar`). WhatsApp es secundario de urgencia (sticky DESIGN). No dejar un único botón genérico «Empezar».
+9. **Nav predecible, sin relleno.** No recortar el menú a tres ítems: un cerrajero local necesita Inicio, Servicios, Barrios, Blog y Contacto. Sí quitar enlaces de relleno o duplicados.
+10. **Nombre visible.** Cabecera, lockup, footer y schema con el nombre comercial real.
+11. **Cero stats inventadas.** Cifras solo de `data.ts` / `CONTEXT.md`. No pintar bloques de métricas de IA. El bloque `stats` del copy home alimenta la lista de precio, llegada y 24h: no borrarlo si la home lo lee.
+12. **Sin tarjetas gemelas.** Filas y listas (`hub-list-row`, `ul`/`li`), no tres cajas iguales con icono. Reseñas en citas `quote-rule`.
+13. **Precios a la vista.** Apertura desde data (90 € IVA) en hero, listas y FAQ. Sin tarifas ocultas.
+14. **Sin relleno, sin recortar landings.** Quitar duplicados y fluff. **No** cortar landings indexables a eslóganes: la prosa 2A y el valor local mandan.
+15. **Reseñas reales.** Solo las de `data.ts` y el enlace a Google. No inventar ni comprar reseñas.
+
+## Adaptaciones (no aplicar el original a ciegas)
+
+| Lista cruda | En este repo |
+|-------------|--------------|
+| Un solo botón | Llamar + WhatsApp (urgencia 24h) |
+| Tres enlaces de menú | Nav completa y estable |
+| Cambiar el beige | Paleta `DESIGN.md` |
+| Texto a la mitad | Prosa 2A; recortar solo fluff |
+| Quitar label sobre el h1 | Quitar badges; conservar `.brand-lockup` |
+
+## Qué no hacer
+
+- Recolorear, cambiar fuentes o quitar el menú «porque lo dice de-slop».
+- Inventar reseñas, tiempos o precios.
+- Instalar packs de diseño ajenos o crear `llms.txt` por esta lista.

@@ -16,7 +16,9 @@ Antes de inventar un dato, un precio, un horario o una afirmación, leer `CONTEX
 - Landings urgentes premium (estilo Getafe): `GETAFE_GOLD.md` (checklist oro) + sección en `DESIGN.md` + regla `landing-barrio-urgente`.
 - SEO / IA y prosa: regla `seo-ia-contenido` + sección Copy en `DESIGN.md`; auditorías: skill `seo-geo-aeo` + `seo-geo`.
 - Design DNA: skill `.cursor/skills/design-dna/` (descartar colores/efectos de referencias).
+- De-slop: rule `deslop-web` + skill `.cursor/skills/deslop-web/` (adaptar si choca con DESIGN/SEO/urgencia).
 - UX/design lean: `.cursor/rules/design/` (subordinadas a `DESIGN.md`).
+
 - Seguridad mínima: regla `seguridad-web`.
 - No reseñas, cifras ni fotos de IA presentadas como el negocio.
 - Medios provisionales: `MEDIA` en `data.ts` hasta confirmar permisos.

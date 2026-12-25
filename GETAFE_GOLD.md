@@ -368,7 +368,19 @@ Ficha reactivada (2026-12-06): `googleMapsUrl` / `sameAs` / `googleReviewsUrl` e
 
 ---
 
+## Medición — log 2026-12-25 (de-slop)
+
+### Observado
+
+- Rule `deslop-web` + skill `.cursor/skills/deslop-web/` destilan las 15 reglas; menú, WhatsApp, paleta y prosa 2A no se recortan.
+- Única cursiva de UI: `ReviewsGrid.astro` (fallback de reseña). Quitada.
+- `copy.stats` de la home **sí se usa** (`HomePage.astro`: lista de precio, llegada, 24h y subtítulo de reseñas). No se borra. Cifras siguen de `data.ts` / CONTEXT.
+- Smoke: `test:e2e:home` tras build. Sin score PSI inventado.
+
+---
+
 ## Virus — Fase B (arquitectura) — hecha
+
 
 1. `GetafeHero` / `GetafeLandingExtras` → `BarrioPremiumHero` / `BarrioPremiumExtras`.
 2. Datos `src/data/barrios-premium/{slug}.ts` (Getafe primero) + `getBarrioPremium(slug)`.

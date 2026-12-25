@@ -229,6 +229,8 @@ Origen Design DNA: [zanwei/design-dna](https://github.com/zanwei/design-dna).
 | Origen | Dónde en este repo |
 |--------|-------------------|
 | Encargo legal / anti-IA / principios / arquitectura | Rules `legal-no-demandas`, `anti-ia-vibecoded`, `principios-generales`, `arquitectura-y-datos` |
+| De-slop (lista destilada) | Rule `deslop-web` + skill `.cursor/skills/deslop-web/`; subordinada a anti-IA y `DESIGN.md` |
+
 | cursor-designer (Spencer Goldade) | `.cursor/rules/design/*` |
 | SEO/GEO (Mukiria + destilado) | `seo-geo-aeo` + `seo-geo` + `seo-ia-contenido` |
 | Seguridad lean | `seguridad-web` |

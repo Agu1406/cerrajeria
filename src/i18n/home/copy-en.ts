@@ -76,6 +76,7 @@ export const homeCopyEn: HomeCopy = {
     ratingSubCount: '{count} Google reviews',
   },
   ratingOutOf5: 'out of 5',
+
   reviews: {
     title: 'What our customers say',
     noteHtml:
